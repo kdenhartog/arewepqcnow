@@ -53,13 +53,13 @@ def base(title: str, body: str, updated: str, home: bool = False) -> str:
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="topnav"><details class="menu">
+<details class="menu">
 <summary>&#9776; Menu</summary>
 <nav>
 {home_link}<a href="timeline.html">Timeline</a>
 <a href="methodology.html">Methodology</a>
 </nav>
-</details></header>
+</details>
 <main>
 {body}
 </main>
