@@ -140,15 +140,22 @@ def index_page(latest: dict, icons=None) -> str:
     any_pq = any(is_pq_signature(t["sigalg"]) for t in top_roots)
     pq_head = '<th>PQ-signed?</th>' if any_pq else ""
 
-    # hero: two dominant numbers, plain labels, one quiet dot strip
+    # hero: two dominant numbers with in-place definitions, then the takeaway
     stats = (f'<div class="stats">'
              f'<div class="stat"><div class="bignum pass">{pk}<span class="den"> / {tested}</span></div>'
-             f'<div class="slabel">quantum-safe connections</div></div>'
+             f'<div class="slabel">quantum-safe connections'
+             f'<span class="ssub">the scrambling that hides what you send</span></div></div>'
              f'<div class="stat"><div class="bignum">{pq}<span class="den"> / {tested}</span></div>'
-             f'<div class="slabel">quantum-safe certificates</div></div>'
+             f'<div class="slabel">quantum-safe certificates'
+             f'<span class="ssub">the site\'s ID card; a quantum computer could forge it</span></div></div>'
              f'</div>')
-    why = ('<p class="why">Browsers don\'t accept quantum-safe certificates yet, '
-           'so that number stays at 0.</p>') if not pq else ""
+    why = ('<p class="why">This page re-checks them every day. '
+           'Browsers don\'t accept quantum-safe certificates yet, so that number '
+           'stays at 0. Connections made the switch in 2024; certificates are '
+           'the step that is left.</p>') if not pq else \
+          (f'<p class="why">This page re-checks them every day. {pq} of {tested} '
+           'now have quantum-safe certificates; certificates are the step that '
+           'is left for the rest.</p>')
 
     ordered = sorted(sites, key=lambda r: (not r.get("pq_kem"), r.get("domain") or ""))
     dots = []

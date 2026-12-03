@@ -21,6 +21,11 @@ def test_index_leads_with_two_hero_numbers():
     # 8th-grade labels: what the number is, in plain words, under the number
     assert "quantum-safe connections" in html
     assert "quantum-safe certificates" in html
+    # each term is defined in place, right under its number, no prior knowledge assumed
+    assert "hides what you send" in html
+    assert "ID card" in html
+    # the key takeaway statement lives in the hero
+    assert "the step that is left" in html
     # the pin-at-zero explanation lives in the hero, one plain sentence
     assert "stays at 0" in html
     assert "as of" in html.lower()
