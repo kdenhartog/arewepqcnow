@@ -6,8 +6,7 @@ import re
 import time
 import urllib.request
 
-INDEX_URL = "https://api.github.com/repos/zakird/crux-top-lists/contents/data/global"
-RAW_BASE = "https://raw.githubusercontent.com/zakird/crux-top-lists/main/data/global"
+MAJESTIC_URL = "https://downloads.majestic.com/majestic_million.csv"
 
 
 def http_get(url: str, attempts: int = 3, backoff: float = 5.0) -> bytes:
@@ -36,17 +35,19 @@ def normalize_origin(origin: str) -> str | None:
         return None
 
 
-def fetch_crux_domains(limit: int, index_url: str = INDEX_URL, fetch=http_get) -> list[str]:
-    entries = json.loads(fetch(index_url).decode())
-    files = sorted(e["name"] for e in entries if e["name"].endswith(".csv.gz"))
-    if not files:
-        raise ValueError("no CrUX list found in index")
-    raw = gzip.decompress(fetch(f"{RAW_BASE}/{files[-1]}")).decode("utf-8", "replace")
-    lines = raw.strip().splitlines()
-    col = lines[0].split(",").index("origin") if "," in lines[0] else 0
+def fetch_majestic_top(limit: int, url: str = MAJESTIC_URL, fetch=http_get) -> list[str]:
+    """Top domains from the Majestic Million (ranked by linking subnets).
+
+    The file is pre-ranked (global_rank,domain per line, no header); file order
+    is the rank order. CrUX moved to bucketed ranks with no intra-bucket order,
+    so it can no longer produce a true top-N.
+    """
     domains: list[str] = []
-    for line in lines[1:]:
-        host = normalize_origin(line.split(",")[col] if "," in line else line)
+    for line in fetch(url).decode("utf-8", "replace").strip().splitlines():
+        parts = line.split(",")
+        if parts and parts[0] == "GlobalRank":
+            continue  # header
+        host = normalize_origin(parts[2] if len(parts) > 2 else "")
         if host:
             domains.append(host)
             if len(domains) >= limit:
@@ -65,6 +66,12 @@ def org_for(domain: str, ownership: list[tuple[str, str]]) -> str | None:
         if re.search(pattern, domain):
             return org
     return None
+
+
+def drop_orgs(domains: list[str], ownership: list[tuple[str, str]],
+              excluded_orgs: set[str]) -> list[str]:
+    """Drop domains whose mapped org is excluded (e.g. adult content)."""
+    return [d for d in domains if org_for(d, ownership) not in excluded_orgs]
 
 
 def dedupe_domains(domains: list[str], ownership: list[tuple[str, str]]) -> list[str]:

@@ -39,3 +39,17 @@ def test_find_root_hits_leaf_style_dn_and_misses():
     assert hit == bundle[normalize_dn(subj1)]
     assert hit["org"]
     assert find_root(["CN=Nope"], bundle) is None
+
+
+def _ski_of(block):
+    out = subprocess.run(["openssl", "x509", "-noout", "-text"], input=block.encode(), capture_output=True)
+    m = re.search(r"Subject Key Identifier:\s*\n\s*([0-9A-F:]+)", out.stdout.decode())
+    return m.group(1).replace(":", "").lower()
+
+
+def test_bundle_entries_carry_ski_and_find_root_matches_by_keyid():
+    bundle = parse_bundle(open(FIXTURE).read())
+    assert all(e.get("ski") for e in bundle.values())
+    ski2 = _ski_of(_blocks()[2])
+    hit = find_root([], bundle, keyid_candidates=[ski2])
+    assert hit == bundle[normalize_dn(_x509(_blocks()[2], "-subject").removeprefix("subject=").strip())]

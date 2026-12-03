@@ -2,7 +2,7 @@ import json
 
 import audit.run as run_mod
 from audit.run import run_audit, write_latest
-from tests.conftest import _known_issuer_dn, three_host_result
+from tests.conftest import _bundle, _known_issuer_dn, three_host_result
 
 
 def test_run_audit_summary_and_rows():
@@ -49,11 +49,10 @@ def test_main_applies_ownership_dedupe(tmp_path, monkeypatch):
                 "leaf_sha256": "c" * 64, "leaf_issuer_dn": _known_issuer_dn(),
                 "last_subject_dn": "CN = Mid", "last_issuer_dn": _known_issuer_dn()}
     hosts = ["www.a.com", "www.b.com", "c.com"]
-    monkeypatch.setattr(run_mod, "fetch_crux_domains", lambda limit: hosts)
+    monkeypatch.setattr(run_mod, "fetch_majestic_top", lambda limit: hosts)
     monkeypatch.setattr(run_mod, "capture_chain", lambda host, timeout=12.0: hit(host))
     own = tmp_path / "own.json"
     own.write_text(json.dumps([{"match": "www\\.b\\.com|c\\.com", "org": "Same"}]))
-    monkeypatch.setattr(run_mod, "MIN_SUCCESSFUL", 2)
     out = tmp_path / "latest.json"
     rc = run_mod.main(["--limit", "140", "--out", str(out), "--ownership", str(own),
                        "--bundle-cache", "tests/fixtures/roots-sample.pem",
@@ -65,7 +64,7 @@ def test_main_applies_ownership_dedupe(tmp_path, monkeypatch):
 def test_main_writes_failure_status_when_fetch_blows_up(tmp_path, monkeypatch):
     def boom(limit):
         raise RuntimeError("403 rate limited")
-    monkeypatch.setattr(run_mod, "fetch_crux_domains", boom)
+    monkeypatch.setattr(run_mod, "fetch_majestic_top", boom)
     out = tmp_path / "latest.json"
     out.write_text("PREVIOUS-GOOD")
     st = tmp_path / "status.json"
@@ -74,3 +73,60 @@ def test_main_writes_failure_status_when_fetch_blows_up(tmp_path, monkeypatch):
     assert rc == 1
     assert out.read_text() == "PREVIOUS-GOOD"
     assert json.loads(st.read_text())["ok"] is False
+
+
+def test_main_excludes_adult_domains(tmp_path, monkeypatch):
+    def hit(host):
+        return {"host": host, "status": "ok", "chain_len": 3,
+                "leaf_sha256": "d" * 64, "leaf_issuer_dn": _known_issuer_dn(),
+                "last_subject_dn": "CN = Mid", "last_issuer_dn": _known_issuer_dn()}
+    hosts = ["www.a.com", "www.xvideos.com", "www.b.com"]
+    monkeypatch.setattr(run_mod, "fetch_majestic_top", lambda limit: hosts)
+    monkeypatch.setattr(run_mod, "capture_chain", lambda host, timeout=12.0: hit(host))
+    own = tmp_path / "own.json"
+    own.write_text(json.dumps([{"match": "xvideos", "org": "(adult)"}]))
+    out = tmp_path / "latest.json"
+    rc = run_mod.main(["--out", str(out), "--ownership", str(own),
+                       "--bundle-cache", "tests/fixtures/roots-sample.pem",
+                       "--status-out", str(tmp_path / "status.json")])
+    assert rc == 0
+    sites = [r["domain"] for r in json.loads(out.read_text())["sites"]]
+    assert sites == ["www.a.com", "www.b.com"]
+
+
+def test_main_publishes_when_capture_ratio_is_healthy(tmp_path, monkeypatch):
+    def hit(host):
+        return {"host": host, "status": "ok", "chain_len": 3,
+                "leaf_sha256": "e" * 64, "leaf_issuer_dn": _known_issuer_dn(),
+                "last_subject_dn": "CN = Mid", "last_issuer_dn": _known_issuer_dn()}
+    hosts = [f"site{i}.example" for i in range(40)]
+    monkeypatch.setattr(run_mod, "fetch_majestic_top", lambda limit: hosts)
+    monkeypatch.setattr(run_mod, "capture_chain",
+                        lambda host, timeout=12.0: hit(host) if host not in {"site0", "site1", "site2", "site3", "site4"} else {"host": host, "status": "error"})
+    own = tmp_path / "own.json"
+    own.write_text(json.dumps([]))
+    out = tmp_path / "latest.json"
+    rc = run_mod.main(["--out", str(out), "--ownership", str(own),
+                       "--bundle-cache", "tests/fixtures/roots-sample.pem",
+                       "--status-out", str(tmp_path / "status.json")])
+    assert rc == 0  # 35 of 40 captured (87.5%) clears the 80% floor
+
+
+def test_anchor_walk_matches_browser_behavior(tmp_path, monkeypatch):
+    # forms.gle-style: served chain ends at a cross-cert issued by a legacy root
+    # that is NOT in the bundle; the browser's real anchor is GTS Root R1 (in
+    # bundle), reachable because WR3's AKI equals GTS Root R1's SKI.
+    def capture_fn(host, timeout=12.0):
+        return {"host": host, "status": "ok", "chain_len": 3,
+                "leaf_sha256": "f" * 64,
+                "leaf_issuer_dn": "C = US, O = Google Trust Services, CN = WR3",
+                "leaf_aki": None,
+                "last_subject_dn": "C = US, O = Google Trust Services, CN = GTS Root R1",
+                "last_issuer_dn": "C = BE, O = GlobalSign nv-sa, OU = Root CA, CN = GlobalSign Root CA",
+                "certs": [{"subject": "CN = WR3, O = Google Trust Services", "aki": "cbd0bda9e1980551a14d37a28379ce8d1d2ae484"},
+                          {"subject": "C = US, O = Google Trust Services, CN = GTS Root R1", "aki": None}]}
+    result = run_audit(["forms-gle-style.example"], ownership=[],
+                       bundle=_bundle(), capture_fn=capture_fn)
+    row = result["sites"][0]
+    assert row["root_cn"] == "DigiCert Assured ID Root G3"
+    assert not row.get("unverified")

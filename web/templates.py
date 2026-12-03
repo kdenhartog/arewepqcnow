@@ -158,11 +158,12 @@ chains, and composite signatures. So the headline should stay at zero until at
 least 2027 &mdash; likely longer. That is the finding, not a bug.</p></section>
 
 <section class="card"><h2>How the audit works</h2>
-<p>Daily: pull the latest CrUX top-domains list (CrUX is Chrome's own UX-report
-data, so the sample is defensible), normalize origins to IDNA-ASCII hostnames,
-and dedupe sites owned by the same organization so the sample stays diverse
-&mdash; then capture chains for 140 domains, 12 concurrent workers, 12-second
-timeout each. Root identification normalizes distinguished names (whitespace
+<p>Daily: pull the Majestic Million top-domains list (ranked by linking
+subnets; Chrome's CrUX list moved to bucketed ranks with no intra-bucket
+order, so it can no longer say which sites are "top"), normalize origins to
+IDNA-ASCII hostnames, exclude adult-content domains, dedupe sites owned by
+the same organization so the sample stays diverse &mdash; then capture chains
+for the top 50, 12 concurrent workers, 12-second timeout each. Root identification normalizes distinguished names (whitespace
 and "=" spacing squashed, components lowercased and sorted, so
 <code>C = US, O = DigiCert Inc</code> matches <code>C=US,O=DigiCert Inc</code>)
 and looks them up in the bundle parsed from

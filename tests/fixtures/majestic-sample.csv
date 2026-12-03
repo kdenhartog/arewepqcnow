@@ -1,0 +1,5 @@
+GlobalRank,TldRank,Domain,TLD,RefSubNets,RefIPs,IDN_Domain,IDN_TLD,PrevGlobalRank,PrevTldRank,PrevRefSubNets,PrevRefIPs
+1,1,google.com,com,499915,2137332,google.com,com,1,1,500259,2137332
+2,2,youtube.com,com,416778,1714583,youtube.com,com,2,2,416778,1714583
+3,3,third-site.org,org,100,200,third-site.org,org,3,3,100,200
+4,4,münchen.de,de,50,60,münchen.de,de,4,4,50,60

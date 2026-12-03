@@ -12,11 +12,26 @@ def parse_chain(raw: str) -> dict | None:
         return None
 
     leaf = subprocess.run(
-        ["openssl", "x509", "-noout", "-issuer", "-fingerprint", "-sha256"],
+        ["openssl", "x509", "-noout", "-issuer", "-fingerprint", "-sha256", "-text"],
         input=blocks[0].encode(), capture_output=True,
     ).stdout.decode("utf-8", "replace")
     leaf_fp = re.search(r"sha256 Fingerprint=([0-9A-F:]+)", leaf)
     leaf_issuer = re.search(r"^issuer=(.+)$", leaf, re.M)
+    m_aki = re.search(r"Authority Key Identifier:\s*\n\s*(?:keyid:)?\s*([0-9A-F:]+)", leaf)
+    leaf_aki = m_aki.group(1).replace(":", "").lower() if m_aki else None
+
+    certs = []
+    for block in blocks:
+        out = subprocess.run(
+            ["openssl", "x509", "-noout", "-subject", "-text"],
+            input=block.encode(), capture_output=True,
+        ).stdout.decode("utf-8", "replace")
+        m_subj = re.search(r"^subject=(.+)$", out, re.M)
+        m_aki = re.search(r"Authority Key Identifier:\s*\n\s*(?:keyid:)?\s*([0-9A-F:]+)", out)
+        certs.append({
+            "subject": m_subj.group(1).strip() if m_subj else None,
+            "aki": m_aki.group(1).replace(":", "").lower() if m_aki else None,
+        })
 
     last = subprocess.run(
         ["openssl", "x509", "-noout", "-subject", "-issuer"],
@@ -29,6 +44,8 @@ def parse_chain(raw: str) -> dict | None:
         "chain_len": len(blocks),
         "leaf_sha256": leaf_fp.group(1).replace(":", "").lower() if leaf_fp else None,
         "leaf_issuer_dn": leaf_issuer.group(1).strip() if leaf_issuer else None,
+        "leaf_aki": leaf_aki,
+        "certs": certs,
         "last_subject_dn": m_subj.group(1).strip() if m_subj else None,
         "last_issuer_dn": m_issuer.group(1).strip() if m_issuer else None,
     }

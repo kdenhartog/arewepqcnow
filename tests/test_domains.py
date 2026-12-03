@@ -1,6 +1,6 @@
 import json
 
-from audit.domains import dedupe_domains, fetch_crux_domains, normalize_origin
+from audit.domains import dedupe_domains, drop_orgs, fetch_majestic_top, normalize_origin
 
 FIXTURE = "tests/fixtures/crux-sample.csv.gz"
 
@@ -11,17 +11,11 @@ def test_normalize_origin_strips_port_path_and_idna():
     assert normalize_origin("https://m\u00fcnchen.de/") == "xn--mnchen-3ya.de"
 
 
-def test_fetch_crux_domains_with_injected_fetch():
-    index = [{"name": "2026-10-01.csv.gz"}, {"name": "2026-11-01.csv.gz"}]
-    fixture = open(FIXTURE, "rb").read()
-
-    def fake_fetch(url, *args, **kwargs):
-        if url.endswith("global"):
-            return json.dumps(index).encode()
-        return fixture
-
-    domains = fetch_crux_domains(3, fetch=fake_fetch)
-    assert domains == ["www.google.com", "youtube.com", "food.gov.uk"]
+def test_fetch_majestic_top_keeps_file_rank_order_and_normalizes():
+    fixture = open("tests/fixtures/majestic-sample.csv", "rb").read()
+    domains = fetch_majestic_top(4, fetch=lambda url, *a, **k: fixture)
+    # bad-line skipped, IDNA applied, file order (rank) preserved
+    assert domains == ["google.com", "youtube.com", "third-site.org", "xn--mnchen-3ya.de"]
 
 
 def test_dedupe_keeps_first_site_of_each_org():
@@ -59,3 +53,9 @@ def test_http_get_retries_transient_failures(tmp_path, monkeypatch):
     monkeypatch.setattr(dm.time, "sleep", lambda s: None)
     assert dm.http_get("https://example.com") == b"ok"
     assert calls["n"] == 3
+
+
+def test_drop_orgs_removes_excluded_categories():
+    ownership = [("xvideos|pornhub", "(adult)"), ("amazon", "Amazon")]
+    domains = ["www.xvideos.com", "www.amazon.com", "www.pornhub.com", "youtube.com"]
+    assert drop_orgs(domains, ownership, {"(adult)"}) == ["www.amazon.com", "youtube.com"]

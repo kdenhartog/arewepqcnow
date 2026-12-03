@@ -1,6 +1,6 @@
 [
  {
-  "match": "goog|google|youtube|gstatic|googleusercontent|blogger|doubleclick|googletagmanager|googleadservices",
+  "match": "goog|google|youtube|gstatic|googleusercontent|blogger|doubleclick|googletagmanager|googleadservices|youtu\\.be|goo\\.gl",
   "org": "Google"
  },
  {
@@ -16,7 +16,11 @@
   "org": "Apple"
  },
  {
-  "match": "facebook|instagram|whatsapp|threads\\.net|meta\\.com|fbcdn",
+  "match": "^x\\.com$|twitter\\.com|^t\\.co$",
+  "org": "X"
+ },
+ {
+  "match": "facebook|instagram|whatsapp|threads\\.net|meta\\.com|fbcdn|wa\\.me",
   "org": "Meta"
  },
  {
@@ -144,7 +148,7 @@
   "org": "Canva"
  },
  {
-  "match": "xhamster|xvideos|pornhub|xnxx|stripchat|onlyfans|redtube",
+  "match": "pornhub|xvideos|xhamster|xnxx|stripchat|onlyfans|redtube|faphouse|xfuck|fuck|xxx|porn|escort|listcrawler|missav|exhentai|spankbang|boyfriendtv|hanime|nhentai|hitomi|jav|erome|camwhores|chaturbate|bongacams",
   "org": "(adult)"
  }
 ]

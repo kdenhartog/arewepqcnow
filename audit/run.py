@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 
 from .capture import capture_chain
 from .classify import is_pq_signature
-from .domains import INDEX_URL, dedupe_domains, fetch_crux_domains, http_get, load_ownership
+from .domains import MAJESTIC_URL, dedupe_domains, drop_orgs, fetch_majestic_top, http_get, load_ownership
 from .roots import find_root
 
 MIN_SUCCESSFUL = 50
@@ -41,10 +41,21 @@ def run_audit(domains: list[str], ownership: list, bundle: dict,
         }
         from .domains import org_for
         row["org"] = org_for(host, ownership)
-        root = find_root(
-            [cap.get("last_issuer_dn") or "", cap.get("leaf_issuer_dn") or "", cap.get("last_subject_dn") or ""],
-            bundle,
-        )
+        # Browser-accurate walk: stop at the first served certificate that is a
+        # trust anchor (subject DN in bundle), else chase its AKI to a root SKI.
+        root = None
+        for cert in cap.get("certs") or []:
+            root = find_root([cert.get("subject") or ""], bundle)
+            if root is None:
+                root = find_root([], bundle, keyid_candidates=[cert.get("aki") or ""])
+            if root:
+                break
+        if root is None:  # legacy fallback: captures without per-cert data
+            root = find_root(
+                [cap.get("last_issuer_dn") or "", cap.get("leaf_issuer_dn") or "", cap.get("last_subject_dn") or ""],
+                bundle,
+                keyid_candidates=[cap.get("last_aki") or "", cap.get("leaf_aki") or ""],
+            )
         if root:
             row.update(root_cn=root["cn"], root_org=root["org"], root_sigalg=root["sigalg"],
                        pq=is_pq_signature(root["sigalg"]))
@@ -60,7 +71,7 @@ def run_audit(domains: list[str], ownership: list, bundle: dict,
                  for k, v in sorted(root_counter.items(), key=lambda kv: -kv[1])]
     return {
         "as_of": _as_of(),
-        "source": {"name": "CrUX top domains", "url": INDEX_URL},
+        "source": {"name": "Majestic Million top domains", "url": MAJESTIC_URL},
         "summary": {
             "tested": len(sites),
             "pq_anchored": sum(1 for r in sites if r["pq"]),
@@ -73,8 +84,9 @@ def run_audit(domains: list[str], ownership: list, bundle: dict,
     }
 
 
-def write_latest(result: dict, path: str) -> bool:
-    if result["summary"]["tested"] < MIN_SUCCESSFUL:
+def write_latest(result: dict, path: str, min_ok: int | None = None) -> bool:
+    min_ok = MIN_SUCCESSFUL if min_ok is None else min_ok
+    if result["summary"]["tested"] < min_ok:
         return False
     import os, tempfile
     fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path) or ".", text=True)
@@ -104,7 +116,7 @@ def _load_bundle(cache_path: str) -> dict:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="audit.run")
-    ap.add_argument("--limit", type=int, default=140)
+    ap.add_argument("--limit", type=int, default=50)
     ap.add_argument("--out", default="data/latest.json")
     ap.add_argument("--ownership", default="data/ownership.json")
     ap.add_argument("--bundle-cache", default="data/cache/cacert.pem")
@@ -114,17 +126,20 @@ def main(argv=None) -> int:
     try:
         ownership = load_ownership(args.ownership)
         bundle = _load_bundle(args.bundle_cache)
-        domains = dedupe_domains(fetch_crux_domains(args.limit), ownership)
+        domains = dedupe_domains(
+            drop_orgs(fetch_majestic_top(args.limit), ownership, {"(adult)"}),
+            ownership)
     except Exception as e:
         write_status(False, 0, args.status_out)
         print(f"audit fetch failed: {e}; latest.json left untouched", file=sys.stderr)
         return 1
     print(f"auditing {len(domains)} domains", file=sys.stderr)
     result = run_audit(domains, ownership, bundle, capture_fn=capture_chain)
+    floor = int(0.8 * len(domains))  # publish when ≥80% of the sample captured
     write_status(True, result["summary"]["tested"], args.status_out)
-    if not write_latest(result, args.out):
+    if not write_latest(result, args.out, min_ok=floor):
         write_status(False, result["summary"]["tested"], args.status_out)
-        print(f"FAIL-SOFT: only {result['summary']['tested']} captures (< {MIN_SUCCESSFUL}); "
+        print(f"FAIL-SOFT: only {result['summary']['tested']} captures (< floor {floor}); "
               f"{args.out} left untouched", file=sys.stderr)
         return 1
     s = result["summary"]
