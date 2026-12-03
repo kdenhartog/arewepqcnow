@@ -34,6 +34,7 @@ def test_dead_and_refused_patterns_removed():
     assert ".eta-yes" not in STYLE and ".eta-unclear" not in STYLE
     assert ".ok-pill" not in STYLE and ".warn-pill" not in STYLE and ".pilot-pill" not in STYLE
     assert ".certpill" not in STYLE and ".legend" not in STYLE
+    assert ".alg" not in STYLE and ".bstack" not in STYLE  # algorithm chips gone from page 1
 
 
 def test_reduced_motion_still_declared():

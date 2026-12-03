@@ -133,17 +133,6 @@ p { text-wrap: pretty; }
 
 .notyet { color: var(--muted); }
 
-/* algorithm pills */
-.alg {
-  display: inline-flex; align-items: center; gap: .38rem;
-  padding: .12rem .55rem .12rem .45rem; border-radius: 8px;
-  font-size: .8rem; font-weight: 600; white-space: nowrap;
-}
-.alg .agi { width: 13px; height: 13px; flex: none; }
-.alg .agi * { fill: currentColor; }
-.alg .agi path[fill="none"], .alg .agi path[stroke] { stroke: currentColor; fill: none; }
-.alg-pq { background: var(--pass-bg); color: var(--pass); }
-
 /* ETA: plain text; citations are small corner icon links */
 .unclear { color: var(--muted); }
 .srclink { display: inline-flex; align-items: center; justify-content: center;
@@ -180,8 +169,7 @@ tbody tr:last-child td { border-bottom: 0; }
 .bline:last-child { border-bottom: 0; }
 .bid { display: inline-flex; align-items: center; gap: .4rem; min-width: 8rem; }
 .bname { font-weight: 700; font-size: .82rem; line-height: 1.25; }
-.bstack { color: var(--muted); font-size: .72rem; }
-.bkem { min-width: 5.5rem; }
+.bkem { min-width: 7.5rem; }
 .bcertwrap { flex: 1 1 22rem; min-width: 0; }
 .bcert { color: var(--ink-soft); font-size: .72rem; }
 

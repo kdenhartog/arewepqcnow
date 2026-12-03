@@ -57,7 +57,7 @@ def test_index_dotgrid_marks_pq_handshakes_solid():
     # the strip reads as a bar: solid dots lead, hollow dots trail (domain order
     # alone would put the hollow mystery.example first)
     assert html.index('class="dot pq"') < html.index('class="dot"')
-    assert f'{_pq_handshakes(latest)} PQ handshakes' in html
+    assert f'{_pq_handshakes(latest)} quantum-safe connections' in html
 
 
 def test_root_table_pq_column_only_when_a_root_is_pq():
@@ -88,8 +88,10 @@ def test_root_table_rows_counts_eta_and_mobile_labels():
     assert "Unclear" in html
     # stacked mobile table labels every value
     assert 'data-label="Sites"' in html
-    assert 'data-label="Algorithm"' in html
-    assert 'data-label="PQ migration"' in html
+    assert 'data-label="Quantum-safe plans"' in html
+    # no algorithm column: RSA/ECDSA is cryptographer detail; crt.sh carries it
+    assert 'data-label="Algorithm"' not in html and '>Algorithm<' not in html
+    assert 'class="alg' not in html
     # ETA is plain text, not another colored pill; citation is an icon link
     assert 'eta-yes' not in html and 'eta-unclear' not in html
     assert 'class="srclink"' in html
@@ -170,17 +172,15 @@ def test_browsers_section_renders_full_text_and_citations():
     assert 'class="bcard"' not in html
     assert "Chrome" in html and "Safari" in html
     assert "66%" not in html  # usage shares are not published
-    assert "ML-KEM" in html
-    assert "engine" in html and "TLS library" in html  # section note names the stacked line
-    assert html.count('class="bstack"') == 2
-    assert "BoringSSL" in html and "Apple CoreTLS" in html
-    assert "https://www.chromium.org/Home/chromium-security/post-quantum-auth-roadmap/" in html
-    # full status text is visible; no hover-only clamped pills
-    assert "Merkle Tree pilot (CQRP); no PQ X.509 roots" in html
-    assert "Hover" not in html
-    # one status color on the page: green check text, neutral plain-text statuses
-    assert 'ok-pill' not in html and 'warn-pill' not in html and 'pilot-pill' not in html
-    assert 'class="certpill"' not in html
+    # no cryptographer detail on the general page: engine/TLS stacks and algorithm
+    # names stay in the data files and methodology
+    assert "BoringSSL" not in html and "CoreTLS" not in html
+    assert "ML-KEM" not in html
+    assert 'quantum-safe ✓' in html
+    # status text is plain words; the precise wording rides in the title attribute
+    assert "testing quantum-safe certificates; none accepted yet" in html
+    assert "no quantum-safe certificates accepted yet" in html
+    assert 'title="Merkle Tree pilot (CQRP); no PQ X.509 roots"' in html
     # citations live in the card's top-right corner, not inline under the status text
     assert 'class="srclink"' in html
     assert 'title="source 2026-02-27"' in html
@@ -215,5 +215,5 @@ def test_sitedrop_open_by_default_marks_pqc_handshake_sites():
     html = render_index(latest)
     assert '<details class="sitedrop card" open>' in html   # the per-site answer is not hidden
     assert 'class="sitechip pq"' in html          # green PQ-handshake chip
-    pq_note = f'{sum(1 for r in latest["sites"] if r.get("pq_kem"))} PQ handshakes'
+    pq_note = f'{sum(1 for r in latest["sites"] if r.get("pq_kem"))} quantum-safe connections'
     assert pq_note in html

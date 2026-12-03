@@ -2,7 +2,7 @@
 
 import html as _html
 
-from audit.classify import is_pq_signature, sig_family
+from audit.classify import is_pq_signature
 
 CHROME_QUOTE = ("Chrome has no immediate plan to add traditional X.509 certificates "
                 "containing post-quantum cryptography to the Chrome Root Store.")
@@ -16,16 +16,6 @@ _PAGE_DESCRIPTIONS = {
                  "certificates, each with a primary source."),
     "methodology": "How the PQ Root Watch audit works, and where every claim comes from.",
 }
-
-# Small inline SVG glyphs per signature family so rows scan without reading.
-_ALG_GLYPHS = {
-    "RSA": '<svg class="agi" viewBox="0 0 14 14" aria-hidden="true"><circle cx="4.2" cy="7" r="2.6"/><rect x="6.4" y="6.2" width="6.6" height="1.7" rx="0.8"/><rect x="10.4" y="8" width="1.7" height="1.7"/></svg>',
-    "ECDSA": '<svg class="agi" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 11 C4 3, 9 3, 13 6" fill="none" stroke-width="1.8"/><circle cx="4" cy="6.4" r="1.5"/><circle cx="10" cy="5" r="1.5"/></svg>',
-    "ML-DSA": '<svg class="agi" viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="1.5" width="3.4" height="3.4" rx="0.7"/><rect x="5.3" y="5.3" width="3.4" height="3.4" rx="0.7"/><rect x="9.1" y="1.5" width="3.4" height="3.4" rx="0.7"/><rect x="1.5" y="9.1" width="3.4" height="3.4" rx="0.7"/><rect x="9.1" y="9.1" width="3.4" height="3.4" rx="0.7"/></svg>',
-    "SLH-DSA": '<svg class="agi" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="2.2" r="1.6"/><circle cx="3.6" cy="7" r="1.6"/><circle cx="10.4" cy="7" r="1.6"/><circle cx="1.6" cy="11.6" r="1.6"/><circle cx="5.6" cy="11.6" r="1.6"/><circle cx="9.4" cy="11.6" r="1.6"/><circle cx="12.4" cy="11.6" r="1.2"/></svg>',
-    "unknown": '<svg class="agi" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke-width="1.8"/><circle cx="7" cy="7" r="1.4"/></svg>',
-}
-
 
 _SRC_GLYPH = ('<svg class="srcicon" viewBox="0 0 16 16" aria-hidden="true">'
               '<path d="M4.5 11.5 L11.5 4.5 M6 4.5 h5.5 v5.5" fill="none" '
@@ -52,16 +42,6 @@ def _src_link(url, date, icons=None) -> str:
         icon = _SRC_GLYPH
     return (f'<a class="srclink" href="{_html.escape(str(url), quote=True)}" '
             f'title="source {_html.escape(str(date or ""))}">{icon}</a>')
-
-
-def _alg_pill(sigalg: str) -> str:
-    family = sig_family(sigalg)
-    slug = "pq" if family in ("ML-DSA", "SLH-DSA") else family.lower().replace("-", "")
-    icon = _ALG_GLYPHS.get(family, _ALG_GLYPHS["unknown"])
-    label = family if family != "unknown" else "other"
-    title = _html.escape(sigalg, quote=True)
-    return (f'<span class="alg alg-{slug}" title="signature algorithm: {title}">'
-            f'{icon}<span>{_html.escape(label)}</span></span>')
 
 
 def base(title: str, body: str, updated: str, home: bool = False,
@@ -97,29 +77,32 @@ def base(title: str, body: str, updated: str, home: bool = False,
 </html>"""
 
 
+_BROWSERS_PLAIN = {
+    "pilot": "testing quantum-safe certificates; none accepted yet",
+    "no": "no quantum-safe certificates accepted yet",
+}
+
+
 def _browsers_section(browsers: list, icons=None) -> str:
     cards = []
     for b in browsers:
-        kem = '<span class="ok">ML-KEM &#10003;</span>' if b.get("kem_ok") \
+        kem = '<span class="ok">quantum-safe ✓</span>' if b.get("kem_ok") \
             else '<span class="notyet">not yet</span>'
         certs_full = _html.escape(str(b.get("certs") or "unknown"), quote=True)
-        certs = (f'<span class="bcert" title="{certs_full}">'
-                 f'{_html.escape(b.get("certs") or "unknown")}</span>')
+        shown = _BROWSERS_PLAIN.get(str(b.get("certs_state") or ""),
+                                    str(b.get("certs") or "unknown"))
+        certs = (f'<span class="bcert" title="{certs_full}">{_html.escape(shown)}</span>')
         cite = _src_link(b.get("citation_url"), b.get("citation_date"), icons)
-        engine = _html.escape(b.get("engine") or "?")
-        tls = _html.escape(b.get("tls") or "?")
         cards.append(f"""<div class="bline">
 <div class="bid"><span class="bname">{_html.escape(b["browser"])}</span>{cite}</div>
-<div class="bstack">{engine} &middot; {tls}</div>
 <div class="bkem">{kem}</div>
 <div class="bcertwrap">{certs}</div>
 </div>""")
     return f"""
 <section class="card browsers">
 <h2>Can your browser verify post-quantum?</h2>
-<p class="note">Per browser: engine and TLS library, then the ML-KEM handshake
-status in stable releases and each root program's public position on
-post-quantum roots.</p>
+<p class="note">Whether each browser already makes quantum-safe connections,
+and where it stands on quantum-safe certificates.</p>
 <div class="blist">
 {''.join(cards)}
 </div>
@@ -199,8 +182,7 @@ def index_page(latest: dict, icons=None) -> str:
 <td class="root-name"><a href="{cn_url}">{_html.escape(root_name)}</a></td>
 <td class="count" data-label="Sites">{t["sites"]}</td>
 {pq_mark}
-<td data-label="Algorithm">{_alg_pill(t["sigalg"])}</td>
-<td class="eta-cell" data-label="PQ migration">{eta}</td>
+<td class="eta-cell" data-label="Quantum-safe plans">{eta}</td>
 </tr>""")
 
     # folded per-root site mapping (developer detail)
@@ -225,7 +207,7 @@ def index_page(latest: dict, icons=None) -> str:
             chips.append(f'<span class="{cls}"{tip}>{_html.escape(d)}{mark}</span>')
         groups.append(f'<div class="sgroup"><b>{_html.escape(name)}</b>'
                       f'<span class="sgcount">{len(sites)}</span>{" ".join(chips)}</div>')
-    kem_note = f' &middot; {pq_kem_count} PQ handshakes' if pq_kem_count else ""
+    kem_note = f' &middot; {pq_kem_count} quantum-safe connections' if pq_kem_count else ""
     sitedrop = f"""
 <details class="sitedrop card" open>
 <summary>Sites behind each certificate <span class="chip-count">{tested} sites, {len(by_root)} roots{kem_note}</span></summary>
@@ -255,14 +237,14 @@ audit trail ship in the repo's data files.</p>
 <h2>Root certificates behind the top {tested} sites</h2>
 <div class="tablewrap">
 <table>
-<thead><tr><th>Root certificate</th><th class="num">Sites</th>{pq_head}<th>Algorithm</th><th>PQ migration</th></tr></thead>
+<thead><tr><th>Root certificate</th><th class="num">Sites</th>{pq_head}<th>Quantum-safe plans</th></tr></thead>
 <tbody>
 {''.join(rows)}
 </tbody>
 </table>
 </div>
 <p class="note">{s["distinct_roots"]} distinct roots behind the {tested} sites.
-"Unclear" means no public migration commitment was found as of the review
+"Unclear" means no public plan to switch has been announced as of the review
 date.</p>
 </section>
 {sitedrop}"""
@@ -401,15 +383,16 @@ name substrings mldsa, dilithium, slh and sphincs. Every root links to its
 crt.sh entry so anyone can check the work.</p></section>
 
 <section class="card"><h2>Browser verification</h2>
-<p>The browser cards list the most-used browsers by global usage share
+<p>The browser rows list the most-used browsers by global usage share
 (StatCounter GlobalStats, reviewed monthly). Handshake status reflects ML-KEM
 hybrid key exchange in stable releases. Certificate status reflects each root
 program's public position on post-quantum roots today: none accepts PQ roots
 in production stores yet. Chrome is piloting Merkle Tree
 Certificates through its Quantum-resistant Root Program, Edge follows the
 Chrome root program, Samsung Internet follows Chromium, and Safari and Firefox
-have no public PQ root-store acceptance yet. Each card links its citation
-when its maker has published one.</p></section>
+have no public PQ root-store acceptance yet. Each row links its citation
+when its maker has published one; engine and TLS-library detail per browser
+ships in the repo's data files.</p></section>
 
 <section class="card"><h2>When the audit fails</h2>
 <p>Fail-soft by design: a run that captures under 80% of its sample exits
