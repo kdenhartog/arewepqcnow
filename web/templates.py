@@ -73,7 +73,7 @@ def index_page(latest: dict) -> str:
 <div class="score">{pq} / {tested}</div>
 <div class="bar" role="img" aria-label="post-quantum anchored share of top sites">
 <div class="bar-fill" style="width: {pct:g}%"></div></div>
-<p class="note">as of {latest["as_of"]}{untested_note} &middot; {s["distinct_roots"]} roots{top_note}</p>
+<p class="note">as of {latest["as_of"][:10]}{untested_note} &middot; {s["distinct_roots"]} roots{top_note}</p>
 </section>
 <section class="card statement">
 {_statement(latest)}
@@ -87,7 +87,7 @@ def index_page(latest: dict) -> str:
 </tbody>
 </table>
 </section>"""
-    return base("PQ Root Watch", body, latest["as_of"])
+    return base("PQ Root Watch", body, latest["as_of"][:10])
 
 
 def timeline_page(entries: list, now) -> str:
