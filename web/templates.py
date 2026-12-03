@@ -90,3 +90,32 @@ The largest: {s["top_roots"][0]["cn"]} ({s["top_roots"][0]["org"]}) with
 </table>
 </section>"""
     return base("PQ Root Watch", body, latest["as_of"])
+
+
+def timeline_page(entries: list, now) -> str:
+    from build import stale  # single source of truth for the 30-day rule
+
+    rows = []
+    for e in entries:
+        badges = ""
+        if e.get("changed"):
+            badges += ' <span class="badge changed">changed</span>'
+        if stale(e.get("last_reviewed"), now):
+            badges += ' <span class="badge warn">stale</span>'
+        strength = e.get("claim_strength", "")
+        rows.append(f"""<li class="entry">
+<div class="entry-head"><span class="date">{e.get("date", "?")}</span>
+<strong>{e.get("org", "?")}</strong>
+<span class="strength">{strength}</span>{badges}</div>
+<a href="{e.get("url", "#")}">{e.get("title", "(untitled)")}</a>
+<p>{e.get("summary", "")}</p>
+</li>""")
+    body = f"""
+<section class="headline"><h1>Announcements &amp; timeline</h1>
+<p class="note">Dated, sourced entries: what was announced, what shifted. Curated
+weekly; badges flag entries changed after publication or not human-reviewed in
+over 30 days.</p></section>
+<ul class="timeline">
+{''.join(rows)}
+</ul>"""
+    return base("Announcements - PQ Root Watch", body, f"{now.isoformat()}")

@@ -1,0 +1,32 @@
+[
+ {
+  "date": "2026-02-27",
+  "org": "Google / Chrome",
+  "claim_strength": "official blog",
+  "title": "Cultivating a robust and efficient quantum-safe HTTPS",
+  "url": "https://blog.google/security/cultivating-a-robust-and-efficient-quantum-safe-https/",
+  "summary": "Chrome: no immediate plan to add traditional X.509 PQ certificates to the Chrome Root Store; Merkle Tree Certificates path with CQRS phases (MTC bootstrapping Q1 2027, CQRS requirements Q3 2027).",
+  "changed": false,
+  "last_reviewed": "2026-12-03"
+ },
+ {
+  "date": "2026-02-27",
+  "org": "Chromium",
+  "claim_strength": "official docs",
+  "title": "Post-Quantum HTTPS Authentication Roadmap",
+  "url": "https://www.chromium.org/Home/chromium-security/post-quantum-auth-roadmap/",
+  "summary": "Four stages: PQ options, opt-in HRPQ, PQ-CA-only downgrade protection, far-future PQ-only clients.",
+  "changed": false,
+  "last_reviewed": "2026-12-03"
+ },
+ {
+  "date": "2026-10-28",
+  "org": "Chrome Root Program",
+  "claim_strength": "official docs",
+  "title": "Chrome Quantum-resistant Root Program - Testing Instructions",
+  "url": "https://googlechrome.github.io/chromerootprogram/cqrp/testing/",
+  "summary": "Testing instructions for the CQRP; Chrome will not add traditional X.509 certificates containing PQ to its root store.",
+  "changed": false,
+  "last_reviewed": "2026-12-03"
+ }
+]

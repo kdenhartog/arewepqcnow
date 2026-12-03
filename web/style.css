@@ -17,3 +17,9 @@ th { color: #55555f; font-weight: 600; }
 code { font-size: 0.82rem; word-break: break-all; }
 footer { max-width: 60rem; margin: 0 auto; padding: 1rem; color: #55555f; font-size: 0.88rem; }
 a { color: #0b5394; }
+ul.timeline { list-style: none; padding: 0; }
+.timeline .entry { border-bottom: 1px solid #dddddd; padding: 0.8rem 0; }
+.entry-head { display: flex; gap: 0.6rem; align-items: baseline; }
+.entry .date { color: #55555f; font-variant-numeric: tabular-nums; }
+.entry .strength { color: #7a7a85; font-size: 0.85rem; }
+.badge.changed { background: #d9ecff; color: #0b5394; }
