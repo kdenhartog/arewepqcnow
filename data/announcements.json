@@ -7,7 +7,7 @@
   "url": "https://blog.google/security/cultivating-a-robust-and-efficient-quantum-safe-https/",
   "summary": "Chrome will not add post-quantum versions of today's certificates to its root store; it is building a new certificate type instead, with early steps in early 2027 and full root store requirements by mid-2027.",
   "changed": false,
-  "last_reviewed": "2026-12-03"
+  "last_reviewed": "2026-12-04"
  },
  {
   "date": "2026-02-27",
@@ -17,7 +17,7 @@
   "url": "https://www.chromium.org/Home/chromium-security/post-quantum-auth-roadmap/",
   "summary": "A four stage roadmap, from testing post-quantum options today to a future where only post-quantum clients connect.",
   "changed": false,
-  "last_reviewed": "2026-12-03"
+  "last_reviewed": "2026-12-04"
  },
  {
   "date": "2026-10-28",
@@ -27,16 +27,46 @@
   "url": "https://googlechrome.github.io/chromerootprogram/cqrp/testing/",
   "summary": "How sites can test against Chrome's new root program today; Chrome will not add post-quantum versions of today's certificates to its root store.",
   "changed": false,
-  "last_reviewed": "2026-12-03"
-},
-{
+  "last_reviewed": "2026-12-04"
+ },
+ {
+  "date": "2026-11-30",
+  "org": "Anthropic",
+  "claim_strength": "official statement",
+  "title": "Anthropic publishes lattice cryptography papers found by Claude",
+  "url": "https://x.com/AnthropicAI/status/2127538548119339339",
+  "summary": "Anthropic released theoretical papers on lattice cryptography, including an algorithm that in theory solves the math behind the ML-KEM and ML-DSA post-quantum standards asymptotically faster on quantum computers, but only at key sizes far larger than used in practice, so no practical threat to deployed systems. The results lower long-term confidence in structured lattices; Anthropic recommends continuing the post-quantum transition with hybrid, agile setups.",
+  "changed": false,
+  "last_reviewed": "2026-12-04"
+ },
+ {
+  "date": "2026-12-02",
+  "org": "NSA",
+  "claim_strength": "official press release",
+  "title": "NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems",
+  "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+  "summary": "NSA advises National Security Systems owners, operators, and vendors to immediately accelerate the transition to post-quantum cryptography, citing recent responsibly disclosed discoveries from frontier AI companies alongside quantum computing concerns. Organizations must prioritize CNSA 2.0 implementation, inventory cryptographic dependencies, favor quantum-resistant firmware signatures and hardware roots of trust in acquisitions, and build cryptographic agility into systems.",
+  "changed": false,
+  "last_reviewed": "2026-12-04"
+ },
+ {
+  "date": "2026-12-02",
+  "org": "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle",
+  "claim_strength": "official statement",
+  "title": "Joint statement on transition to post-quantum cryptography",
+  "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+  "summary": "Eight companies jointly endorse US government guidance urging organizations to adopt NIST's post-quantum cryptography standards and accelerate the migration as soon as possible. Follows the NSA, CISA and ONCD statement that recent cryptanalytic advances affect some cryptography in use but pose no immediate, widespread threat.",
+  "changed": false,
+  "last_reviewed": "2026-12-04"
+ },
+ {
   "date": "2026-12-03",
   "org": "Cloudflare",
   "claim_strength": "official blog",
   "title": "Cloudflare will be fully post-quantum in 2027",
   "url": "https://blog.cloudflare.com/project-quantum-leap/",
-        "summary": "Cloudflare accelerated its fully post-quantum target from 2029 to 2027, citing AI-accelerated research on cryptography and a joint NSA, CISA and ONCD statement. 73% of browser connections to its network already use post-quantum encryption; it plans to issue its first Merkle Tree certificates in early 2027 and launch a post-quantum certificate authority next year.",
-        "changed": false,
-        "last_reviewed": "2026-12-04"
+  "summary": "Cloudflare accelerated its fully post-quantum target from 2029 to 2027, citing AI-accelerated research on cryptography and a joint NSA, CISA and ONCD statement. 73% of browser connections to its network already use post-quantum encryption; it plans to issue its first Merkle Tree certificates in early 2027 and launch a post-quantum certificate authority next year.",
+  "changed": false,
+  "last_reviewed": "2026-12-04"
  }
 ]
