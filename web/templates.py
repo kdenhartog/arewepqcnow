@@ -2,28 +2,42 @@
 
 import html as _html
 
-from audit.classify import is_pq_signature
+from audit.classify import is_pq_signature, sig_family
 
 CHROME_QUOTE = ("Chrome has no immediate plan to add traditional X.509 certificates "
                 "containing post-quantum cryptography to the Chrome Root Store.")
 
+# Small inline SVG glyphs per signature family so rows scan without reading.
+_ALG_GLYPHS = {
+    "RSA": '<svg class="agi" viewBox="0 0 14 14" aria-hidden="true"><circle cx="4.2" cy="7" r="2.6"/><rect x="6.4" y="6.2" width="6.6" height="1.7" rx="0.8"/><rect x="10.4" y="8" width="1.7" height="1.7"/></svg>',
+    "ECDSA": '<svg class="agi" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 11 C4 3, 9 3, 13 6" fill="none" stroke-width="1.8"/><circle cx="4" cy="6.4" r="1.5"/><circle cx="10" cy="5" r="1.5"/></svg>',
+    "ML-DSA": '<svg class="agi" viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="1.5" width="3.4" height="3.4" rx="0.7"/><rect x="5.3" y="5.3" width="3.4" height="3.4" rx="0.7"/><rect x="9.1" y="1.5" width="3.4" height="3.4" rx="0.7"/><rect x="1.5" y="9.1" width="3.4" height="3.4" rx="0.7"/><rect x="9.1" y="9.1" width="3.4" height="3.4" rx="0.7"/></svg>',
+    "SLH-DSA": '<svg class="agi" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="2.2" r="1.6"/><circle cx="3.6" cy="7" r="1.6"/><circle cx="10.4" cy="7" r="1.6"/><circle cx="1.6" cy="11.6" r="1.6"/><circle cx="5.6" cy="11.6" r="1.6"/><circle cx="9.4" cy="11.6" r="1.6"/><circle cx="12.4" cy="11.6" r="1.2"/></svg>',
+    "unknown": '<svg class="agi" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke-width="1.8"/><circle cx="7" cy="7" r="1.4"/></svg>',
+}
+
+
+def _alg_pill(sigalg: str) -> str:
+    family = sig_family(sigalg)
+    slug = family.lower().replace("-", "")
+    icon = _ALG_GLYPHS.get(family, _ALG_GLYPHS["unknown"])
+    label = family if family != "unknown" else "other"
+    title = _html.escape(sigalg, quote=True)
+    return (f'<span class="alg alg-{slug}" title="signature algorithm: {title}">'
+            f'{icon}<span>{_html.escape(label)}</span></span>')
+
+
 def _statement(latest: dict) -> str:
+    s = latest["summary"]
     return f"""<p>Millions of websites share one thing: their security depends on
 a small group of root certificates. A root certificate works like a digital
-notary &mdash; a trusted official who checks identities and signs papers
-others can rely on. A browser trusts a website because one of these
-digital notaries vouched for it. So watching the notaries shows how the Web is
-doing on its move to post-quantum security, and helps anyone check that their
-favorite sites are protected. Chrome has said it has no immediate plan to
-accept post-quantum versions of these certificates (February 2026). That is
-why the score above is zero for now.</p>"""
-
-METHOD_NOTE = ("How we measure: each site's TLS chain is captured live; the anchor "
-               "is identified against the Mozilla root bundle; a site counts as "
-               "quantum-safe only when the trust path a PQ-capable browser verifies by "
-               "default anchors to a post-quantum trust anchor. Sites whose chain "
-               "cannot be captured are excluded from the denominator and listed as "
-               "untestable. Full details on the methodology page.")
+notary, a trusted official who checks identities and signs papers others can
+rely on. A browser trusts a website because one of these digital notaries
+vouched for it. So watching the notaries shows how the Web is doing on its
+move to post-quantum security, and helps anyone check that their favorite
+sites are protected. Chrome has said it has no immediate plan to accept
+post-quantum versions of these certificates (February 2026). That is why the
+score above is zero for now.</p>"""
 
 
 def base(title: str, body: str, updated: str) -> str:
@@ -48,60 +62,137 @@ def base(title: str, body: str, updated: str) -> str:
 </html>"""
 
 
+def _browsers_section(browsers: list) -> str:
+    cards = []
+    for b in browsers:
+        share_bar = (f'<div class="bshare-bar"><i style="width:{b["share"]:.0f}%"></i></div>'
+                     if b.get("share") is not None else "")
+        share = f'{b["share"]:.0f}%' if b.get("share") is not None else "?"
+        kem = f'<span class="pill ok-pill">{_html.escape(b["kem"])}</span>' if b.get("kem_ok") \
+            else f'<span class="pill warn-pill">{_html.escape(b.get("kem") or "unknown")}</span>'
+        certs = f'<span class="pill pilot-pill">{_html.escape(b["certs"])}</span>' if b.get("certs_state") == "pilot" \
+            else f'<span class="pill warn-pill">{_html.escape(b.get("certs") or "unknown")}</span>'
+        cite = (f'<a class="bcite" href="{_html.escape(b["citation_url"], quote=True)}">source '
+                f'{_html.escape(str(b.get("citation_date") or ""))}</a>') if b.get("citation_url") else \
+            f'<span class="bcite">reviewed {_html.escape(str(b.get("last_reviewed") or ""))}</span>'
+        cards.append(f"""<div class="bcard">
+<div class="bhead"><span class="bname">{_html.escape(b["browser"])}</span><span class="bshare">{share}</span></div>
+{share_bar}
+<div class="bengine">{_html.escape(b.get("engine") or "")}</div>
+<div class="brow"><span class="blabel">PQC handshake</span>{kem}</div>
+<div class="brow"><span class="blabel">PQC certificates</span>{certs}</div>
+<div class="brow">{cite}</div>
+</div>""")
+    return f"""
+<section class="card browsers">
+<h2>Can your browser verify post-quantum?</h2>
+<p class="note">The five most-used browsers, by global usage share. Handshake
+status means ML-KEM hybrid key exchange in stable releases; certificate status
+is each root program's public position on post-quantum roots today.</p>
+<div class="browser-grid">
+{''.join(cards)}
+</div>
+</section>"""
+
+
 def index_page(latest: dict) -> str:
     s = latest["summary"]
     tested, pq = s["tested"], s["pq_anchored"]
     pct = (pq / tested * 100) if tested else 0.0
     untestable = s.get("untestable", [])
-    untested_note = (f" &middot; {len(untestable)} untestable" if untestable else "")
+    unverified = s.get("unverified_anchors") or []
+    untested_note = (f' &middot; {len(untestable)} untestable' if untestable else "")
+    unverified_note = (f' &middot; {len(unverified)} unverified' if unverified else "")
+    top_roots = s["top_roots"]
+    top_note = (f' &middot; top: {_html.escape(top_roots[0]["cn"])} ({top_roots[0]["sites"]})'
+                if top_roots else "")
     status_by_cn = {e["root_cn"]: e for e in latest.get("root_status") or []}
+    max_sites = max((t["sites"] for t in top_roots), default=1)
+
     rows = []
-    for t in s["top_roots"]:
+    for t in top_roots:
         st = status_by_cn.get(t["cn"])
         pq_mark = '<span class="ok">✓ PQ</span>' if is_pq_signature(t["sigalg"]) else '<span class="bad">✗ classical</span>'
         root_name = t["cn"] if t["cn"] != "?" else (t["org"] if t["org"] != "?" else "Unknown root")
         cn_url = f"https://crt.sh/?q={_html.escape(root_name, quote=True)}"
+        eta_full = _html.escape(str(st["eta"])) if st else ""
         if st and st.get("eta"):
-            cite = (f' &mdash; <a href="{_html.escape(st["citation_url"], quote=True)}">'
-                    f'announcement {_html.escape(str(st.get("citation_date") or ""))}</a>') if st.get("citation_url") else ""
-            eta = f'ETA {_html.escape(str(st["eta"]))}{cite}'
+            eta_year = _html.escape(str(st["eta"]).split(" (")[0])
+            eta = (f'<span class="eta eta-yes" title="{eta_full}">{eta_year}</span>'
+                   f'<a class="etalink" href="{_html.escape(st["citation_url"], quote=True)}" '
+                   f'title="announcement {_html.escape(str(st.get("citation_date") or ""))}">source</a>') \
+                if st.get("citation_url") else \
+                f'<span class="eta eta-yes" title="{eta_full}">{eta_year}</span>'
         elif st:
-            eta = (f'<span class="badge warn">Unclear</span> no public commitment '
-                   f'(reviewed {_html.escape(str(st.get("last_reviewed") or ""))})')
+            eta = (f'<span class="eta eta-unclear" title="no public commitment, reviewed '
+                   f'{_html.escape(str(st.get("last_reviewed") or ""))}">Unclear</span>')
         else:
-            eta = '<span class="badge warn">Unclear</span> no public commitment found'
-        rows.append(f'<tr><td class="root-name"><a href="{cn_url}">{_html.escape(root_name)}</a></td>'
-                    f'<td class="count">{t["sites"]}</td><td>{pq_mark}</td>'
-                    f'<td>{_html.escape(t["sigalg"])}</td><td>{eta}</td></tr>')
-    top_roots = s["top_roots"]
-    top_note = (f' &middot; top: {_html.escape(top_roots[0]["cn"])} ({top_roots[0]["sites"]})'
-                if top_roots else "")
-    unverified = s.get("unverified_anchors") or []
-    unverified_note = (f' &middot; {len(unverified)} unverified' if unverified else "")
+            eta = '<span class="eta eta-unclear" title="no public commitment found">Unclear</span>'
+        bar = int(t["sites"] / max_sites * 100)
+        rows.append(f"""<tr>
+<td class="root-name"><a href="{cn_url}">{_html.escape(root_name)}</a></td>
+<td class="count" style="background:linear-gradient(90deg, rgba(23,124,67,.12) {bar}%, transparent {bar}%)">{t["sites"]}</td>
+<td>{pq_mark}</td>
+<td>{_alg_pill(t["sigalg"])}</td>
+<td class="eta-cell">{eta}</td>
+</tr>""")
+
+    # folded per-root site mapping (developer detail)
+    by_root: dict[str, tuple[str, list]] = {}
+    for r in latest.get("sites") or []:
+        cn = r.get("root_cn") or "?"
+        org = r.get("root_org") or "?"
+        name = cn if cn != "?" else (org if org != "?" else "Unknown root")
+        key = name if r.get("root_cn") else (r.get("issuer_dn") or "?")
+        by_root.setdefault(key, (name, []))
+        by_root[key][1].append(r["domain"])
+    groups = []
+    for key, (name, sites) in sorted(by_root.items(), key=lambda kv: -len(kv[1][1])):
+        chips = " ".join(f'<span class="sitechip">{_html.escape(d)}</span>' for d in sorted(sites))
+        groups.append(f'<div class="sgroup"><b>{_html.escape(name)}</b>'
+                      f'<span class="sgcount">{len(sites)}</span>{chips}</div>')
+    sitedrop = f"""
+<details class="sitedrop card">
+<summary>Sites behind each certificate <span class="chip-count">{tested} sites, {len(by_root)} roots</span></summary>
+<div class="site-groups">
+{''.join(groups)}
+</div>
+<p class="note">Developer detail: per-site chain data, CT log links and the full
+audit trail ship in the repo's data files.</p>
+</details>"""
+
+    browsers_section = _browsers_section(latest.get("browsers") or []) \
+        if latest.get("browsers") else ""
+
     body = f"""
 <section class="card hero">
-{f'<div class="badge failbadge">audit failed on {latest["audit_status"]["as_of"][:10]} &mdash; showing last-good data</div>' if not latest.get("audit_status", {"ok": True}).get("ok", True) else ''}
+{f'<div class="badge failbadge">audit failed on {latest["audit_status"]["as_of"][:10]} &middot; showing last-good data</div>' if not latest.get("audit_status", {"ok": True}).get("ok", True) else ''}
 <h1>Are the web's trust anchors quantum-safe yet?</h1>
 <div class="score">{pq} / {tested}</div>
 <div class="bar" role="img" aria-label="post-quantum anchored share of top sites">
 <div class="bar-fill" style="width: {pct:g}%"></div></div>
-<p class="note">as of {latest["as_of"][:10]}{untested_note}{unverified_note} &middot; {s["distinct_roots"]} roots{top_note}</p>
+<p class="note">as of {latest["as_of"][:10]}{untested_note}{unverified_note} &middot;
+{s["distinct_roots"]} roots{top_note}</p>
 </section>
 <section class="card statement">
 {_statement(latest)}
 </section>
+{browsers_section}
 <section class="card sites">
 <h2>Root certificates behind the top 50 sites</h2>
+<div class="tablewrap">
 <table>
-<thead><tr><th>Root certificate</th><th>Sites relying on it</th><th>PQC ready?</th><th>Algorithm</th><th>Migration ETA</th></tr></thead>
+<thead><tr><th>Root certificate</th><th class="num">Sites</th><th>PQC ready?</th><th>Algorithm</th><th>Migration ETA</th></tr></thead>
 <tbody>
 {''.join(rows)}
 </tbody>
 </table>
-<p class="note">Per-site chains (with CT log links) remain available in
-<a href="https://github.com/">the repo's data files</a>; "Unclear" means no
-public migration commitment was found as of the review date.</p>
-</section>"""
+</div>
+<p class="note">"Unclear" means no public migration commitment was found as of
+the review date. Algorithm pills show the signature family; hover for the
+exact algorithm.</p>
+</section>
+{sitedrop}"""
     return base("PQ Root Watch", body, latest["as_of"][:10])
 
 
@@ -111,25 +202,24 @@ def timeline_page(entries: list, now) -> str:
     entries = sorted(entries, key=lambda e: e.get("date", ""), reverse=True)
     rows = []
     for e in entries:
+        esc = lambda v: _html.escape(str(v))
+        url = _html.escape(str(e.get("url", "#")), quote=True)
         badges = ""
         if e.get("changed"):
             badges += ' <span class="badge changed">changed</span>'
         if stale(e.get("last_reviewed"), now):
             badges += ' <span class="badge warn">stale</span>'
-        strength = e.get("claim_strength", "")
-        esc = lambda v: _html.escape(str(v))
-        url = _html.escape(str(e.get("url", "#")), quote=True)
         rows.append(f"""<li class="entry">
 <div class="entry-head"><span class="date">{esc(e.get("date", "?"))}</span>
 <strong>{esc(e.get("org", "?"))}</strong>
-<span class="strength">{esc(strength)}</span>{badges}</div>
+<span class="strength">{esc(e.get("claim_strength", ""))}</span>{badges}</div>
 <a href="{url}">{esc(e.get("title", "(untitled)"))}</a>
 <p>{esc(e.get("summary", ""))}</p>
 </li>""")
     body = f"""
 <section class="headline"><h1>Announcements &amp; timeline</h1>
-<p class="note">Announcements and related reading &mdash; the context for the
-number on the <a href="index.html">front page</a>.</p></section>
+<p class="note">Announcements and related reading: the context for the number
+on the <a href="index.html">front page</a>.</p></section>
 <ul class="timeline">
 {''.join(rows)}
 </ul>"""
@@ -140,76 +230,87 @@ def methodology_page(latest: dict, status: dict | None = None) -> str:
     s = latest["summary"]
     body = f"""
 <section class="card"><h1>Methodology</h1>
-<p class="note">How the front-page number is produced, why it is pinned at zero,
-and where every claim comes from.</p></section>
+<p class="note">How the front-page number is produced, why it is pinned at
+zero, and where every claim comes from.</p></section>
 
 <section class="card"><h2>What this page measures</h2>
 <p>Root certificate authorities are the Web's digital notaries: a notary is a
-trusted official who checks identities and signs papers, and a browser trusts a
-website because one of these notaries vouched for it. So if a quantum computer
-learns to fake a notary's seal, every site under it turns fakeable at once
-&mdash; which is why the notaries, not the sites, are the signal worth
-watching. The audit captures each top site's live TLS chain with
-<code>openssl s_client -showcerts</code>, walks to the trust anchor, and matches
-that anchor against Mozilla's root bundle. A site counts as quantum-safe only
-when the trust path a PQ-capable browser verifies by default anchors to a
-post-quantum trust anchor &mdash; a Merkle Tree certificate's tree-head key or a
-PQ-signed root; a classical cross-sign next to a PQ anchor doesn't count,
-because a quantum attacker forges the classical anchor and the chain falls with
-it. Sites whose chain can't be captured are excluded from the denominator (you
-see "0 / 97 &middot; 3 untestable" rather than a silently padded zero), and
-chains whose issuer DN doesn't match the bundle render as an
-<b>unverified anchor</b> and stay out of the concentration stats.</p></section>
+trusted official who checks identities and signs papers, and a browser trusts
+a website because one of these notaries vouched for it. So if a quantum
+computer learns to fake a notary's seal, every site under it turns fakeable at
+once, which is why the notaries, not the sites, are the signal worth watching.
+The audit captures each top site's live TLS chain with
+<code>openssl s_client -showcerts</code>, walks to the trust anchor, and
+matches that anchor against Mozilla's root bundle. A site counts as
+quantum-safe only when the trust path a PQ-capable browser verifies by default
+anchors to a post-quantum trust anchor: a Merkle Tree certificate's tree-head
+key or a PQ-signed root. A classical cross-sign next to a PQ anchor doesn't
+count, because a quantum attacker forges the classical anchor and the chain
+falls with it. Sites whose chain can't be captured are excluded from the
+denominator (you see "0 / 97 &middot; 3 untestable" rather than a silently
+padded zero), and chains whose issuer DN doesn't match the bundle render as an
+unverified anchor and stay out of the concentration stats.</p></section>
 
 <section class="card"><h2>Why the headline is pinned at zero</h2>
-<p>Chrome has no immediate plan to add traditional X.509 certificates containing
-post-quantum cryptography to the Chrome Root Store (Feb 2026), so under Chrome
-trust no such root can exist, and the ecosystem has split into three competing
-paths: Merkle Tree Certificates (Chrome's bet, standardized in the IETF PLANTS
-working group, with public MTC bootstrapping targeted Q1 2027 and Chrome
-Quantum-resistant Root Store requirements targeted Q3 2027), pure ML-DSA X.509
-chains, and composite signatures. So the headline should stay at zero until at
-least 2027 &mdash; likely longer. That is the finding, not a bug.</p></section>
+<p>Chrome has no immediate plan to add traditional X.509 certificates
+containing post-quantum cryptography to the Chrome Root Store (Feb 2026), so
+under Chrome trust no such root can exist, and the ecosystem has split into
+three competing paths: Merkle Tree Certificates (Chrome's bet, standardized in
+the IETF PLANTS working group, with public MTC bootstrapping targeted Q1 2027
+and Chrome Quantum-resistant Root Store requirements targeted Q3 2027), pure
+ML-DSA X.509 chains, and composite signatures. So the headline should stay at
+zero until at least 2027, likely longer. That is the finding, not a
+bug.</p></section>
 
 <section class="card"><h2>How the audit works</h2>
 <p>Daily, the sample is composed from three ranked sources:
 <a href="https://www.similarweb.com/top-websites/">SimilarWeb's top-50 traffic
 ranking</a> seeds the list (fetched locally through a real browser and
-committed &mdash; the free page is bot-walled to plain HTTP);
+committed, because the free page is bot-walled to plain HTTP);
 <a href="https://radar.cloudflare.com/domains">Cloudflare Radar's top-500
 most-traffic-ranked domains</a> extend it (deep but unordered); and the
 <a href="https://downloads.majestic.com/majestic_million.csv">Majestic
 Million</a> supplies rank order for the Radar set. Origins normalize to
 IDNA-ASCII hostnames, adult-content domains are excluded, sites owned by the
-same organization (or sharing a brand across TLDs &mdash; nginx.org and
-nginx.com are one operator) are deduplicated so the sample stays diverse, and
-the first 50 sites have their chains captured &mdash; 12 concurrent workers,
-12-second timeout each. When the committed sample goes stale, the audit falls
-back to Majestic alone and stamps the source on the page. Root identification
-normalizes distinguished names (whitespace and "=" spacing squashed,
-components lowercased and sorted, so
+same organization (or sharing a brand across TLDs: nginx.org and nginx.com are
+one operator) are deduplicated so the sample stays diverse, and the first 50
+sites have their chains captured, 12 concurrent workers, 12-second timeout
+each, with one retry for transient failures. When the committed sample goes
+stale, the audit falls back to Majestic alone and stamps the source on the
+page. Root identification normalizes distinguished names (whitespace and "="
+spacing squashed, components lowercased and sorted, so
 <code>C = US, O = DigiCert Inc</code> matches <code>C=US,O=DigiCert Inc</code>)
 or matches the served chain's authority-key identifier against the trust
-store's subject-key identifiers &mdash; the same way a browser stops at the
-first anchor it trusts &mdash; and looks them up in the bundle parsed from
-<code>curl.se/ca/cacert.pem</code>. Post-quantum detection keys on ML-DSA (OIDs
-2.16.840.1.101.3.4.3.17&ndash;19) and SLH-DSA (.20&ndash;.21) plus the name
-substrings mldsa, dilithium, slh and sphincs. Every root links to its crt.sh
-entry so anyone can check the work.</p></section>
+store's subject-key identifiers, the same way a browser stops at the first
+anchor it trusts, and looks them up in the bundle parsed from
+<code>curl.se/ca/cacert.pem</code>. Post-quantum detection keys on ML-DSA
+(OIDs 2.16.840.1.101.3.4.3.17&ndash;19) and SLH-DSA (.20&ndash;.21) plus the
+name substrings mldsa, dilithium, slh and sphincs. Every root links to its
+crt.sh entry so anyone can check the work.</p></section>
+
+<section class="card"><h2>Browser verification</h2>
+<p>The browser cards list the five most-used browsers by global usage share
+(StatCounter GlobalStats, reviewed monthly). Handshake status reflects ML-KEM
+hybrid key exchange in stable releases. Certificate status reflects each root
+program's public position on post-quantum roots today: none of the five
+accepts them in production stores yet. Chrome is piloting Merkle Tree
+Certificates through its Quantum-resistant Root Program, Edge follows the
+Chrome root program, Samsung Internet follows Chromium, and Safari and Firefox
+have no public PQ root-store acceptance yet. Each card links its citation;
+entries without a link carry a review date instead.</p></section>
 
 <section class="card"><h2>When the audit fails</h2>
 <p>Fail-soft by design: a run that captures under 80% of its sample exits
 non-zero and the previous day's data stays live, with an "audit failed" badge
-on the front page naming the date &mdash; because a red dashboard must never
-be a broken dashboard. Partial runs still publish, with the untestable count
-shown
+on the front page naming the date, because a red dashboard must never be a
+broken dashboard. Partial runs still publish, with the untestable count shown
 next to the headline.</p></section>
 
 <section class="card"><h2>Announcements and evidence</h2>
 <p>The <a href="timeline.html">timeline</a> is curated weekly from an automated
 Brave Search candidate scan plus human review. An entry may claim "announced"
-only with a primary, dated, org-authored source &mdash; official blog, official
-docs, or an official standards-body position &mdash; and each entry carries a
+only with a primary, dated, org-authored source: an official blog, official
+docs, or an official standards-body position. Each entry carries a
 claim-strength label (official blog &gt; official docs &gt; conference talk
 &gt; credible press). Press-only claims display but can't flip a checkmark.
 Today the audit found {s["distinct_roots"]} distinct roots behind
@@ -219,7 +320,10 @@ Today the audit found {s["distinct_roots"]} distinct roots behind
 <ul>
 <li><a href="https://blog.google/security/cultivating-a-robust-and-efficient-quantum-safe-https/">Google Security Blog: Cultivating a robust and efficient quantum-safe HTTPS</a> (2026-02-27)</li>
 <li><a href="https://www.chromium.org/Home/chromium-security/post-quantum-auth-roadmap/">Chromium: Post-Quantum HTTPS Authentication Roadmap</a> (2026-02-27)</li>
-<li><a href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">Chrome Quantum-resistant Root Program &mdash; testing instructions</a> (updated 2026-10-28)</li>
-<li><a href="https://curl.se/ca/cacert.pem">Mozilla CA bundle (curl.se)</a> &mdash; the trust list anchors are matched against</li>
+<li><a href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">Chrome Quantum-resistant Root Program (testing instructions)</a> (updated 2026-10-28)</li>
+<li><a href="https://www.similarweb.com/top-websites/">SimilarWeb: Top Websites Ranking</a> (sample seed)</li>
+<li><a href="https://radar.cloudflare.com/domains">Cloudflare Radar: Domain Rankings</a> (sample extension)</li>
+<li><a href="https://downloads.majestic.com/majestic_million.csv">Majestic Million</a> (rank order, fallback sample)</li>
+<li><a href="https://curl.se/ca/cacert.pem">Mozilla CA bundle (curl.se)</a>, the trust list anchors are matched against</li>
 </ul></section>"""
     return base("Methodology - PQ Root Watch", body, latest["as_of"])

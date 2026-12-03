@@ -1,4 +1,6 @@
-from build import render_index
+from datetime import date
+
+from build import render_index, render_methodology, render_timeline
 from tests.conftest import three_host_result
 
 
@@ -63,9 +65,46 @@ def test_root_table_rows_counts_eta_and_unclear():
     assert html.count('<td class="root-name">') == s["distinct_roots"]
     # per-root reliance counts (numbers) render
     for t in s["top_roots"]:
-        assert f'<td class="count">{t["sites"]}</td>' in html
+        assert f'>{t["sites"]}</td>' in html  # reliance count renders (mini-bar style on the cell)
     # cited ETA renders with link; roots without an entry render "Unclear"
     assert "https://example.com/digicert-plan" in html
     assert "Unclear" in html
     # PQ column: classical algorithms get the red mark in every row
     assert html.count("✗ classical") >= s["distinct_roots"]
+
+
+def test_browsers_section_renders_numbers_and_citations():
+    latest = three_host_result()
+    latest["browsers"] = [
+        {"browser": "Chrome", "engine": "Chromium, BoringSSL", "share": 66.5,
+         "kem": "ML-KEM hybrid on by default", "kem_ok": True,
+         "certs": "Merkle Tree pilot (CQRP); no PQ X.509 roots", "certs_state": "pilot",
+         "citation_url": "https://www.chromium.org/Home/chromium-security/post-quantum-auth-roadmap/",
+         "citation_date": "2026-02-27", "last_reviewed": "2026-12-03"},
+        {"browser": "Safari", "engine": "WebKit", "share": 17.5, "kem": "ML-KEM hybrid on by default",
+         "kem_ok": True, "certs": "no PQ root acceptance yet", "certs_state": "no",
+         "citation_url": "", "citation_date": "", "last_reviewed": "2026-12-03"},
+    ]
+    html = render_index(latest)
+    assert html.count('class="bcard"') == 2
+    assert "Chrome" in html and "66%" in html and "Safari" in html
+    assert "https://www.chromium.org/Home/chromium-security/post-quantum-auth-roadmap/" in html
+
+
+def test_published_pages_use_no_em_dashes():
+    latest = three_host_result()
+    latest["browsers"] = [{"browser": "Chrome", "engine": "e", "share": 1.0, "kem": "k",
+                           "kem_ok": True, "certs": "c", "certs_state": "pilot",
+                           "citation_url": "https://x", "citation_date": "2026-01-01"}]
+    latest["root_status"] = [{"root_cn": "Some Root", "eta": "2029 (plan)",
+                              "citation_url": "https://x", "citation_date": "2026-01-01"}]
+    timeline = [{"date": "2026-01-01", "org": "o", "title": "t", "url": "https://x",
+                 "summary": "s", "changed": False, "last_reviewed": "2026-12-03"}]
+    pages = [render_index(latest),
+             render_timeline(timeline, now=date(2026, 12, 3)),
+             render_methodology(latest, None)]
+    for html in pages:
+        assert "\u2014" not in html and "&mdash;" not in html
+    # and the real data files that flow onto the pages are em-dash-free too
+    for f in ("data/root-status.json", "data/browsers.json", "data/announcements.json"):
+        assert "\u2014" not in open(f).read(), f
