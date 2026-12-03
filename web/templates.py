@@ -4,19 +4,11 @@ CHROME_QUOTE = ("Chrome has no immediate plan to add traditional X.509 certifica
                 "containing post-quantum cryptography to the Chrome Root Store.")
 
 STATEMENT = f"""
-<p>A root certificate is the web's trust anchor. A cryptographically relevant
-quantum computer that forges one root signature does not break one site &mdash; it
-silently breaks every chain anchored under it. That is why this page audits the
-<b>root</b> of each top site's certificate chain, not its handshake.</p>
-<p>The industry has split into three competing paths for post-quantum
-authentication: <b>Merkle Tree Certificates</b> (Chrome's bet, standardized in the
-IETF PLANTS working group), <b>pure ML-DSA X.509 chains</b>, and <b>composite
-signatures</b>. As of February 2026, {CHROME_QUOTE.replace("Chrome has", "Chrome has", 1)}
-Instead, Chrome is building a separate quantum-resistant root store around Merkle
-Tree Certificates, with public MTC bootstrapping targeted Q1 2027 and Chrome
-Quantum-resistant Root Store requirements targeted Q3 2027.</p>
-<p>Until a post-quantum root store is live, this number is structurally pinned:
-the audit will keep showing classical anchors, and that is the finding.</p>
+<p>A root certificate is the web's trust anchor &mdash; forge one, and every chain
+under it falls silently. Every anchor the top sites use is still classical:
+{CHROME_QUOTE.replace("Chrome has no immediate plan", "Chrome has <em>no immediate plan</em>", 1).rstrip(".")}
+&nbsp;(Feb 2026), so this number stays pinned at zero until a quantum-resistant root
+store ships. Measured daily from live connections &mdash; words are not actions.</p>
 """
 
 METHOD_NOTE = ("How we measure: each site's TLS chain is captured live; the anchor "
@@ -62,25 +54,24 @@ def index_page(latest: dict) -> str:
         else:
             pq_mark = '<span class="ok">✓ PQ</span>' if r["pq"] else '<span class="bad">✗ classical</span>'
             anchor = f'<a href="{r["ct_url"]}">{r["root_cn"]}</a> &middot; {r["root_org"]} &middot; {r["root_sigalg"]} {pq_mark}'
-        rows.append(f'<tr><td>{r["domain"]}</td><td>{r.get("org") or "—"}</td><td>{anchor}</td></tr>')
+        rows.append(f'<tr><td class="domain">{r["domain"]}</td><td>{r.get("org") or "—"}</td><td>{anchor}</td></tr>')
+    top = s["top_roots"][0]
     body = f"""
-<section class="headline">
+<section class="card hero">
 <h1>Are the web's trust anchors quantum-safe yet?</h1>
 <div class="score">{pq} / {tested}</div>
 <div class="bar" role="img" aria-label="post-quantum anchored share of top sites">
 <div class="bar-fill" style="width: {pct:g}%"></div></div>
 <p class="note">of the top sites rest on a post-quantum trust anchor
 (as of {latest["as_of"]}{untested_note})</p>
-<p>{f'{s["distinct_roots"]} distinct root certificates anchor the top {tested} sites tested.'}
-The largest: {s["top_roots"][0]["cn"]} ({s["top_roots"][0]["org"]}) with
-{s["top_roots"][0]["sites"]} sites.</p>
+<p class="callout"><b>{s["distinct_roots"]} distinct root certificates</b> anchor
+the top {tested} sites tested. The largest, <b>{top["cn"]}</b>
+({top["org"]}), covers {top["sites"]} of them.</p>
 </section>
-<section class="statement">
-<h2>Why this number is pinned at zero</h2>
+<section class="card statement">
 {STATEMENT}
-<p class="note">{METHOD_NOTE}</p>
 </section>
-<section class="sites">
+<section class="card sites">
 <h2>Per-site audit</h2>
 <table>
 <thead><tr><th>Site</th><th>Owner</th><th>Trust anchor</th></tr></thead>
@@ -112,9 +103,10 @@ def timeline_page(entries: list, now) -> str:
 </li>""")
     body = f"""
 <section class="headline"><h1>Announcements &amp; timeline</h1>
-<p class="note">Dated, sourced entries: what was announced, what shifted. Curated
-weekly; badges flag entries changed after publication or not human-reviewed in
-over 30 days.</p></section>
+<p class="note">Dated, sourced announcements &mdash; words, not actions. The number
+on the <a href="index.html">front page</a> is measured from live connections
+daily; this timeline is context for reading it. Badges flag entries changed
+after publication or not human-reviewed in over 30 days.</p></section>
 <ul class="timeline">
 {''.join(rows)}
 </ul>"""

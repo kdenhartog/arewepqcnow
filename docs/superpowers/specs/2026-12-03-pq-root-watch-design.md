@@ -28,6 +28,12 @@ that scorecard.
 
 ## Goals (revised 2026-12-03 after data spike — see "Spike findings")
 
+**Governing principle (partner, 2026-12-03): actions speak louder than
+announcements.** The public reads measured deployment, not claims. Page 1 is
+facts only (headline, bar, table); all narrative explanation lives on the
+methodology page; announcements are context, explicitly framed as words rather
+than actions.
+
 **Page 1 — the audit (the PSA):**
 - Headline: **"0 / 100 top sites rest on a post-quantum trust anchor"** as a bar to
   100% (areweacpyet-style), with a one-paragraph statement explaining how the audit
@@ -108,11 +114,10 @@ that scorecard.
 **Page structure (top to bottom)**
 
 1. Headline block: `0 / 100` big number + one-line explanation + as-of stamp.
-2. Statement block (nophonehome voice): why roots are the high-value target, what the
-   three competing paths are (Merkle Tree certs, ML-DSA X.509, composite), why the
-   headline is pinned at zero today — Chrome's Feb 2026 position and its published
-   phases: MTC feasibility study with Cloudflare (underway), public MTC bootstrapping
-   Q1 2027, Chrome Quantum-resistant Root Store (CQRS) requirements Q3 2027.
+2. Statement block: **one short paragraph maximum** — why roots are the high-value
+   target, the Chrome quote with its date, why the headline is pinned at zero.
+   Everything else (three competing paths, MTC/CQRS phases, audit mechanics)
+   belongs on the methodology page, not the front page.
 3. Dashboard blocks (areweacpyet cards/tables): org scorecard, engine verification,
    root-program policies.
 4. Timeline: reverse-chronological, dated, sourced, "changed" badges.
