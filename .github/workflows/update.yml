@@ -39,12 +39,31 @@ jobs:
       - name: Build site
         run: python3 build.py --site-dir _site
       - name: Commit refreshed data
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git config user.name "pq-root-watch bot"
-          git config user.email "actions@users.noreply.github.com"
+          set -euo pipefail
           git add data/
-          git diff --cached --quiet || git commit -m "data: daily audit $(date -u +%F)"
-          git push
+          mapfile -t FILES < <(git diff --cached --name-only)
+          if [ "${#FILES[@]}" -eq 0 ]; then
+            echo "No data changes; skipping commit"
+            exit 0
+          fi
+          HEAD_SHA=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          BASE_TREE=$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$HEAD_SHA" --jq .tree.sha)
+          ENTRIES="[]"
+          for f in "${FILES[@]}"; do
+            BLOB=$(jq -cn --arg c "$(base64 -w0 "$f")" '{content:$c,encoding:"base64"}' \
+              | gh api "repos/$GITHUB_REPOSITORY/git/blobs" --input - --jq .sha)
+            ENTRIES=$(jq -cn --arg p "$f" --arg s "$BLOB" --argjson e "$ENTRIES" \
+              '$e + [{path:$p,mode:"100644",type:"blob",sha:$s}]')
+          done
+          TREE_SHA=$(jq -cn --arg b "$BASE_TREE" --argjson e "$ENTRIES" '{base_tree:$b,tree:$e}' \
+            | gh api "repos/$GITHUB_REPOSITORY/git/trees" --input - --jq .sha)
+          COMMIT_SHA=$(jq -cn --arg m "data: daily audit $(date -u +%F)" --arg t "$TREE_SHA" --arg p "$HEAD_SHA" \
+            '{message:$m,tree:$t,parents:[$p]}' \
+            | gh api "repos/$GITHUB_REPOSITORY/git/commits" --input - --jq .sha)
+          gh api "repos/$GITHUB_REPOSITORY/git/refs/heads/main" -f sha="$COMMIT_SHA" > /dev/null
       - name: Upload pages artifact
         if: success()
         uses: actions/upload-pages-artifact@v3
