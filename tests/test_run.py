@@ -56,7 +56,7 @@ def test_main_applies_ownership_dedupe(tmp_path, monkeypatch):
     out = tmp_path / "latest.json"
     rc = run_mod.main(["--limit", "140", "--out", str(out), "--ownership", str(own),
                        "--bundle-cache", "tests/fixtures/roots-sample.pem", "--sample", str(tmp_path / "missing-sample.json"),
-                       "--status-out", str(tmp_path / "status.json")])
+                       "--status-out", str(tmp_path / "status.json"), "--radar-sample", str(tmp_path / "missing-radar.json")])
     assert rc == 0
     assert json.loads(out.read_text())["summary"]["tested"] == 2  # b and c share org "Same"
 
@@ -70,7 +70,7 @@ def test_main_writes_failure_status_when_fetch_blows_up(tmp_path, monkeypatch):
     st = tmp_path / "status.json"
     rc = run_mod.main(["--out", str(out), "--ownership", "data/ownership.json",
                        "--bundle-cache", "tests/fixtures/roots-sample.pem", "--status-out", str(st),
-                       "--sample", str(tmp_path / "missing-sample.json")])
+                       "--sample", str(tmp_path / "missing-sample.json"), "--radar-sample", str(tmp_path / "missing-radar.json")])
     assert rc == 1
     assert out.read_text() == "PREVIOUS-GOOD"
     assert json.loads(st.read_text())["ok"] is False
@@ -89,7 +89,7 @@ def test_main_excludes_adult_domains(tmp_path, monkeypatch):
     out = tmp_path / "latest.json"
     rc = run_mod.main(["--out", str(out), "--ownership", str(own),
                        "--bundle-cache", "tests/fixtures/roots-sample.pem", "--sample", str(tmp_path / "missing-sample.json"),
-                       "--status-out", str(tmp_path / "status.json")])
+                       "--status-out", str(tmp_path / "status.json"), "--radar-sample", str(tmp_path / "missing-radar.json")])
     assert rc == 0
     sites = [r["domain"] for r in json.loads(out.read_text())["sites"]]
     assert sites == ["www.a.com", "www.b.com"]
@@ -109,7 +109,7 @@ def test_main_publishes_when_capture_ratio_is_healthy(tmp_path, monkeypatch):
     out = tmp_path / "latest.json"
     rc = run_mod.main(["--out", str(out), "--ownership", str(own),
                        "--bundle-cache", "tests/fixtures/roots-sample.pem", "--sample", str(tmp_path / "missing-sample.json"),
-                       "--status-out", str(tmp_path / "status.json")])
+                       "--status-out", str(tmp_path / "status.json"), "--radar-sample", str(tmp_path / "missing-radar.json")])
     assert rc == 0  # 35 of 40 captured (87.5%) clears the 80% floor
 
 
@@ -147,7 +147,7 @@ def test_main_truncates_sample_to_fifty_sites(tmp_path, monkeypatch):
     out = tmp_path / "latest.json"
     rc = run_mod.main(["--out", str(out), "--ownership", str(own),
                        "--bundle-cache", "tests/fixtures/roots-sample.pem", "--sample", str(tmp_path / "missing-sample.json"),
-                       "--status-out", str(tmp_path / "status.json")])
+                       "--status-out", str(tmp_path / "status.json"), "--radar-sample", str(tmp_path / "missing-radar.json")])
     assert rc == 0
     d = json.loads(out.read_text())
     assert d["summary"]["tested"] == 50                       # the published sample is exactly 50
@@ -167,11 +167,13 @@ def test_main_prefers_fresh_committed_sample(tmp_path, monkeypatch):
                 "certs": [{"subject": "C = US, O = The Go Daddy Group, Inc., OU = Go Daddy Class 2 Certification Authority",
                            "aki": None}]}
     monkeypatch.setattr(run_mod, "capture_chain", lambda host, timeout=12.0: hit(host))
+    monkeypatch.setattr(run_mod, "fetch_majestic_top", lambda limit: [])
     monkeypatch.setattr(run_mod, "MIN_SUCCESSFUL", 2)
     own = tmp_path / "own.json"
     own.write_text(json.dumps([]))
     out = tmp_path / "latest.json"
     rc = run_mod.main(["--sample", str(tmp_path / "sample.json"), "--out", str(out),
+                       "--radar-sample", str(tmp_path / "missing-radar.json"),
                        "--ownership", str(own), "--bundle-cache", "tests/fixtures/roots-sample.pem",
                        "--status-out", str(tmp_path / "status.json")])
     assert rc == 0
@@ -198,7 +200,54 @@ def test_stale_sample_falls_back_to_majestic(tmp_path, monkeypatch):
     out = tmp_path / "latest.json"
     rc = run_mod.main(["--sample", str(tmp_path / "sample.json"), "--out", str(out),
                        "--ownership", str(own), "--bundle-cache", "tests/fixtures/roots-sample.pem",
-                       "--status-out", str(tmp_path / "status.json")])
+                       "--status-out", str(tmp_path / "status.json"), "--radar-sample", str(tmp_path / "missing-radar.json")])
     assert rc == 0
     assert json.loads(out.read_text())["source"]["name"].startswith("Majestic")
     assert seen
+
+
+def test_radar_sample_constrained_by_majestic_order(tmp_path, monkeypatch):
+    # Radar gives the (unordered) top-500 SET; Majestic supplies the ordering.
+    # Sites outside the Radar set are excluded even if Majestic ranks them high.
+    def hit(host):
+        return {"host": host, "status": "ok", "chain_len": 3,
+                "leaf_sha256": "a" * 64, "leaf_issuer_dn": _known_issuer_dn(),
+                "last_subject_dn": "CN = Mid", "last_issuer_dn": _known_issuer_dn()}
+    monkeypatch.setattr(run_mod, "fetch_majestic_top",
+                        lambda limit: ["outside.example", "c.example", "a.example", "b.example"] + [f"more{i}.example" for i in range(60)])
+    monkeypatch.setattr(run_mod, "capture_chain", lambda host, timeout=12.0: hit(host))
+    own = tmp_path / "own.json"
+    own.write_text(json.dumps([]))
+    monkeypatch.setattr(run_mod, "MIN_SUCCESSFUL", 3)
+    out = tmp_path / "latest.json"
+    rc = run_mod.main(["--radar-sample", "tests/fixtures/sample-radar.json",
+                       "--sample", str(tmp_path / "missing.json"),
+                       "--out", str(out), "--ownership", str(own),
+                       "--bundle-cache", "tests/fixtures/roots-sample.pem",
+                       "--status-out", str(tmp_path / "status.json")])
+    assert rc == 0
+    d = json.loads(out.read_text())
+    got = [r["domain"] for r in d["sites"]]
+    assert "outside.example" not in got          # not in Radar set -> excluded
+    assert got == ["c.example", "a.example", "b.example"]  # majestic order preserved
+    assert d["source"]["name"].startswith("Cloudflare Radar")
+
+
+def test_build_sample_seeds_from_similarweb_fills_from_radar():
+    sw = ["brave.example"]                                   # SimilarWeb order
+    radar = ["filler1.example", "filler2.example", "brave.example"]  # unordered set
+    majestic = ["filler1.example", "filler2.example", "brave.example"]  # order source
+    domains, sources = run_mod.build_sample(sw, radar, majestic, ownership=[])
+    assert domains == ["brave.example", "filler1.example", "filler2.example"]
+    assert any("SimilarWeb" in s for s in sources) and any("Radar" in s for s in sources)
+
+
+def test_build_sample_dedupes_fill_and_respects_exclusions():
+    sw = ["google.com"]
+    radar = ["youtube.com", "www.google.com", "nginx.org", "nginx.com"]
+    majestic = ["youtube.com", "nginx.org", "nginx.com"]
+    domains, _ = run_mod.build_sample(sw, radar, majestic,
+                                      ownership=[("goog|youtube", "Google")],
+                                      sample_size=3)
+    # youtube excluded as adult? no — as same-org Google; www.google.com brand dupe; nginx.com brand dupe
+    assert domains == ["google.com", "nginx.org"]

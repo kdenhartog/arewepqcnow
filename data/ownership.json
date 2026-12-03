@@ -56,6 +56,10 @@
   "org": "Yandex"
  },
  {
+  "match": "yahoo\\.co\\.jp",
+  "org": "LY Corporation"
+ },
+ {
   "match": "tencent|qq\\.com|wechat|weixin",
   "org": "Tencent"
  },
@@ -68,7 +72,7 @@
   "org": "Baidu"
  },
  {
-  "match": "vk\\.com|vk\\.ru",
+  "match": "vk\\.com|vk\\.ru|mail\\.ru",
   "org": "VK"
  },
  {

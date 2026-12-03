@@ -1,0 +1,11 @@
+{
+ "source": "Cloudflare Radar top-500 domains",
+ "source_url": "https://radar.cloudflare.com/domains",
+ "fetched_at": "2026-12-03T10:00:58+00:00",
+ "domains": [
+  "zzz-first.example",
+  "a.example",
+  "b.example",
+  "c.example"
+ ]
+}

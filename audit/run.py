@@ -8,12 +8,13 @@ from datetime import datetime, timedelta, timezone
 
 from .capture import capture_chain
 from .classify import is_pq_signature
-from .domains import MAJESTIC_URL, dedupe_domains, drop_orgs, fetch_majestic_top, http_get, load_ownership
+from .domains import (MAJESTIC_URL, dedupe_domains, drop_orgs, fetch_majestic_top,
+                      http_get, load_ownership, normalize_origin, org_for)
 from .roots import find_root
 
 MIN_SUCCESSFUL = 50
 SAMPLE_SIZE = 50          # published sample: first 50 unique-org, non-adult sites
-RAW_FETCH_LIMIT = 250     # walk this deep into the ranked list before filtering
+RAW_FETCH_LIMIT = 2000    # Majestic walk depth: must cover every Radar-set domain
 BUNDLE_URL = "https://curl.se/ca/cacert.pem"
 
 
@@ -37,6 +38,45 @@ def load_committed_sample(path: str, max_age_days: int = 14) -> dict | None:
         return sample
     except (KeyError, ValueError, json.JSONDecodeError):
         return None
+
+
+def build_sample(sw_domains: list | None, radar_domains: list | None,
+                 majestic_domains: list, ownership: list,
+                 sample_size: int = SAMPLE_SIZE,
+                 excluded_orgs: frozenset = frozenset({"(adult)"})) -> tuple[list, list]:
+    """Compose the audited sample: SimilarWeb seeds, Radar set + Majestic order fill.
+
+    SimilarWeb ranks by visits but is capped at 50 (dedupes to ~33 orgs);
+    Cloudflare Radar's top-500 set is deep but unordered; Majestic supplies the
+    ordering. Kept sites: first per org (curated map) and per brand across TLDs.
+    """
+    kept = dedupe_domains(drop_orgs(sw_domains or [], ownership, excluded_orgs),
+                          ownership)[:sample_size]
+    sources = []
+    if sw_domains:
+        sources.append("SimilarWeb")
+    fill_universe = None
+    if radar_domains is not None:
+        fill_universe = {normalize_origin(d) for d in radar_domains} - {None}
+        sources.append("Cloudflare Radar")
+    seen_brands = {d.removeprefix("www.").split(".")[0] for d in kept}
+    seen_orgs = {o for o in (org_for(d, ownership) for d in kept) if o}
+    for d in majestic_domains or []:
+        if len(kept) >= sample_size:
+            break
+        org = org_for(d, ownership)
+        if org in excluded_orgs:
+            continue
+        brand = d.removeprefix("www.").split(".")[0]
+        if (org and org in seen_orgs) or brand in seen_brands:
+            continue
+        if fill_universe is not None and d not in fill_universe:
+            continue
+        kept.append(d)
+        seen_brands.add(brand)
+        if org:
+            seen_orgs.add(org)
+    return kept, sources
 
 
 def run_audit(domains: list[str], ownership: list, bundle: dict,
@@ -142,18 +182,20 @@ def main(argv=None) -> int:
     ap.add_argument("--bundle-cache", default="data/cache/cacert.pem")
     ap.add_argument("--status-out", default="data/audit-status.json")
     ap.add_argument("--sample", default="data/sample-similarweb.json")
+    ap.add_argument("--radar-sample", default="data/sample-radar.json")
     args = ap.parse_args(argv)
 
     try:
         ownership = load_ownership(args.ownership)
         bundle = _load_bundle(args.bundle_cache)
-        sample = load_committed_sample(args.sample)
-        if sample:
-            raw, source = sample["domains"], {"name": sample["source"], "url": sample["source_url"]}
-        else:
-            raw = fetch_majestic_top(args.limit)
-            source = {"name": "Majestic Million top domains", "url": MAJESTIC_URL}
-        domains = dedupe_domains(drop_orgs(raw, ownership, {"(adult)"}), ownership)[:SAMPLE_SIZE]
+        sw = load_committed_sample(args.sample)
+        radar = load_committed_sample(args.radar_sample)
+        majestic = fetch_majestic_top(args.limit)
+        domains, src_names = build_sample(sw["domains"] if sw else None,
+                                          radar["domains"] if radar else None,
+                                          majestic, ownership)
+        source = {"name": " + ".join(src_names) if src_names else "Majestic Million top domains",
+                  "url": (sw or radar or {}).get("source_url", MAJESTIC_URL)}
     except Exception as e:
         write_status(False, 0, args.status_out)
         print(f"audit fetch failed: {e}; latest.json left untouched", file=sys.stderr)
