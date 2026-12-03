@@ -42,8 +42,10 @@ post-quantum versions of these certificates (February 2026). That is why the
 score above is zero for now.</p>"""
 
 
-def base(title: str, body: str, updated: str, home: bool = False) -> str:
-    brand = "" if home else f'<a class="brand" href="index.html">{SITE}</a>'
+def base(title: str, body: str, updated: str, home: bool = False, wide: bool = False) -> str:
+    brand = f'<span class="brand">{SITE}</span>' if home \
+        else f'<a class="brand" href="index.html">{SITE}</a>'
+    w = " wide" if wide else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -53,17 +55,17 @@ def base(title: str, body: str, updated: str, home: bool = False) -> str:
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="topnav">{brand}<details class="menu">
+<header class="topnav{w}">{brand}<details class="menu">
 <summary>&#9776; Menu</summary>
 <nav>
 <a href="timeline.html">Timeline</a>
 <a href="methodology.html">Methodology</a>
 </nav>
 </details></header>
-<main>
+<main class="{w.strip()}">
 {body}
 </main>
-<footer>
+<footer class="{w.strip()}">
 <p>Last updated: {updated} &middot; Code: MIT &middot; Data: CC-BY-4.0 &middot;
 <a href="methodology.html">Methodology</a> &middot;
 <a href="timeline.html">Timeline</a></p>
@@ -189,7 +191,6 @@ audit trail ship in the repo's data files.</p>
     body = f"""
 <section class="card hero">
 {f'<div class="badge failbadge">audit failed on {latest["audit_status"]["as_of"][:10]} &middot; showing last-good data</div>' if not latest.get("audit_status", {"ok": True}).get("ok", True) else ''}
-<h1>{SITE}</h1>
 <div class="score">{pq} / {tested}</div>
 <div class="bar" role="img" aria-label="post-quantum anchored share of top sites">
 <div class="bar-fill" style="width: {pct:g}%"></div></div>
@@ -216,7 +217,7 @@ exact algorithm. In the site list below, the &#10003; marks a post-quantum
 <em>handshake</em>, not a post-quantum certificate.</p>
 </section>
 {sitedrop}"""
-    return base(SITE, body, latest["as_of"][:10], home=True)
+    return base(SITE, body, latest["as_of"][:10], home=True, wide=True)
 
 
 _ROADMAP_BADGES = {"done": "done", "in progress": "inprogress", "planned": "planned"}
@@ -283,7 +284,7 @@ on the <a href="index.html">front page</a>.</p></section>
 <ul class="timeline">
 {''.join(rows)}
 </ul>"""
-    return base(f"Announcements - {SITE}", body, f"{now.isoformat()}")
+    return base(f"Announcements - {SITE}", body, f"{now.isoformat()}", wide=True)
 
 
 def methodology_page(latest: dict, status: dict | None = None) -> str:
