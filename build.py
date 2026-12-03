@@ -97,6 +97,8 @@ def main(argv=None) -> int:
     shutil.copy("web/style.css", f"{args.site_dir}/style.css")
     if os.path.isdir("web/fonts"):
         shutil.copytree("web/fonts", f"{args.site_dir}/fonts", dirs_exist_ok=True)
+    if os.path.exists("CNAME"):
+        shutil.copy("CNAME", args.site_dir)
     print(f"built {args.site_dir}/index.html ({latest['summary']['tested']} sites, "
           f"{latest['summary']['pq_anchored']} PQ)")
     return 0
