@@ -1,3 +1,5 @@
+import re
+
 from build import render_methodology
 
 CHROME_QUOTE = "no immediate plan to add traditional X.509 certificates containing post-quantum cryptography to the Chrome Root Store"
@@ -19,7 +21,7 @@ FACTS = [
 
 
 def test_methodology_contains_quote_sources_and_semantics():
-    html = render_methodology()
+    html = re.sub(r"\s+", " ", render_methodology())  # rendered text collapses newlines
     assert CHROME_QUOTE in html
     for u in URLS:
         assert u in html

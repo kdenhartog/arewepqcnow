@@ -6,14 +6,15 @@ CHROME_QUOTE = ("Chrome has no immediate plan to add traditional X.509 certifica
                 "containing post-quantum cryptography to the Chrome Root Store.")
 
 def _statement(latest: dict) -> str:
-    s = latest["summary"]
-    return f"""<p>I think of root CAs as the web's passport printers: your browser
-trusts a site because one of {s["distinct_roots"]} printers vouched for it, so if a
-quantum computer fakes a printer's seal, every site under it turns fakeable at
-once. All of them behind today's top {s["tested"]} sites still use classical
-seals, and Chrome has {CHROME_QUOTE.removeprefix("Chrome has ")} (Feb 2026) &mdash;
-so from what I can tell, this bar stays at zero for a while. Measured daily
-from live TLS handshakes; words are not actions.</p>"""
+    return f"""<p>Millions of websites share one thing: their security depends on
+a small group of root certificates. A root certificate works like a digital
+notary &mdash; a trusted official who checks identities and signs papers
+others can rely on. A browser trusts a website because one of these
+digital notaries vouched for it. So watching the notaries shows how the Web is
+doing on its move to post-quantum security, and helps anyone check that their
+favorite sites are protected. Chrome has said it has no immediate plan to
+accept post-quantum versions of these certificates (February 2026). That is
+why the score above is zero for now.</p>"""
 
 METHOD_NOTE = ("How we measure: each site's TLS chain is captured live; the anchor "
                "is identified against the Mozilla root bundle; a site counts as "
@@ -123,19 +124,18 @@ number on the <a href="index.html">front page</a>.</p></section>
 
 def methodology_page(latest: dict, status: dict | None = None) -> str:
     s = latest["summary"]
-    chrome_full = ("Chrome has no immediate plan to add traditional X.509 certificates "
-                   "containing post-quantum cryptography to the Chrome Root Store.")
     body = f"""
 <section class="card"><h1>Methodology</h1>
 <p class="note">How the front-page number is produced, why it is pinned at zero,
 and where every claim comes from.</p></section>
 
 <section class="card"><h2>What this page measures</h2>
-<p>I think of root certificate authorities as the web's passport printers: your
-browser trusts a site because one of these printers vouched for it, so if a
-quantum computer learns to fake a printer's seal, every site under it turns
-fakeable at once &mdash; which is why the printers, not the sites, are the signal
-worth watching. The audit captures each top site's live TLS chain with
+<p>Root certificate authorities are the Web's digital notaries: a notary is a
+trusted official who checks identities and signs papers, and a browser trusts a
+website because one of these notaries vouched for it. So if a quantum computer
+learns to fake a notary's seal, every site under it turns fakeable at once
+&mdash; which is why the notaries, not the sites, are the signal worth
+watching. The audit captures each top site's live TLS chain with
 <code>openssl s_client -showcerts</code>, walks to the trust anchor, and matches
 that anchor against Mozilla's root bundle. A site counts as quantum-safe only
 when the trust path a PQ-capable browser verifies by default anchors to a
@@ -148,14 +148,14 @@ chains whose issuer DN doesn't match the bundle render as an
 <b>unverified anchor</b> and stay out of the concentration stats.</p></section>
 
 <section class="card"><h2>Why the headline is pinned at zero</h2>
-<p>Chrome has {chrome_full.removeprefix("Chrome has ")} (Feb 2026), so under
-Chrome trust no traditional X.509 root containing post-quantum cryptography can
-exist, and the ecosystem has split into three competing paths: Merkle Tree
-Certificates (Chrome's bet, standardized in the IETF PLANTS working group, with
-public MTC bootstrapping targeted Q1 2027 and Chrome Quantum-resistant Root
-Store requirements targeted Q3 2027), pure ML-DSA X.509 chains, and composite
-signatures. So I'd expect this number to stay at zero until at least 2027, and
-honestly I'd guess longer &mdash; that's the finding, not a bug.</p></section>
+<p>Chrome has no immediate plan to add traditional X.509 certificates containing
+post-quantum cryptography to the Chrome Root Store (Feb 2026), so under Chrome
+trust no such root can exist, and the ecosystem has split into three competing
+paths: Merkle Tree Certificates (Chrome's bet, standardized in the IETF PLANTS
+working group, with public MTC bootstrapping targeted Q1 2027 and Chrome
+Quantum-resistant Root Store requirements targeted Q3 2027), pure ML-DSA X.509
+chains, and composite signatures. So the headline should stay at zero until at
+least 2027 &mdash; likely longer. That is the finding, not a bug.</p></section>
 
 <section class="card"><h2>How the audit works</h2>
 <p>Daily: pull the latest CrUX top-domains list (CrUX is Chrome's own UX-report
@@ -169,7 +169,7 @@ and looks them up in the bundle parsed from
 <code>curl.se/ca/cacert.pem</code>. Post-quantum detection keys on ML-DSA (OIDs
 2.16.840.1.101.3.4.3.17&ndash;19) and SLH-DSA (.20&ndash;.21) plus the name
 substrings mldsa, dilithium, slh and sphincs. Every site links to its leaf
-certificate's CT log entry on crt.sh so you can check my work.</p></section>
+certificate's CT log entry on crt.sh so anyone can check the work.</p></section>
 
 <section class="card"><h2>When the audit fails</h2>
 <p>Fail-soft by design: a run that captures fewer than 50 chains exits non-zero
