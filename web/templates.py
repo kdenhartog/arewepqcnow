@@ -59,7 +59,8 @@ def index_page(latest: dict) -> str:
     for t in s["top_roots"]:
         st = status_by_cn.get(t["cn"])
         pq_mark = '<span class="ok">✓ PQ</span>' if is_pq_signature(t["sigalg"]) else '<span class="bad">✗ classical</span>'
-        cn_url = f"https://crt.sh/?q={_html.escape(t['cn'], quote=True)}"
+        root_name = t["cn"] if t["cn"] != "?" else (t["org"] if t["org"] != "?" else "Unknown root")
+        cn_url = f"https://crt.sh/?q={_html.escape(root_name, quote=True)}"
         if st and st.get("eta"):
             cite = (f' &mdash; <a href="{_html.escape(st["citation_url"], quote=True)}">'
                     f'announcement {_html.escape(str(st.get("citation_date") or ""))}</a>') if st.get("citation_url") else ""
@@ -69,7 +70,7 @@ def index_page(latest: dict) -> str:
                    f'(reviewed {_html.escape(str(st.get("last_reviewed") or ""))})')
         else:
             eta = '<span class="badge warn">Unclear</span> no public commitment found'
-        rows.append(f'<tr><td class="root-name"><a href="{cn_url}">{_html.escape(t["cn"])}</a></td>'
+        rows.append(f'<tr><td class="root-name"><a href="{cn_url}">{_html.escape(root_name)}</a></td>'
                     f'<td class="count">{t["sites"]}</td><td>{pq_mark}</td>'
                     f'<td>{_html.escape(t["sigalg"])}</td><td>{eta}</td></tr>')
     top_roots = s["top_roots"]

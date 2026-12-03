@@ -1,14 +1,18 @@
 [
  {
-  "match": "goog|google|youtube|gstatic|googleusercontent|blogger|doubleclick|googletagmanager|googleadservices|youtu\\.be|goo\\.gl",
+  "match": "^example\\.com$",
+  "org": "(reserved)"
+ },
+ {
+  "match": "goog|google|youtube|gstatic|googleusercontent|blogger|doubleclick|googletagmanager|googleadservices|youtu\\.be|goo\\.gl|blogspot",
   "org": "Google"
  },
  {
-  "match": "amazon|amazonaws|primevideo|awstrust|twitch",
+  "match": "amazon|amazonaws|primevideo|awstrust|twitch|cloudfront",
   "org": "Amazon"
  },
  {
-  "match": "microsoft|microsoftonline|office\\.com|live\\.com|msn\\.com|xbox|bing\\.com|azureedge|windows\\.net|linkedin|github",
+  "match": "microsoft|microsoftonline|office\\.com|live\\.com|msn\\.com|xbox|bing\\.com|azureedge|windows\\.net|linkedin|github|outlook\\.com|sharepoint\\.com",
   "org": "Microsoft"
  },
  {

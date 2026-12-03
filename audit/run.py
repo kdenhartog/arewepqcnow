@@ -43,7 +43,7 @@ def load_committed_sample(path: str, max_age_days: int = 14) -> dict | None:
 def build_sample(sw_domains: list | None, radar_domains: list | None,
                  majestic_domains: list, ownership: list,
                  sample_size: int = SAMPLE_SIZE,
-                 excluded_orgs: frozenset = frozenset({"(adult)"})) -> tuple[list, list]:
+                 excluded_orgs: frozenset = frozenset({"(adult)", "(reserved)"})) -> tuple[list, list]:
     """Compose the audited sample: SimilarWeb seeds, Radar set + Majestic order fill.
 
     SimilarWeb ranks by visits but is capped at 50 (dedupes to ~33 orgs);

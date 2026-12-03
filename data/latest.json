@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-03T10:06:02+00:00",
+ "as_of": "2026-12-03T10:09:36+00:00",
  "source": {
   "name": "SimilarWeb + Cloudflare Radar",
   "url": "https://www.similarweb.com/top-websites/"
@@ -8,16 +8,16 @@
   "tested": 49,
   "pq_anchored": 0,
   "untestable": [
-   "cloudfront.net"
+   "baidu.com"
   ],
   "unverified_anchors": [],
-  "distinct_roots": 17,
+  "distinct_roots": 15,
   "top_roots": [
    {
     "cn": "DigiCert Global Root G2",
     "org": "DigiCert Inc",
     "sigalg": "sha256WithRSAEncryption",
-    "sites": 14
+    "sites": 13
    },
    {
     "cn": "GTS Root R4",
@@ -29,7 +29,7 @@
     "cn": "ISRG Root X2",
     "org": "Internet Security Research Group",
     "sigalg": "ecdsa-with-SHA384",
-    "sites": 4
+    "sites": 6
    },
    {
     "cn": "DigiCert Global Root G3",
@@ -62,6 +62,12 @@
     "sites": 2
    },
    {
+    "cn": "Sectigo Public Server Authentication Root R46",
+    "org": "Sectigo Limited",
+    "sigalg": "sha384WithRSAEncryption",
+    "sites": 2
+   },
+   {
     "cn": "DigiCert TLS ECC P384 Root G5",
     "org": "DigiCert",
     "sigalg": "ecdsa-with-SHA384",
@@ -70,12 +76,6 @@
    {
     "cn": "?",
     "org": "SECOM Trust Systems CO.",
-    "sigalg": "sha256WithRSAEncryption",
-    "sites": 1
-   },
-   {
-    "cn": "GlobalSign",
-    "org": "GlobalSign",
     "sigalg": "sha256WithRSAEncryption",
     "sites": 1
    },
@@ -92,12 +92,6 @@
     "sites": 1
    },
    {
-    "cn": "Sectigo Public Server Authentication Root R46",
-    "org": "Sectigo Limited",
-    "sigalg": "sha384WithRSAEncryption",
-    "sites": 1
-   },
-   {
     "cn": "GTS Root R1",
     "org": "Google Trust Services LLC",
     "sigalg": "sha384WithRSAEncryption",
@@ -107,12 +101,6 @@
     "cn": "DigiCert TLS RSA4096 Root G5",
     "org": "DigiCert",
     "sigalg": "sha384WithRSAEncryption",
-    "sites": 1
-   },
-   {
-    "cn": "SSL.com TLS ECC Root CA 2022",
-    "org": "SSL Corporation",
-    "sigalg": "ecdsa-with-SHA384",
     "sites": 1
    }
   ]
@@ -216,15 +204,6 @@
    "root_sigalg": "ecdsa-with-SHA384",
    "pq": false,
    "ct_url": "https://crt.sh/?q=9b42ed8dd9918695f5583db9b614cd668a03d23988c989c9166d6c68b5e7cfbd"
-  },
-  {
-   "domain": "baidu.com",
-   "org": "Baidu",
-   "root_cn": "GlobalSign",
-   "root_org": "GlobalSign",
-   "root_sigalg": "sha256WithRSAEncryption",
-   "pq": false,
-   "ct_url": "https://crt.sh/?q=ca5688c552685190e98b94c40e94f842ee7fda39b08846fbd4d7e2ed7211b4f2"
   },
   {
    "domain": "pinterest.com",
@@ -425,15 +404,6 @@
    "ct_url": "https://crt.sh/?q=d85c8120bd652625f321b787bced47701205bd8d023856b427c3f8a32fee6028"
   },
   {
-   "domain": "blogspot.com",
-   "org": null,
-   "root_cn": "GTS Root R4",
-   "root_org": "Google Trust Services LLC",
-   "root_sigalg": "ecdsa-with-SHA384",
-   "pq": false,
-   "ct_url": "https://crt.sh/?q=410aa334dd10ce86a20d47f491f7acecd522eb9eb5c9cfa584840c3ad95eef27"
-  },
-  {
    "domain": "spotify.com",
    "org": "Spotify",
    "root_cn": "DigiCert Global Root G2",
@@ -506,15 +476,6 @@
    "ct_url": "https://crt.sh/?q=9dcd3e96f2e250bd7eb6e4546421812a6a5fc5a4238fa58545d77d3fb8ba29b0"
   },
   {
-   "domain": "example.com",
-   "org": null,
-   "root_cn": "SSL.com TLS ECC Root CA 2022",
-   "root_org": "SSL Corporation",
-   "root_sigalg": "ecdsa-with-SHA384",
-   "pq": false,
-   "ct_url": "https://crt.sh/?q=56986996436e5efd8e9355479c92c97ac3a5c1d25699783239674cb44d0c5220"
-  },
-  {
    "domain": "stripe.com",
    "org": null,
    "root_cn": "DigiCert TLS ECC P384 Root G5",
@@ -522,15 +483,6 @@
    "root_sigalg": "ecdsa-with-SHA384",
    "pq": false,
    "ct_url": "https://crt.sh/?q=15948f33112bd06ef06861e03f0bf255b839a0063497bf6fcd027bc95abdbf4f"
-  },
-  {
-   "domain": "outlook.com",
-   "org": null,
-   "root_cn": "DigiCert Global Root G2",
-   "root_org": "DigiCert Inc",
-   "root_sigalg": "sha256WithRSAEncryption",
-   "pq": false,
-   "ct_url": "https://crt.sh/?q=7bfdc8d76d2373cf71cd26f18a1d23d880290f1b468f39231bf1372ac36751b3"
   },
   {
    "domain": "wsj.com",
@@ -551,13 +503,49 @@
    "ct_url": "https://crt.sh/?q=8c52547fd86249987285f55d10a781c685d41dae1255f689c7530edcd89472d9"
   },
   {
-   "domain": "sharepoint.com",
+   "domain": "nist.gov",
+   "org": null,
+   "root_cn": "ISRG Root X2",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=e3a76d9a101d58402db820495409ce453b57122ce4773383892dc0608647fde7"
+  },
+  {
+   "domain": "hp.com",
    "org": null,
    "root_cn": "DigiCert Global Root G2",
    "root_org": "DigiCert Inc",
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
-   "ct_url": "https://crt.sh/?q=87886c0f6246861892ab6ad69f256a10ed37ecf26333e47a47c3528690b84e47"
+   "ct_url": "https://crt.sh/?q=937eb5ec16ed56192b1a1e74353abf7082aee9dbebd1b611b3f0c3bcf7d591ca"
+  },
+  {
+   "domain": "zendesk.com",
+   "org": null,
+   "root_cn": "ISRG Root X2",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=7e29be66cf4ee404dfd03176e3381f5b96be135e42536d96e75a56848e6297ad"
+  },
+  {
+   "domain": "hubspot.com",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=fa0ca6fac346a3dcd8aac5c46e1606b063676b1757d20a30e952adb856bd192d"
+  },
+  {
+   "domain": "ebay.com",
+   "org": null,
+   "root_cn": "Sectigo Public Server Authentication Root R46",
+   "root_org": "Sectigo Limited",
+   "root_sigalg": "sha384WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=65ad10936abdd051acb1332e38f364d60eeb2eab32e2b68b9368c044b68749fa"
   }
  ]
 }
