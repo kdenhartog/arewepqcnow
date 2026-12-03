@@ -55,7 +55,7 @@ def test_main_applies_ownership_dedupe(tmp_path, monkeypatch):
     own.write_text(json.dumps([{"match": "www\\.b\\.com|c\\.com", "org": "Same"}]))
     out = tmp_path / "latest.json"
     rc = run_mod.main(["--limit", "140", "--out", str(out), "--ownership", str(own),
-                       "--bundle-cache", "tests/fixtures/roots-sample.pem",
+                       "--bundle-cache", "tests/fixtures/roots-sample.pem", "--sample", str(tmp_path / "missing-sample.json"),
                        "--status-out", str(tmp_path / "status.json")])
     assert rc == 0
     assert json.loads(out.read_text())["summary"]["tested"] == 2  # b and c share org "Same"
@@ -69,7 +69,8 @@ def test_main_writes_failure_status_when_fetch_blows_up(tmp_path, monkeypatch):
     out.write_text("PREVIOUS-GOOD")
     st = tmp_path / "status.json"
     rc = run_mod.main(["--out", str(out), "--ownership", "data/ownership.json",
-                       "--bundle-cache", "tests/fixtures/roots-sample.pem", "--status-out", str(st)])
+                       "--bundle-cache", "tests/fixtures/roots-sample.pem", "--status-out", str(st),
+                       "--sample", str(tmp_path / "missing-sample.json")])
     assert rc == 1
     assert out.read_text() == "PREVIOUS-GOOD"
     assert json.loads(st.read_text())["ok"] is False
@@ -87,7 +88,7 @@ def test_main_excludes_adult_domains(tmp_path, monkeypatch):
     own.write_text(json.dumps([{"match": "xvideos", "org": "(adult)"}]))
     out = tmp_path / "latest.json"
     rc = run_mod.main(["--out", str(out), "--ownership", str(own),
-                       "--bundle-cache", "tests/fixtures/roots-sample.pem",
+                       "--bundle-cache", "tests/fixtures/roots-sample.pem", "--sample", str(tmp_path / "missing-sample.json"),
                        "--status-out", str(tmp_path / "status.json")])
     assert rc == 0
     sites = [r["domain"] for r in json.loads(out.read_text())["sites"]]
@@ -107,7 +108,7 @@ def test_main_publishes_when_capture_ratio_is_healthy(tmp_path, monkeypatch):
     own.write_text(json.dumps([]))
     out = tmp_path / "latest.json"
     rc = run_mod.main(["--out", str(out), "--ownership", str(own),
-                       "--bundle-cache", "tests/fixtures/roots-sample.pem",
+                       "--bundle-cache", "tests/fixtures/roots-sample.pem", "--sample", str(tmp_path / "missing-sample.json"),
                        "--status-out", str(tmp_path / "status.json")])
     assert rc == 0  # 35 of 40 captured (87.5%) clears the 80% floor
 
@@ -145,9 +146,59 @@ def test_main_truncates_sample_to_fifty_sites(tmp_path, monkeypatch):
     monkeypatch.setattr(run_mod, "MIN_SUCCESSFUL", 50)
     out = tmp_path / "latest.json"
     rc = run_mod.main(["--out", str(out), "--ownership", str(own),
-                       "--bundle-cache", "tests/fixtures/roots-sample.pem",
+                       "--bundle-cache", "tests/fixtures/roots-sample.pem", "--sample", str(tmp_path / "missing-sample.json"),
                        "--status-out", str(tmp_path / "status.json")])
     assert rc == 0
     d = json.loads(out.read_text())
     assert d["summary"]["tested"] == 50                       # the published sample is exactly 50
     assert [r["domain"] for r in d["sites"]][0] == "site0.example"
+
+
+def test_main_prefers_fresh_committed_sample(tmp_path, monkeypatch):
+    import datetime
+    sample = {"source": "SimilarWeb Top Websites (global)", "source_url": "https://www.similarweb.com/top-websites/",
+              "fetched_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+              "domains": ["www.a.com", "www.b.com"]}
+    (tmp_path / "sample.json").write_text(json.dumps(sample))
+    def hit(host):
+        return {"host": host, "status": "ok", "chain_len": 3,
+                "leaf_sha256": "b" * 64, "leaf_issuer_dn": _known_issuer_dn(),
+                "last_subject_dn": "CN = Mid", "last_issuer_dn": _known_issuer_dn(),
+                "certs": [{"subject": "C = US, O = The Go Daddy Group, Inc., OU = Go Daddy Class 2 Certification Authority",
+                           "aki": None}]}
+    monkeypatch.setattr(run_mod, "capture_chain", lambda host, timeout=12.0: hit(host))
+    monkeypatch.setattr(run_mod, "MIN_SUCCESSFUL", 2)
+    own = tmp_path / "own.json"
+    own.write_text(json.dumps([]))
+    out = tmp_path / "latest.json"
+    rc = run_mod.main(["--sample", str(tmp_path / "sample.json"), "--out", str(out),
+                       "--ownership", str(own), "--bundle-cache", "tests/fixtures/roots-sample.pem",
+                       "--status-out", str(tmp_path / "status.json")])
+    assert rc == 0
+    d = json.loads(out.read_text())
+    assert [r["domain"] for r in d["sites"]] == ["www.a.com", "www.b.com"]
+    assert d["source"]["name"].startswith("SimilarWeb")
+
+
+def test_stale_sample_falls_back_to_majestic(tmp_path, monkeypatch):
+    import datetime
+    old = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=30)
+    sample = {"source": "SimilarWeb", "fetched_at": old.isoformat(), "domains": ["stale.example"]}
+    (tmp_path / "sample.json").write_text(json.dumps(sample))
+    def hit(host):
+        return {"host": host, "status": "ok", "chain_len": 3,
+                "leaf_sha256": "c" * 64, "leaf_issuer_dn": _known_issuer_dn(),
+                "last_subject_dn": "CN = Mid", "last_issuer_dn": _known_issuer_dn()}
+    seen = []
+    monkeypatch.setattr(run_mod, "fetch_majestic_top", lambda limit: seen.append(1) or ["fresh.example"])
+    monkeypatch.setattr(run_mod, "capture_chain", lambda host, timeout=12.0: hit(host))
+    monkeypatch.setattr(run_mod, "MIN_SUCCESSFUL", 1)
+    own = tmp_path / "own.json"
+    own.write_text(json.dumps([]))
+    out = tmp_path / "latest.json"
+    rc = run_mod.main(["--sample", str(tmp_path / "sample.json"), "--out", str(out),
+                       "--ownership", str(own), "--bundle-cache", "tests/fixtures/roots-sample.pem",
+                       "--status-out", str(tmp_path / "status.json")])
+    assert rc == 0
+    assert json.loads(out.read_text())["source"]["name"].startswith("Majestic")
+    assert seen

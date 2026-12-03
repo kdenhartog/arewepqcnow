@@ -4,7 +4,7 @@ import argparse
 import concurrent.futures as cf
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from .capture import capture_chain
 from .classify import is_pq_signature
@@ -21,8 +21,26 @@ def _as_of() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+def load_committed_sample(path: str, max_age_days: int = 14) -> dict | None:
+    """A committed traffic-ranked sample (e.g. SimilarWeb) if present and fresh."""
+    import os
+    if not os.path.exists(path):
+        return None
+    try:
+        sample = json.load(open(path))
+        fetched = datetime.fromisoformat(sample["fetched_at"])
+        age = datetime.now(timezone.utc) - fetched
+        if age > timedelta(days=max_age_days):
+            return None
+        if not sample.get("domains"):
+            return None
+        return sample
+    except (KeyError, ValueError, json.JSONDecodeError):
+        return None
+
+
 def run_audit(domains: list[str], ownership: list, bundle: dict,
-              capture_fn=capture_chain) -> dict:
+              capture_fn=capture_chain, source: dict | None = None) -> dict:
     with cf.ThreadPoolExecutor(max_workers=12) as ex:
         captures = list(ex.map(lambda h: capture_fn(h), domains))
 
@@ -73,7 +91,7 @@ def run_audit(domains: list[str], ownership: list, bundle: dict,
                  for k, v in sorted(root_counter.items(), key=lambda kv: -kv[1])]
     return {
         "as_of": _as_of(),
-        "source": {"name": "Majestic Million top domains", "url": MAJESTIC_URL},
+        "source": source or {"name": "Majestic Million top domains", "url": MAJESTIC_URL},
         "summary": {
             "tested": len(sites),
             "pq_anchored": sum(1 for r in sites if r["pq"]),
@@ -123,20 +141,25 @@ def main(argv=None) -> int:
     ap.add_argument("--ownership", default="data/ownership.json")
     ap.add_argument("--bundle-cache", default="data/cache/cacert.pem")
     ap.add_argument("--status-out", default="data/audit-status.json")
+    ap.add_argument("--sample", default="data/sample-similarweb.json")
     args = ap.parse_args(argv)
 
     try:
         ownership = load_ownership(args.ownership)
         bundle = _load_bundle(args.bundle_cache)
-        domains = dedupe_domains(
-            drop_orgs(fetch_majestic_top(args.limit), ownership, {"(adult)"}),
-            ownership)[:SAMPLE_SIZE]
+        sample = load_committed_sample(args.sample)
+        if sample:
+            raw, source = sample["domains"], {"name": sample["source"], "url": sample["source_url"]}
+        else:
+            raw = fetch_majestic_top(args.limit)
+            source = {"name": "Majestic Million top domains", "url": MAJESTIC_URL}
+        domains = dedupe_domains(drop_orgs(raw, ownership, {"(adult)"}), ownership)[:SAMPLE_SIZE]
     except Exception as e:
         write_status(False, 0, args.status_out)
         print(f"audit fetch failed: {e}; latest.json left untouched", file=sys.stderr)
         return 1
     print(f"auditing {len(domains)} domains", file=sys.stderr)
-    result = run_audit(domains, ownership, bundle, capture_fn=capture_chain)
+    result = run_audit(domains, ownership, bundle, capture_fn=capture_chain, source=source)
     floor = int(0.8 * len(domains))  # publish when ≥80% of the sample captured
     write_status(True, result["summary"]["tested"], args.status_out)
     if not write_latest(result, args.out, min_ok=floor):
