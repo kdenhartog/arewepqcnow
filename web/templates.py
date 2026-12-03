@@ -27,30 +27,41 @@ _ALG_GLYPHS = {
 }
 
 
+_SRC_GLYPH = ('<svg class="srcicon" viewBox="0 0 16 16" aria-hidden="true">'
+              '<path d="M4.5 11.5 L11.5 4.5 M6 4.5 h5.5 v5.5" fill="none" '
+              'stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>')
+
+
+def _host(url) -> str:
+    import urllib.parse
+    try:
+        return urllib.parse.urlsplit(str(url)).netloc.lower().removeprefix("www.")
+    except Exception:
+        return ""
+
+
+def _src_link(url, date, icons=None) -> str:
+    """Corner citation: the build-fetched favicon when available, drawn glyph otherwise."""
+    if not url:
+        return ""
+    host = _host(url)
+    if icons and host in icons:
+        icon = (f'<img class="srcicon" src="img/{_html.escape(icons[host], quote=True)}" '
+                f'alt="" width="16" height="16">')
+    else:
+        icon = _SRC_GLYPH
+    return (f'<a class="srclink" href="{_html.escape(str(url), quote=True)}" '
+            f'title="source {_html.escape(str(date or ""))}">{icon}</a>')
+
+
 def _alg_pill(sigalg: str) -> str:
     family = sig_family(sigalg)
-    slug = family.lower().replace("-", "")
+    slug = "pq" if family in ("ML-DSA", "SLH-DSA") else family.lower().replace("-", "")
     icon = _ALG_GLYPHS.get(family, _ALG_GLYPHS["unknown"])
     label = family if family != "unknown" else "other"
     title = _html.escape(sigalg, quote=True)
     return (f'<span class="alg alg-{slug}" title="signature algorithm: {title}">'
             f'{icon}<span>{_html.escape(label)}</span></span>')
-
-
-def _statement(latest: dict) -> str:
-    s = latest["summary"]
-    classical = s["tested"] - s["pq_anchored"]
-    anchor_line = (f'all {s["tested"]} audited sites still trust a classical root'
-                   if not s["pq_anchored"] else
-                   f'{classical} of {s["tested"]} audited sites still trust a classical root')
-    return f"""<p>Every website's security bottoms out in one of a small group of
-root certificates, so watching those roots shows how the web is doing on its
-move to post-quantum cryptography. Browsers already negotiate quantum-safe
-TLS handshakes; what is still missing is the anchor: no root program accepts
-post-quantum root certificates yet, so {anchor_line}
-(<a href="methodology.html">why that pins the count at zero</a>, and the
-<a href="timeline.html">timeline</a> tracks the path). The audit runs daily,
-so you can watch that change happen.</p>"""
 
 
 def base(title: str, body: str, updated: str, home: bool = False,
@@ -86,40 +97,36 @@ def base(title: str, body: str, updated: str, home: bool = False,
 </html>"""
 
 
-def _browsers_section(browsers: list) -> str:
+def _browsers_section(browsers: list, icons=None) -> str:
     cards = []
     for b in browsers:
-        kem = f'<span class="pill ok-pill">ML-KEM &#10003;</span>' if b.get("kem_ok") \
-            else f'<span class="pill warn-pill">not yet</span>'
+        kem = '<span class="ok">ML-KEM &#10003;</span>' if b.get("kem_ok") \
+            else '<span class="notyet">not yet</span>'
         certs_full = _html.escape(str(b.get("certs") or "unknown"), quote=True)
-        pill_cls = "pilot-pill" if b.get("certs_state") == "pilot" else "warn-pill"
-        certs = (f'<span class="pill {pill_cls} certpill" title="{certs_full}">'
+        certs = (f'<span class="bcert" title="{certs_full}">'
                  f'{_html.escape(b.get("certs") or "unknown")}</span>')
-        cite = (f'<a class="bcite" href="{_html.escape(b["citation_url"], quote=True)}">source '
-                f'{_html.escape(str(b.get("citation_date") or ""))}</a>') if b.get("citation_url") else ""
-        cite_row = f'<div class="brow">{cite}</div>' if cite else ""
+        cite = _src_link(b.get("citation_url"), b.get("citation_date"), icons)
         engine = _html.escape(b.get("engine") or "?")
         tls = _html.escape(b.get("tls") or "?")
-        cards.append(f"""<div class="bcard">
-<div class="bname">{_html.escape(b["browser"])}</div>
-<div class="bstack" title="Engine: {engine} &middot; TLS library: {tls}">{engine} &middot; {tls}</div>
-<div class="brow">{kem}</div>
-<div class="brow">{certs}</div>
-{cite_row}
+        cards.append(f"""<div class="bline">
+<div class="bid"><span class="bname">{_html.escape(b["browser"])}</span>{cite}</div>
+<div class="bstack">{engine} &middot; {tls}</div>
+<div class="bkem">{kem}</div>
+<div class="bcertwrap">{certs}</div>
 </div>""")
     return f"""
 <section class="card browsers">
 <h2>Can your browser verify post-quantum?</h2>
-<p class="note">Each card: engine and TLS library, then the ML-KEM handshake
-status in stable releases and the root program's public position on
-post-quantum roots today.</p>
-<div class="browser-grid">
+<p class="note">Per browser: engine and TLS library, then the ML-KEM handshake
+status in stable releases and each root program's public position on
+post-quantum roots.</p>
+<div class="blist">
 {''.join(cards)}
 </div>
 </section>"""
 
 
-def index_page(latest: dict) -> str:
+def index_page(latest: dict, icons=None) -> str:
     s = latest["summary"]
     tested, pq = s["tested"], s["pq_anchored"]
     sites = latest.get("sites") or []
@@ -133,45 +140,31 @@ def index_page(latest: dict) -> str:
     any_pq = any(is_pq_signature(t["sigalg"]) for t in top_roots)
     pq_head = '<th>PQ-signed?</th>' if any_pq else ""
 
-    # hero: the moving count in prose, one dot per site colored by its root
-    zero_line = (" No browser root program accepts post-quantum roots yet, "
-                 "so that count stays at zero until one ships its plan.") if not pq else ""
-    answer = (f'<p class="answer"><strong>{pk} of {tested}</strong> sites completed '
-              f'a post-quantum TLS handshake in this audit. '
-              f'<strong>{pq} of {tested}</strong> anchor to a post-quantum root '
-              f'certificate.{zero_line}</p>')
+    # hero: two dominant numbers, plain labels, one quiet dot strip
+    stats = (f'<div class="stats">'
+             f'<div class="stat"><div class="bignum pass">{pk}<span class="den"> / {tested}</span></div>'
+             f'<div class="slabel">quantum-safe connections</div></div>'
+             f'<div class="stat"><div class="bignum">{pq}<span class="den"> / {tested}</span></div>'
+             f'<div class="slabel">quantum-safe certificates</div></div>'
+             f'</div>')
+    why = ('<p class="why">Browsers don\'t accept quantum-safe certificates yet, '
+           'so that number stays at 0.</p>') if not pq else ""
 
-    palette = ["c1", "c2", "c3", "c4", "c5"]
-    colors = {t["cn"]: palette[i] for i, t in enumerate(top_roots[:5])}
-    rank = {t["cn"]: i for i, t in enumerate(top_roots)}
-    n_top = sum(t["sites"] for t in top_roots[:5])
-    n_rest = len(sites) - n_top
-    ordered = sorted(sites, key=lambda r: (rank.get(r.get("root_cn") or "?", 99),
-                                           r.get("domain") or ""))
+    ordered = sorted(sites, key=lambda r: (not r.get("pq_kem"), r.get("domain") or ""))
     dots = []
     for r in ordered:
-        cn = r.get("root_cn") or "?"
-        name = cn if cn != "?" else (r.get("root_org") or "Unknown root")
-        state = "post-quantum handshake" if r.get("pq_kem") else "classical handshake only"
-        cls = "dot " + colors.get(cn, "cother") + (" pq" if r.get("pq_kem") else "")
+        state = "quantum-safe" if r.get("pq_kem") else "not yet"
+        cls = "dot pq" if r.get("pq_kem") else "dot"
         dots.append(f'<span class="{cls}" title="{_html.escape(str(r.get("domain") or ""), quote=True)}: '
-                    f'{_html.escape(str(name), quote=True)} ({state})"></span>')
+                    f'{state}"></span>')
     if sites:
-        legend = ('<div class="legend">'
-                  '<span class="key"><span class="swatch on"></span>post-quantum handshake</span>'
-                  '<span class="key"><span class="swatch"></span>classical handshake only</span>'
-                  + "".join(f'<span class="key"><span class="swatch {colors[t["cn"]]}"></span>'
-                            f'{_html.escape(t["cn"])} ({t["sites"]})</span>' for t in top_roots[:5])
-                  + (f'<span class="key"><span class="swatch cother"></span>other roots ({n_rest})</span>'
-                     if n_rest else "")
-                  + '</div>')
-        legend_parts = [f'{_html.escape(t["cn"])} serves {t["sites"]}' for t in top_roots[:5]]
-        if n_rest:
-            legend_parts.append(f'other roots serve {n_rest}')
-        aria = (f'{pk} of {tested} sites completed a post-quantum TLS handshake. '
-                f'One dot per site, colored by root certificate: ' + ", ".join(legend_parts) + ".")
+        keyline = ('<p class="gridkey">each dot is one website &middot; '
+                   '<span class="keydot on"></span> quantum-safe &middot; '
+                   '<span class="keydot"></span> not yet</p>')
+        aria = (f'{pk} of {tested} websites have quantum-safe connections; '
+                f'each dot is one website, {pk} solid and {len(sites) - pk} hollow.')
         grid = (f'<div class="dotgrid" role="img" aria-label="{_html.escape(aria, quote=True)}">'
-                + "".join(dots) + '</div>' + legend)
+                + "".join(dots) + '</div>' + keyline)
     else:
         grid = ""
 
@@ -183,16 +176,13 @@ def index_page(latest: dict) -> str:
         eta_full = _html.escape(str(st["eta"])) if st else ""
         if st and st.get("eta"):
             eta_year = _html.escape(str(st["eta"]).split(" (")[0])
-            eta = (f'<span class="eta eta-yes" title="{eta_full}">{eta_year}</span>'
-                   f'<a class="etalink" href="{_html.escape(st["citation_url"], quote=True)}" '
-                   f'title="announcement {_html.escape(str(st.get("citation_date") or ""))}">source</a>') \
-                if st.get("citation_url") else \
-                f'<span class="eta eta-yes" title="{eta_full}">{eta_year}</span>'
+            year = f'<span title="{eta_full}">{eta_year}</span>' if eta_full else eta_year
+            eta = f'{year} {_src_link(st.get("citation_url"), st.get("citation_date"), icons)}'.rstrip()
         elif st:
-            eta = (f'<span class="eta eta-unclear" title="no public commitment, reviewed '
+            eta = ('<span class="unclear" title="no public commitment, reviewed '
                    f'{_html.escape(str(st.get("last_reviewed") or ""))}">Unclear</span>')
         else:
-            eta = '<span class="eta eta-unclear" title="no public commitment found">Unclear</span>'
+            eta = '<span class="unclear" title="no public commitment found">Unclear</span>'
         pq_mark = ""
         if any_pq:
             pq_mark = ('<td data-label="PQ-signed?">' +
@@ -232,9 +222,8 @@ def index_page(latest: dict) -> str:
     sitedrop = f"""
 <details class="sitedrop card" open>
 <summary>Sites behind each certificate <span class="chip-count">{tested} sites, {len(by_root)} roots{kem_note}</span></summary>
-<p class="note">&#10003; marks a site that completed a post-quantum (ML-KEM
-hybrid) TLS handshake during the audit; every root's signature is still RSA
-or ECDSA.</p>
+<p class="note">&#10003; means the site used a quantum-safe connection during
+the audit. Its certificate is still traditional.</p>
 <div class="site-groups">
 {''.join(groups)}
 </div>
@@ -242,20 +231,17 @@ or ECDSA.</p>
 audit trail ship in the repo's data files.</p>
 </details>"""
 
-    browsers_section = _browsers_section(latest.get("browsers") or []) \
+    browsers_section = _browsers_section(latest.get("browsers") or [], icons) \
         if latest.get("browsers") else ""
 
     body = f"""
 <section class="card hero">
 {f'<div class="badge failbadge">audit failed on {latest["audit_status"]["as_of"][:10]} &middot; showing last-good data</div>' if not latest.get("audit_status", {"ok": True}).get("ok", True) else ''}
 <h1>{SITE}</h1>
-{answer}
+{stats}
+{why}
 {grid}
-<p class="note">as of {latest["as_of"][:10]}{untested_note}{unverified_note} &middot;
-{s["distinct_roots"]} distinct roots &middot; one dot per audited site</p>
-</section>
-<section class="card statement">
-{_statement(latest)}
+<p class="note">as of {latest["as_of"][:10]}{untested_note}{unverified_note}</p>
 </section>
 {browsers_section}
 <section class="card sites">
@@ -268,9 +254,9 @@ audit trail ship in the repo's data files.</p>
 </tbody>
 </table>
 </div>
-<p class="note">"Unclear" means no public migration commitment was found as of
-the review date. Algorithm pills show the signature family; hover for the
-exact algorithm.</p>
+<p class="note">{s["distinct_roots"]} distinct roots behind the {tested} sites.
+"Unclear" means no public migration commitment was found as of the review
+date.</p>
 </section>
 {sitedrop}"""
     return base(SITE, body, latest["as_of"][:10], home=True,
@@ -280,7 +266,7 @@ exact algorithm.</p>
 _ROADMAP_BADGES = {"done": "done", "in progress": "inprogress", "planned": "planned"}
 
 
-def _roadmap_section(steps: list) -> str:
+def _roadmap_section(steps: list, icons=None) -> str:
     esc = lambda v, quote=False: _html.escape(str(v), quote=quote)
     dots = []
     rows = []
@@ -289,8 +275,7 @@ def _roadmap_section(steps: list) -> str:
         dots.append(f"""<li class="{cls}"><span class="dot"></span>
 <span class="myear">{esc(st.get("date", ""))}</span>
 <span class="mlabel">{esc(st.get("short") or st.get("title", ""))}</span></li>""")
-        cite = (f'<a class="bcite" href="{esc(st.get("url", "#"), quote=True)}">source '
-                f'{esc(st.get("citation_date") or "")}</a>') if st.get("url") else ""
+        cite = _src_link(st.get("url"), st.get("citation_date"), icons)
         rows.append(f"""<li class="entry">
 <div class="entry-head"><span class="date">{esc(st.get("date", ""))}</span>
 <strong>{esc(st.get("title", ""))}</strong>
@@ -312,7 +297,7 @@ public target, not a commitment.</p>
 </section>"""
 
 
-def timeline_page(entries: list, now, roadmap: list | None = None) -> str:
+def timeline_page(entries: list, now, roadmap: list | None = None, icons=None) -> str:
     from build import stale  # single source of truth for the 30-day rule
 
     entries = sorted(entries, key=lambda e: e.get("date", ""), reverse=True)
@@ -332,7 +317,7 @@ def timeline_page(entries: list, now, roadmap: list | None = None) -> str:
 <a href="{url}">{esc(e.get("title", "(untitled)"))}</a>
 <p>{esc(e.get("summary", ""))}</p>
 </li>""")
-    roadmap_html = _roadmap_section(roadmap) if roadmap else ""
+    roadmap_html = _roadmap_section(roadmap, icons) if roadmap else ""
     body = f"""
 <section class="headline"><h1>Announcements &amp; timeline</h1>
 <p class="note">Announcements and related reading: the context for the number

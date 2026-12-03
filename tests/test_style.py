@@ -27,6 +27,13 @@ def test_dead_and_refused_patterns_removed():
     assert "rgba(23,124,67" not in STYLE    # hardcoded table mini-bar tint
     assert "line-clamp" not in STYLE        # hover-only clamped pill text
     assert ".bar-fill" not in STYLE         # empty-at-zero hero bar
+    assert "--c1" not in STYLE and "--cother" not in STYLE and ".swatch" not in STYLE
+    # the six-color root legend is gone; dots encode PQ state only
+    # one status hue: green = PQ. category pills and ETA chips are neutral text
+    assert ".alg-rsa" not in STYLE and ".alg-ecdsa" not in STYLE and ".alg-slhdsa" not in STYLE
+    assert ".eta-yes" not in STYLE and ".eta-unclear" not in STYLE
+    assert ".ok-pill" not in STYLE and ".warn-pill" not in STYLE and ".pilot-pill" not in STYLE
+    assert ".certpill" not in STYLE and ".legend" not in STYLE
 
 
 def test_reduced_motion_still_declared():

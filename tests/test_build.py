@@ -8,34 +8,50 @@ def _pq_handshakes(latest):
     return sum(1 for r in latest["sites"] if r.get("pq_kem"))
 
 
-def test_index_renders_answer_counts_not_a_hero_bar():
+def test_index_leads_with_two_hero_numbers():
     latest = three_host_result()
     html = render_index(latest)
     s = latest["summary"]
+    pk = _pq_handshakes(latest)
+    # two dominant stats, not prose: handshake count leads, pinned-at-zero count second
+    assert html.count('class="stat"') == 2
+    # .num is taken by table headers; the hero figures use .bignum
+    assert f'<div class="bignum pass">{pk}<span class="den"> / {s["tested"]}</span></div>' in html
+    assert f'<div class="bignum">{s["pq_anchored"]}<span class="den"> / {s["tested"]}</span></div>' in html
+    # 8th-grade labels: what the number is, in plain words, under the number
+    assert "quantum-safe connections" in html
+    assert "quantum-safe certificates" in html
+    # the pin-at-zero explanation lives in the hero, one plain sentence
+    assert "stays at 0" in html
     assert "as of" in html.lower()
-    assert f'{s["distinct_roots"]} distinct roots' in html
-    assert (f'{_pq_handshakes(latest)} of {s["tested"]}</strong> sites completed '
-            'a post-quantum TLS handshake') in html
-    # the hero bar and giant score are gone: the moving count is prose, not a bar at 0%
     assert 'class="bar"' not in html and 'class="score"' not in html
+    # no duplicate prose card restating the hero
+    assert 'class="card statement"' not in html
+    assert "notary" not in html.lower()
 
 
-def test_index_dotgrid_one_dot_per_site_colored_by_root():
+def test_index_dotgrid_one_dot_per_site_binary_states():
     latest = three_host_result()
     html = render_index(latest)
-    # one dot per captured site: top root gets c1, unrecognized roots share cother
-    assert html.count('class="dot ') == latest["summary"]["tested"]
-    assert 'class="dot c1' in html
-    assert 'class="dot cother' in html
+    # one quiet dot per captured site: solid/hollow only, no rainbow legend
+    assert html.count('class="dot ') + html.count('class="dot"') == latest["summary"]["tested"]
+    assert 'class="dot"' in html                      # hollow: not quantum-safe
+    assert 'class="keydot on"' in html and 'class="keydot"' in html
+    assert "each dot is one website" in html
+    assert "quantum-safe" in html and "not yet" in html
+    assert 'class="dot c1"' not in html and 'class="swatch' not in html
 
 
 def test_index_dotgrid_marks_pq_handshakes_solid():
     latest = three_host_result()
+    latest["summary"]["top_roots"] = []   # neutralize root-rank ordering
     for r in latest["sites"]:
         r["pq_kem"] = r["domain"] == "ok.example"
     html = render_index(latest)
-    assert 'class="dot c1 pq"' in html          # solid: PQ handshake
-    assert 'class="dot cother"' in html         # hollow: classical only
+    assert 'class="dot pq"' in html
+    # the strip reads as a bar: solid dots lead, hollow dots trail (domain order
+    # alone would put the hollow mystery.example first)
+    assert html.index('class="dot pq"') < html.index('class="dot"')
     assert f'{_pq_handshakes(latest)} PQ handshakes' in html
 
 
@@ -69,6 +85,11 @@ def test_root_table_rows_counts_eta_and_mobile_labels():
     assert 'data-label="Sites"' in html
     assert 'data-label="Algorithm"' in html
     assert 'data-label="PQ migration"' in html
+    # ETA is plain text, not another colored pill; citation is an icon link
+    assert 'eta-yes' not in html and 'eta-unclear' not in html
+    assert 'class="srclink"' in html
+    # the concentration count moved out of the hero into the table's note
+    assert f'{s["distinct_roots"]} distinct roots' in html
 
 
 def test_topnav_replaces_menu_and_pages_carry_meta():
@@ -139,7 +160,9 @@ def test_browsers_section_renders_full_text_and_citations():
          "citation_url": "", "citation_date": "", "last_reviewed": "2026-12-03"},
     ]
     html = render_index(latest)
-    assert html.count('class="bcard"') == 2
+    # aligned rows, not equal-height cards: variable status text must not stretch gaps
+    assert html.count('class="bline"') == 2
+    assert 'class="bcard"' not in html
     assert "Chrome" in html and "Safari" in html
     assert "66%" not in html  # usage shares are not published
     assert "ML-KEM" in html
@@ -150,6 +173,13 @@ def test_browsers_section_renders_full_text_and_citations():
     # full status text is visible; no hover-only clamped pills
     assert "Merkle Tree pilot (CQRP); no PQ X.509 roots" in html
     assert "Hover" not in html
+    # one status color on the page: green check text, neutral plain-text statuses
+    assert 'ok-pill' not in html and 'warn-pill' not in html and 'pilot-pill' not in html
+    assert 'class="certpill"' not in html
+    # citations live in the card's top-right corner, not inline under the status text
+    assert 'class="srclink"' in html
+    assert 'title="source 2026-02-27"' in html
+    assert 'bcite' not in html
 
 
 def test_published_pages_use_no_em_dashes():
