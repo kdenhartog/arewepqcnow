@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-03T13:04:44+00:00",
+ "as_of": "2026-12-03T14:03:34+00:00",
  "source": {
   "name": "SimilarWeb + Cloudflare Radar",
   "url": "https://www.similarweb.com/top-websites/"
@@ -9,13 +9,13 @@
   "pq_anchored": 0,
   "untestable": [],
   "unverified_anchors": [],
-  "distinct_roots": 16,
+  "distinct_roots": 15,
   "top_roots": [
    {
     "cn": "DigiCert Global Root G2",
     "org": "DigiCert Inc",
     "sigalg": "sha256WithRSAEncryption",
-    "sites": 13
+    "sites": 14
    },
    {
     "cn": "GTS Root R4",
@@ -74,12 +74,6 @@
    {
     "cn": "?",
     "org": "SECOM Trust Systems CO.",
-    "sigalg": "sha256WithRSAEncryption",
-    "sites": 1
-   },
-   {
-    "cn": "GlobalSign",
-    "org": "GlobalSign",
     "sigalg": "sha256WithRSAEncryption",
     "sites": 1
    },
@@ -234,13 +228,13 @@
   {
    "domain": "baidu.com",
    "org": "Baidu",
-   "root_cn": "GlobalSign",
-   "root_org": "GlobalSign",
+   "root_cn": "DigiCert Global Root G2",
+   "root_org": "DigiCert Inc",
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
    "kem": null,
    "pq_kem": false,
-   "ct_url": "https://crt.sh/?q=ca5688c552685190e98b94c40e94f842ee7fda39b08846fbd4d7e2ed7211b4f2"
+   "ct_url": "https://crt.sh/?q=fce74ef996f73ff8952acaf9adb36bb2ca4d957c872730c8e6af051cee54448e"
   },
   {
    "domain": "pinterest.com",
