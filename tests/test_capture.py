@@ -23,3 +23,14 @@ def test_parse_chain_empty_returns_none():
 def test_parse_chain_extracts_leaf_authority_keyid():
     c = parse_chain(open(FIXTURE).read())
     assert c["leaf_aki"] and re.fullmatch(r"[0-9a-f]{40}", c["leaf_aki"])
+
+
+def test_parse_chain_extracts_negotiated_kem_group():
+    c = parse_chain(open(FIXTURE).read())
+    assert c["kem"] == "X25519MLKEM768"
+
+
+def test_parse_chain_kem_none_when_missing():
+    raw = "\n".join(ln for ln in open(FIXTURE).read().splitlines()
+                    if "Negotiated TLS1.3 group" not in ln)
+    assert parse_chain(raw)["kem"] is None

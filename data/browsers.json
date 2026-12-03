@@ -1,1 +1,86 @@
-[{"browser": "Chrome", "maker": "Google", "engine": "Chromium, BoringSSL", "share": 66.5, "kem": "ML-KEM hybrid on by default", "kem_ok": true, "certs": "Merkle Tree pilot (CQRP); no PQ X.509 roots", "certs_state": "pilot", "citation_url": "https://www.chromium.org/Home/chromium-security/post-quantum-auth-roadmap/", "citation_date": "2026-02-27", "last_reviewed": "2026-12-03"}, {"browser": "Safari", "maker": "Apple", "engine": "WebKit", "share": 17.5, "kem": "ML-KEM hybrid on by default", "kem_ok": true, "certs": "no PQ root acceptance yet", "certs_state": "no", "citation_url": "", "citation_date": "", "last_reviewed": "2026-12-03"}, {"browser": "Edge", "maker": "Microsoft", "engine": "Chromium", "share": 5.4, "kem": "ML-KEM hybrid on by default", "kem_ok": true, "certs": "follows Chrome root program; PQ testing guidance published", "certs_state": "pilot", "citation_url": "https://www.microsoft.com/en-us/security/blog/2026/10/08/post-quantum-authentication-why-organizations-should-start-testing-certificate-ecosystems-now", "citation_date": "2026-10-08", "last_reviewed": "2026-12-03"}, {"browser": "Firefox", "maker": "Mozilla", "engine": "Gecko, NSS", "share": 2.7, "kem": "ML-KEM hybrid on by default", "kem_ok": true, "certs": "no PQ roots accepted yet", "certs_state": "no", "citation_url": "", "citation_date": "", "last_reviewed": "2026-12-03"}, {"browser": "Samsung Internet", "maker": "Samsung", "engine": "Chromium", "share": 1.9, "kem": "ML-KEM hybrid on by default", "kem_ok": true, "certs": "follows Chromium root handling", "certs_state": "pilot", "citation_url": "", "citation_date": "", "last_reviewed": "2026-12-03"}]
+[
+ {
+  "browser": "Chrome",
+  "maker": "Google",
+  "engine": "Chromium, BoringSSL",
+  "kem": "ML-KEM hybrid on by default",
+  "kem_ok": true,
+  "certs": "Merkle Tree pilot (CQRP); no PQ X.509 roots",
+  "certs_state": "pilot",
+  "citation_url": "https://www.chromium.org/Home/chromium-security/post-quantum-auth-roadmap/",
+  "citation_date": "2026-02-27",
+  "last_reviewed": "2026-12-03"
+ },
+ {
+  "browser": "Safari",
+  "maker": "Apple",
+  "engine": "WebKit",
+  "kem": "ML-KEM hybrid on by default",
+  "kem_ok": true,
+  "certs": "no PQ root acceptance yet",
+  "certs_state": "no",
+  "citation_url": "",
+  "citation_date": "",
+  "last_reviewed": "2026-12-03"
+ },
+ {
+  "browser": "Edge",
+  "maker": "Microsoft",
+  "engine": "Chromium",
+  "kem": "ML-KEM hybrid on by default",
+  "kem_ok": true,
+  "certs": "follows Chrome root program; PQ testing guidance published",
+  "certs_state": "pilot",
+  "citation_url": "https://www.microsoft.com/en-us/security/blog/2026/10/08/post-quantum-authentication-why-organizations-should-start-testing-certificate-ecosystems-now",
+  "citation_date": "2026-10-08",
+  "last_reviewed": "2026-12-03"
+ },
+ {
+  "browser": "Firefox",
+  "maker": "Mozilla",
+  "engine": "Gecko, NSS",
+  "kem": "ML-KEM hybrid on by default",
+  "kem_ok": true,
+  "certs": "no PQ roots accepted yet",
+  "certs_state": "no",
+  "citation_url": "",
+  "citation_date": "",
+  "last_reviewed": "2026-12-03"
+ },
+ {
+  "browser": "Samsung Internet",
+  "maker": "Samsung",
+  "engine": "Chromium",
+  "kem": "ML-KEM hybrid on by default",
+  "kem_ok": true,
+  "certs": "follows Chromium root handling",
+  "certs_state": "pilot",
+  "citation_url": "",
+  "citation_date": "",
+  "last_reviewed": "2026-12-03"
+ },
+ {
+  "browser": "Opera",
+  "maker": "Opera",
+  "engine": "Chromium",
+  "kem": "ML-KEM hybrid on by default",
+  "kem_ok": true,
+  "certs": "follows Chrome root program",
+  "certs_state": "pilot",
+  "citation_url": "",
+  "citation_date": "",
+  "last_reviewed": "2026-12-03"
+ },
+ {
+  "browser": "Brave",
+  "maker": "Brave Software",
+  "engine": "Chromium",
+  "kem": "ML-KEM hybrid on by default",
+  "kem_ok": true,
+  "certs": "follows Chromium root handling",
+  "certs_state": "pilot",
+  "citation_url": "",
+  "citation_date": "",
+  "last_reviewed": "2026-12-03"
+ }
+]

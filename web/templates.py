@@ -65,30 +65,25 @@ def base(title: str, body: str, updated: str) -> str:
 def _browsers_section(browsers: list) -> str:
     cards = []
     for b in browsers:
-        share_bar = (f'<div class="bshare-bar"><i style="width:{b["share"]:.0f}%"></i></div>'
-                     if b.get("share") is not None else "")
-        share = f'{b["share"]:.0f}%' if b.get("share") is not None else "?"
-        kem = f'<span class="pill ok-pill">{_html.escape(b["kem"])}</span>' if b.get("kem_ok") \
-            else f'<span class="pill warn-pill">{_html.escape(b.get("kem") or "unknown")}</span>'
+        kem = f'<span class="pill ok-pill">ML-KEM &#10003;</span>' if b.get("kem_ok") \
+            else f'<span class="pill warn-pill">not yet</span>'
         certs = f'<span class="pill pilot-pill">{_html.escape(b["certs"])}</span>' if b.get("certs_state") == "pilot" \
             else f'<span class="pill warn-pill">{_html.escape(b.get("certs") or "unknown")}</span>'
         cite = (f'<a class="bcite" href="{_html.escape(b["citation_url"], quote=True)}">source '
                 f'{_html.escape(str(b.get("citation_date") or ""))}</a>') if b.get("citation_url") else \
             f'<span class="bcite">reviewed {_html.escape(str(b.get("last_reviewed") or ""))}</span>'
         cards.append(f"""<div class="bcard">
-<div class="bhead"><span class="bname">{_html.escape(b["browser"])}</span><span class="bshare">{share}</span></div>
-{share_bar}
-<div class="bengine">{_html.escape(b.get("engine") or "")}</div>
-<div class="brow"><span class="blabel">PQC handshake</span>{kem}</div>
-<div class="brow"><span class="blabel">PQC certificates</span>{certs}</div>
+<div class="bhead"><span class="bname">{_html.escape(b["browser"])}</span><span class="bengine">{_html.escape(b.get("engine") or "")}</span></div>
+<div class="brow"><span class="blabel">Handshake</span>{kem}</div>
+<div class="brow"><span class="blabel">Certificates</span>{certs}</div>
 <div class="brow">{cite}</div>
 </div>""")
     return f"""
 <section class="card browsers">
 <h2>Can your browser verify post-quantum?</h2>
-<p class="note">The five most-used browsers, by global usage share. Handshake
-status means ML-KEM hybrid key exchange in stable releases; certificate status
-is each root program's public position on post-quantum roots today.</p>
+<p class="note">Handshake status means ML-KEM hybrid key exchange in stable
+releases; certificate status is each root program's public position on
+post-quantum roots today.</p>
 <div class="browser-grid">
 {''.join(cards)}
 </div>
@@ -112,7 +107,7 @@ def index_page(latest: dict) -> str:
     rows = []
     for t in top_roots:
         st = status_by_cn.get(t["cn"])
-        pq_mark = '<span class="ok">✓ PQ</span>' if is_pq_signature(t["sigalg"]) else '<span class="bad">✗ classical</span>'
+        pq_mark = '<span class="ok">✓</span>' if is_pq_signature(t["sigalg"]) else '<span class="bad">✗</span>'
         root_name = t["cn"] if t["cn"] != "?" else (t["org"] if t["org"] != "?" else "Unknown root")
         cn_url = f"https://crt.sh/?q={_html.escape(root_name, quote=True)}"
         eta_full = _html.escape(str(st["eta"])) if st else ""
@@ -146,14 +141,21 @@ def index_page(latest: dict) -> str:
         key = name if r.get("root_cn") else (r.get("issuer_dn") or "?")
         by_root.setdefault(key, (name, []))
         by_root[key][1].append(r["domain"])
+    pq_kem_count = sum(1 for r in latest.get("sites") or [] if r.get("pq_kem"))
     groups = []
     for key, (name, sites) in sorted(by_root.items(), key=lambda kv: -len(kv[1][1])):
-        chips = " ".join(f'<span class="sitechip">{_html.escape(d)}</span>' for d in sorted(sites))
+        chips = []
+        for d in sorted(sites):
+            row = next(r for r in latest["sites"] if r["domain"] == d)
+            cls = "sitechip pq" if row.get("pq_kem") else "sitechip"
+            mark = ' <span class="ok">✓</span>' if row.get("pq_kem") else ""
+            chips.append(f'<span class="{cls}">{_html.escape(d)}{mark}</span>')
         groups.append(f'<div class="sgroup"><b>{_html.escape(name)}</b>'
-                      f'<span class="sgcount">{len(sites)}</span>{chips}</div>')
+                      f'<span class="sgcount">{len(sites)}</span>{" ".join(chips)}</div>')
+    kem_note = f' &middot; {pq_kem_count} PQ handshakes' if pq_kem_count else ""
     sitedrop = f"""
 <details class="sitedrop card">
-<summary>Sites behind each certificate <span class="chip-count">{tested} sites, {len(by_root)} roots</span></summary>
+<summary>Sites behind each certificate <span class="chip-count">{tested} sites, {len(by_root)} roots{kem_note}</span></summary>
 <div class="site-groups">
 {''.join(groups)}
 </div>

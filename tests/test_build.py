@@ -69,8 +69,9 @@ def test_root_table_rows_counts_eta_and_unclear():
     # cited ETA renders with link; roots without an entry render "Unclear"
     assert "https://example.com/digicert-plan" in html
     assert "Unclear" in html
-    # PQ column: classical algorithms get the red mark in every row
-    assert html.count("✗ classical") >= s["distinct_roots"]
+    # PQ column: capital X per classical row, no word label
+    assert html.count(">✗</span>") == s["distinct_roots"]
+    assert "classical" not in html
 
 
 def test_browsers_section_renders_numbers_and_citations():
@@ -87,7 +88,9 @@ def test_browsers_section_renders_numbers_and_citations():
     ]
     html = render_index(latest)
     assert html.count('class="bcard"') == 2
-    assert "Chrome" in html and "66%" in html and "Safari" in html
+    assert "Chrome" in html and "Safari" in html
+    assert "66%" not in html  # usage shares are not published
+    assert "Handshake" in html and "Certificates" in html
     assert "https://www.chromium.org/Home/chromium-security/post-quantum-auth-roadmap/" in html
 
 
@@ -108,3 +111,14 @@ def test_published_pages_use_no_em_dashes():
     # and the real data files that flow onto the pages are em-dash-free too
     for f in ("data/root-status.json", "data/browsers.json", "data/announcements.json"):
         assert "\u2014" not in open(f).read(), f
+
+
+def test_sitedrop_marks_pqc_handshake_sites():
+    latest = three_host_result()
+    for r in latest["sites"]:
+        r["kem"] = "X25519MLKEM768" if r["domain"] == "ok.example" else "X25519"
+        r["pq_kem"] = r["domain"] == "ok.example"
+    html = render_index(latest)
+    assert 'class="sitechip pq"' in html          # green PQ-handshake chip
+    pq_note = f'{sum(1 for r in latest["sites"] if r.get("pq_kem"))} PQ handshakes'
+    assert pq_note in html

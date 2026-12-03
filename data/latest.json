@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-03T10:11:55+00:00",
+ "as_of": "2026-12-03T10:33:08+00:00",
  "source": {
   "name": "SimilarWeb + Cloudflare Radar",
   "url": "https://www.similarweb.com/top-websites/"
@@ -117,6 +117,8 @@
    "root_org": "Google Trust Services LLC",
    "root_sigalg": "ecdsa-with-SHA384",
    "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=2b1e9fec6eadf7a870af643f924fbb952f8cc675a93f33926c5e9b392ec574f2"
   },
   {
@@ -126,6 +128,8 @@
    "root_org": "DigiCert Inc",
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=de2f3eb16286e2868de0f6503e9559cb77b9eec5bdde3f4fac205f768b8204ba"
   },
   {
@@ -135,6 +139,8 @@
    "root_org": "Google Trust Services LLC",
    "root_sigalg": "ecdsa-with-SHA384",
    "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=283a2025d3dc19df716b51c7f7b921cd4dccd11dfb809590d5de0ba8d10c4880"
   },
   {
@@ -144,6 +150,8 @@
    "root_org": "Internet Security Research Group",
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=5c9c80f9a55b1632ff332c77d8e3c4fca583c8d56671666b09eb8b3aa22a4f72"
   },
   {
@@ -153,6 +161,8 @@
    "root_org": "DigiCert Inc",
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=d0b1aa207d0415f4316acaae656a624b73d2fbe1d7311929fbe1c0028c2692fe"
   },
   {
@@ -162,6 +172,8 @@
    "root_org": "DigiCert Inc",
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=7a35356b270e2cf70d871018cb498e400f5c6fa8bdcb7d1c93753b10bd071a93"
   },
   {
@@ -171,6 +183,8 @@
    "root_org": "DigiCert Inc",
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
+   "kem": null,
+   "pq_kem": false,
    "ct_url": "https://crt.sh/?q=e84b10dcffb14eb2507b3d7bc4819289b767b5f9840b3493ac2bf0e6a8022277"
   },
   {
@@ -180,6 +194,8 @@
    "root_org": "Internet Security Research Group",
    "root_sigalg": "ecdsa-with-SHA384",
    "pq": false,
+   "kem": null,
+   "pq_kem": false,
    "ct_url": "https://crt.sh/?q=14a7accb60f49ba0bedc0986c99750b37d25f0151312eb9d8f1a8a3f8748426f"
   },
   {
@@ -189,6 +205,8 @@
    "root_org": "SECOM Trust Systems CO.",
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
+   "kem": null,
+   "pq_kem": false,
    "ct_url": "https://crt.sh/?q=a2ead6d26bfff17aa78830188735563e4519bb0ba984feec028b934c9d9b653e"
   },
   {
@@ -198,6 +216,8 @@
    "root_org": "DigiCert Inc",
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
+   "kem": null,
+   "pq_kem": false,
    "ct_url": "https://crt.sh/?q=38e76460a4322f4fc9c07112b129e181a87a064e4600ae2880e64bcf3607ad32"
   },
   {
@@ -207,6 +227,8 @@
    "root_org": "GlobalSign nv-sa",
    "root_sigalg": "ecdsa-with-SHA384",
    "pq": false,
+   "kem": null,
+   "pq_kem": false,
    "ct_url": "https://crt.sh/?q=9b42ed8dd9918695f5583db9b614cd668a03d23988c989c9166d6c68b5e7cfbd"
   },
   {
@@ -216,6 +238,8 @@
    "root_org": "GlobalSign",
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
+   "kem": null,
+   "pq_kem": false,
    "ct_url": "https://crt.sh/?q=ca5688c552685190e98b94c40e94f842ee7fda39b08846fbd4d7e2ed7211b4f2"
   },
   {
@@ -225,6 +249,8 @@
    "root_org": "DigiCert Inc",
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=4bcd175485574f2833a0d4396bc22bee7ac7764e65b5877fb527c33c7bba8f0f"
   },
   {
@@ -234,6 +260,8 @@
    "root_org": "Internet Security Research Group",
    "root_sigalg": "ecdsa-with-SHA384",
    "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=a2e9a911fb104cd1a1b2064c483436d9991335d8264d2613067dd29d395a34e4"
   },
   {
@@ -243,6 +271,8 @@
    "root_org": "DigiCert Inc",
    "root_sigalg": "ecdsa-with-SHA384",
    "pq": false,
+   "kem": null,
+   "pq_kem": false,
    "ct_url": "https://crt.sh/?q=a5f1682e76b7f050eeca639add23a409f1fed34e0b8a079aa0d9dcd56eb6e0f7"
   },
   {
@@ -252,6 +282,8 @@
    "root_org": "GlobalSign nv-sa",
    "root_sigalg": "sha384WithRSAEncryption",
    "pq": false,
+   "kem": null,
+   "pq_kem": false,
    "ct_url": "https://crt.sh/?q=bd59d1fbd1cc232b7518eff4a604a8b1338687b3a6b7779d147eb462c9abfcd8"
   },
   {
@@ -261,6 +293,8 @@
    "root_org": "Internet Security Research Group",
    "root_sigalg": "ecdsa-with-SHA384",
    "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=189f10934c50e254cb76f26fb5223ca05598a36fe92a82b87039af9a9395e88a"
   },
   {
@@ -270,6 +304,8 @@
    "root_org": "GoDaddy.com",
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=a74790a920b0e6514068fcd4e63f5f6e01e5c780cf219955e70a6429a6abe5f3"
   },
   {
@@ -279,6 +315,8 @@
    "root_org": "TrustAsia Technologies",
    "root_sigalg": "sha384WithRSAEncryption",
    "pq": false,
+   "kem": null,
+   "pq_kem": false,
    "ct_url": "https://crt.sh/?q=e25dc52cbb10010d1e00a0ace46153afebf128ca358d2efa80619cf4ecf9d8db"
   },
   {
@@ -288,6 +326,8 @@
    "root_org": "Amazon",
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=3943acfa28e9630d3751082ac12591e4c12f23987e4bd2bc166d8bbfd906b6bf"
   },
   {
@@ -297,6 +337,8 @@
    "root_org": "Internet Security Research Group",
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
+   "kem": null,
+   "pq_kem": false,
    "ct_url": "https://crt.sh/?q=d081a5185552f0184c8882f2f4f5adad37169489edf1bd6ba110339cb479795f"
   },
   {
@@ -306,6 +348,8 @@
    "root_org": "DigiCert Inc",
    "root_sigalg": "ecdsa-with-SHA384",
    "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=e86306a3a2b4001c1fd793569689b7550edb51d256f3d84b1fd05f33876dd5af"
   },
   {
@@ -315,6 +359,8 @@
    "root_org": "Sectigo Limited",
    "root_sigalg": "sha384WithRSAEncryption",
    "pq": false,
+   "kem": null,
+   "pq_kem": false,
    "ct_url": "https://crt.sh/?q=50bd354c73f3b5b49d1b7facdcd5d87cbea44258c3ed41bfcfe53b82c161ad04"
   },
   {
@@ -324,6 +370,8 @@
    "root_org": "Amazon",
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=30ab342dab2078c5fe11bbab22dba5c8bacf00ad7e2b1792540ae1f92d0464dc"
   },
   {
@@ -333,6 +381,8 @@
    "root_org": "Google Trust Services LLC",
    "root_sigalg": "ecdsa-with-SHA384",
    "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=2c1a60c03c92a7fdf8f9c027ea8d00c7f50a7eaa1eca33ada7d059d2159508ba"
   },
   {
@@ -342,6 +392,8 @@
    "root_org": "Amazon",
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=62101e2962a066e900a444346e36248fe420b3278718bc5c2f5787bfb68ff74c"
   },
   {
@@ -351,6 +403,8 @@
    "root_org": "DigiCert Inc",
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=120d9a2a37d0416cf56ea52bd5fb2f65b83b05f60e7e52ca0028dcb4248ca1ce"
   },
   {
@@ -360,6 +414,8 @@
    "root_org": "DigiCert Inc",
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=8866b5763406daf3ea35b69212ae3d048fcbd168d393550593c1b04039260388"
   },
   {
@@ -369,6 +425,8 @@
    "root_org": "DigiCert Inc",
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=4d05dbdf2fd331a99433d1a45353aee9b6f6373b0614a6412c1e5584d9b8289b"
   },
   {
@@ -378,6 +436,8 @@
    "root_org": "GoDaddy.com",
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=f34aa8e644a2ab37e423105e6dd6fa6377b4524a10c0165f5335324fe3614fdd"
   },
   {
@@ -387,6 +447,8 @@
    "root_org": "DigiCert Inc",
    "root_sigalg": "ecdsa-with-SHA384",
    "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=cda806f50c945f7ea752365f5601296b150034debb78ef808c3257d5f1f3fc0b"
   },
   {
@@ -396,6 +458,8 @@
    "root_org": "Google Trust Services LLC",
    "root_sigalg": "sha384WithRSAEncryption",
    "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=6f7b4c15641c99f1db9e619eb41ab7e1c27ccdbeca800cc75c1b9b5c935b2c66"
   },
   {
@@ -405,6 +469,8 @@
    "root_org": "DigiCert Inc",
    "root_sigalg": "ecdsa-with-SHA384",
    "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=3a64dbf6e613573a5d7ee11b8143228da4b0123341c5200762e72d3dba74e02b"
   },
   {
@@ -414,6 +480,8 @@
    "root_org": "Internet Security Research Group",
    "root_sigalg": "ecdsa-with-SHA384",
    "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=d85c8120bd652625f321b787bced47701205bd8d023856b427c3f8a32fee6028"
   },
   {
@@ -423,6 +491,8 @@
    "root_org": "DigiCert Inc",
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=64e065655d0dddfbf94f365824d9c1563f935bdebc27d760302014f6ef333e11"
   },
   {
@@ -432,6 +502,8 @@
    "root_org": "DigiCert",
    "root_sigalg": "sha384WithRSAEncryption",
    "pq": false,
+   "kem": null,
+   "pq_kem": false,
    "ct_url": "https://crt.sh/?q=66af955f90632a8970be29dd6de9335187670a286c7d7178a3cf82fa0da02b36"
   },
   {
@@ -441,6 +513,8 @@
    "root_org": "Google Trust Services LLC",
    "root_sigalg": "ecdsa-with-SHA384",
    "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=5b63ca3373886cc026e002c1c51634059e5b4a5b812331f312ecfe579d8e059d"
   },
   {
@@ -450,6 +524,8 @@
    "root_org": "DigiCert Inc",
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=eba35da47cf2a40ea19fccbb390deeb7ff19b1680b9f68b6cf275c8e82c576bf"
   },
   {
@@ -459,6 +535,8 @@
    "root_org": "DigiCert Inc",
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
+   "kem": null,
+   "pq_kem": false,
    "ct_url": "https://crt.sh/?q=64605534c9b7eae92647bcd6ea18b0286d12a8ce0a01a5153871fbe8dca6a7b8"
   },
   {
@@ -468,6 +546,8 @@
    "root_org": "Google Trust Services LLC",
    "root_sigalg": "ecdsa-with-SHA384",
    "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=2cbd361af205eb087adf6c92df9a526e39abeb5a0c573db475681730611b394d"
   },
   {
@@ -477,6 +557,8 @@
    "root_org": "DigiCert",
    "root_sigalg": "ecdsa-with-SHA384",
    "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=2ec75fa86e3d6fdb3391b4544f431573b245dec000d6c6a834c05c4e2cef8928"
   },
   {
@@ -486,6 +568,8 @@
    "root_org": "GlobalSign nv-sa",
    "root_sigalg": "ecdsa-with-SHA384",
    "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=9dcd3e96f2e250bd7eb6e4546421812a6a5fc5a4238fa58545d77d3fb8ba29b0"
   },
   {
@@ -495,6 +579,8 @@
    "root_org": "DigiCert",
    "root_sigalg": "ecdsa-with-SHA384",
    "pq": false,
+   "kem": null,
+   "pq_kem": false,
    "ct_url": "https://crt.sh/?q=15948f33112bd06ef06861e03f0bf255b839a0063497bf6fcd027bc95abdbf4f"
   },
   {
@@ -504,6 +590,8 @@
    "root_org": "Amazon",
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=813b0ca17baf97f09c6e1a73694b69c27ebe2e201029f1072d8cd2c5f8b774cc"
   },
   {
@@ -513,6 +601,8 @@
    "root_org": "Google Trust Services LLC",
    "root_sigalg": "ecdsa-with-SHA384",
    "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=8c52547fd86249987285f55d10a781c685d41dae1255f689c7530edcd89472d9"
   },
   {
@@ -522,6 +612,8 @@
    "root_org": "Internet Security Research Group",
    "root_sigalg": "ecdsa-with-SHA384",
    "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=e3a76d9a101d58402db820495409ce453b57122ce4773383892dc0608647fde7"
   },
   {
@@ -531,6 +623,8 @@
    "root_org": "DigiCert Inc",
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=937eb5ec16ed56192b1a1e74353abf7082aee9dbebd1b611b3f0c3bcf7d591ca"
   },
   {
@@ -540,6 +634,8 @@
    "root_org": "Internet Security Research Group",
    "root_sigalg": "ecdsa-with-SHA384",
    "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=7e29be66cf4ee404dfd03176e3381f5b96be135e42536d96e75a56848e6297ad"
   },
   {
@@ -549,6 +645,8 @@
    "root_org": "Google Trust Services LLC",
    "root_sigalg": "ecdsa-with-SHA384",
    "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=fa0ca6fac346a3dcd8aac5c46e1606b063676b1757d20a30e952adb856bd192d"
   },
   {
@@ -558,6 +656,8 @@
    "root_org": "Sectigo Limited",
    "root_sigalg": "sha384WithRSAEncryption",
    "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=65ad10936abdd051acb1332e38f364d60eeb2eab32e2b68b9368c044b68749fa"
   }
  ]

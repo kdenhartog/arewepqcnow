@@ -19,6 +19,8 @@ def parse_chain(raw: str) -> dict | None:
     leaf_issuer = re.search(r"^issuer=(.+)$", leaf, re.M)
     m_aki = re.search(r"Authority Key Identifier:\s*\n\s*(?:keyid:)?\s*([0-9A-F:]+)", leaf)
     leaf_aki = m_aki.group(1).replace(":", "").lower() if m_aki else None
+    m_kem = re.search(r"Negotiated TLS1\.3 group:\s*(\S+)", raw)
+    kem = m_kem.group(1) if m_kem else None
 
     certs = []
     for block in blocks:
@@ -45,6 +47,7 @@ def parse_chain(raw: str) -> dict | None:
         "leaf_sha256": leaf_fp.group(1).replace(":", "").lower() if leaf_fp else None,
         "leaf_issuer_dn": leaf_issuer.group(1).strip() if leaf_issuer else None,
         "leaf_aki": leaf_aki,
+        "kem": kem,
         "certs": certs,
         "last_subject_dn": m_subj.group(1).strip() if m_subj else None,
         "last_issuer_dn": m_issuer.group(1).strip() if m_issuer else None,

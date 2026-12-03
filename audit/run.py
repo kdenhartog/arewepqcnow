@@ -99,11 +99,12 @@ def run_audit(domains: list[str], ownership: list, bundle: dict,
             untestable.append(host)
             continue
         leaf_fp = cap.get("leaf_sha256")
+        kem = cap.get("kem") or ""
         row = {
             "domain": host,
             "org": None,
             "root_cn": None, "root_org": None, "root_sigalg": None,
-            "pq": False,
+            "pq": False, "kem": kem or None, "pq_kem": "MLKEM" in kem.upper(),
             "ct_url": f"https://crt.sh/?q={leaf_fp}" if leaf_fp else None,
         }
         from .domains import org_for
