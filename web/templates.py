@@ -7,6 +7,8 @@ from audit.classify import is_pq_signature, sig_family
 CHROME_QUOTE = ("Chrome has no immediate plan to add traditional X.509 certificates "
                 "containing post-quantum cryptography to the Chrome Root Store.")
 
+SITE = "Are We Using Post Quantum Crypto Now?"
+
 # Small inline SVG glyphs per signature family so rows scan without reading.
 _ALG_GLYPHS = {
     "RSA": '<svg class="agi" viewBox="0 0 14 14" aria-hidden="true"><circle cx="4.2" cy="7" r="2.6"/><rect x="6.4" y="6.2" width="6.6" height="1.7" rx="0.8"/><rect x="10.4" y="8" width="1.7" height="1.7"/></svg>',
@@ -40,7 +42,8 @@ post-quantum versions of these certificates (February 2026). That is why the
 score above is zero for now.</p>"""
 
 
-def base(title: str, body: str, updated: str) -> str:
+def base(title: str, body: str, updated: str, home: bool = False) -> str:
+    brand = "" if home else f'<a class="brand" href="index.html">{SITE}</a>'
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -50,6 +53,10 @@ def base(title: str, body: str, updated: str) -> str:
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<header class="topnav">{brand}<nav>
+<a href="timeline.html">Timeline</a>
+<a href="methodology.html">Methodology</a>
+</nav></header>
 <main>
 {body}
 </main>
@@ -72,8 +79,8 @@ def _browsers_section(browsers: list) -> str:
         certs = (f'<span class="pill {pill_cls} certpill" title="{certs_full}">'
                  f'{_html.escape(b.get("certs") or "unknown")}</span>')
         cite = (f'<a class="bcite" href="{_html.escape(b["citation_url"], quote=True)}">source '
-                f'{_html.escape(str(b.get("citation_date") or ""))}</a>') if b.get("citation_url") else \
-            f'<span class="bcite">reviewed {_html.escape(str(b.get("last_reviewed") or ""))}</span>'
+                f'{_html.escape(str(b.get("citation_date") or ""))}</a>') if b.get("citation_url") else ""
+        cite_row = f'<div class="brow">{cite}</div>' if cite else ""
         engine = _html.escape(b.get("engine") or "?")
         tls = _html.escape(b.get("tls") or "?")
         cards.append(f"""<div class="bcard">
@@ -81,7 +88,7 @@ def _browsers_section(browsers: list) -> str:
 <div class="bstack" title="Engine: {engine} &middot; TLS library: {tls}">{engine} &middot; {tls}</div>
 <div class="brow">{kem}</div>
 <div class="brow">{certs}</div>
-<div class="brow">{cite}</div>
+{cite_row}
 </div>""")
     return f"""
 <section class="card browsers">
@@ -179,7 +186,7 @@ audit trail ship in the repo's data files.</p>
     body = f"""
 <section class="card hero">
 {f'<div class="badge failbadge">audit failed on {latest["audit_status"]["as_of"][:10]} &middot; showing last-good data</div>' if not latest.get("audit_status", {"ok": True}).get("ok", True) else ''}
-<h1>Are We Using Post Quantum Crypto Now?</h1>
+<h1>{SITE}</h1>
 <div class="score">{pq} / {tested}</div>
 <div class="bar" role="img" aria-label="post-quantum anchored share of top sites">
 <div class="bar-fill" style="width: {pct:g}%"></div></div>
@@ -206,7 +213,7 @@ exact algorithm. In the site list below, the &#10003; marks a post-quantum
 <em>handshake</em>, not a post-quantum certificate.</p>
 </section>
 {sitedrop}"""
-    return base("Are We Using Post Quantum Crypto Now?", body, latest["as_of"][:10])
+    return base(SITE, body, latest["as_of"][:10], home=True)
 
 
 _ROADMAP_BADGES = {"done": "done", "in progress": "inprogress", "planned": "planned"}
@@ -273,7 +280,7 @@ on the <a href="index.html">front page</a>.</p></section>
 <ul class="timeline">
 {''.join(rows)}
 </ul>"""
-    return base("Announcements - Are We Using Post Quantum Crypto Now?", body, f"{now.isoformat()}")
+    return base(f"Announcements - {SITE}", body, f"{now.isoformat()}")
 
 
 def methodology_page(latest: dict, status: dict | None = None) -> str:
@@ -342,12 +349,12 @@ crt.sh entry so anyone can check the work.</p></section>
 <p>The browser cards list the most-used browsers by global usage share
 (StatCounter GlobalStats, reviewed monthly). Handshake status reflects ML-KEM
 hybrid key exchange in stable releases. Certificate status reflects each root
-program's public position on post-quantum roots today: none of the five
-accepts them in production stores yet. Chrome is piloting Merkle Tree
+program's public position on post-quantum roots today: none accepts PQ roots
+in production stores yet. Chrome is piloting Merkle Tree
 Certificates through its Quantum-resistant Root Program, Edge follows the
 Chrome root program, Samsung Internet follows Chromium, and Safari and Firefox
-have no public PQ root-store acceptance yet. Each card links its citation;
-entries without a link carry a review date instead.</p></section>
+have no public PQ root-store acceptance yet. Each card links its citation
+when its maker has published one.</p></section>
 
 <section class="card"><h2>When the audit fails</h2>
 <p>Fail-soft by design: a run that captures under 80% of its sample exits
@@ -376,4 +383,4 @@ Today the audit found {s["distinct_roots"]} distinct roots behind
 <li><a href="https://downloads.majestic.com/majestic_million.csv">Majestic Million</a> (rank order, fallback sample)</li>
 <li><a href="https://curl.se/ca/cacert.pem">Mozilla CA bundle (curl.se)</a>, the trust list anchors are matched against</li>
 </ul></section>"""
-    return base("Methodology - Are We Using Post Quantum Crypto Now?", body, latest["as_of"])
+    return base(f"Methodology - {SITE}", body, latest["as_of"])

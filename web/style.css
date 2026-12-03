@@ -58,7 +58,15 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-main { max-width: 58rem; margin: 0 auto; padding: 2.4rem 1.25rem 1rem; }
+main { max-width: 58rem; margin: 0 auto; padding: 1.3rem 1.25rem 1rem; }
+
+/* top navigation */
+.topnav {
+  max-width: 58rem; margin: 0 auto; padding: 1.1rem 1.25rem 0;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem .8rem;
+}
+.topnav .brand { font-weight: 750; font-size: .92rem; letter-spacing: -.01em; }
+.topnav nav { margin-left: auto; display: flex; gap: .4rem; }
 
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -245,11 +253,13 @@ footer {
   max-width: 58rem; margin: 0 auto; padding: .5rem 1.25rem 2.4rem;
   color: var(--muted); font-size: .85rem; text-align: center;
 }
-footer a {
-  display: inline-block; padding: .14rem .7rem; margin: .2rem .12rem 0;
+footer a, .topnav nav a {
+  display: inline-block; padding: .14rem .7rem;
   border: 1px solid var(--line); border-radius: 999px; font-weight: 600;
 }
-footer a:hover { border-color: var(--accent); text-decoration: none; }
+footer a { margin: .2rem .12rem 0; }
+.topnav nav a { font-size: .82rem; padding: .1rem .6rem; }
+footer a:hover, .topnav nav a:hover { border-color: var(--accent); text-decoration: none; }
 
 @media (max-width: 1080px) {
   .browser-grid { overflow-x: auto; padding-bottom: .3rem; }
