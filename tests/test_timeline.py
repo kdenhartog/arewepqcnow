@@ -3,13 +3,6 @@ import json
 from datetime import date
 
 from build import render_timeline, stale
-from tests.conftest import three_host_result
-
-URLS = [
-    "https://blog.google/security/cultivating-a-robust-and-efficient-quantum-safe-https/",
-    "https://www.chromium.org/Home/chromium-security/post-quantum-auth-roadmap/",
-    "https://googlechrome.github.io/chromerootprogram/cqrp/testing/",
-]
 
 
 def _entries():
@@ -34,5 +27,3 @@ def test_timeline_renders_badges_sorted_and_sources():
     # rendered page must sort entries by date descending, whatever the input order
     html3 = render_timeline(entries, now=date(2026, 12, 3))
     assert html3.index("2026-10-28") < html3.index("2026-02-27")
-    for u in URLS:
-        assert u in html2

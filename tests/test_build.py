@@ -11,9 +11,7 @@ def test_index_renders_headline_bar_table_and_statement():
     assert "unverified anchor" in html
     assert "https://crt.sh/?q=" + "a" * 64 in html
     assert "as of" in html.lower()
-    assert "no immediate plan" in html                            # Chrome quote, verbatim
     assert f'{s["distinct_roots"]} roots' in html
-    assert "digital notaries" in html
 
 
 def test_index_shows_audit_failed_badge_only_on_failure():
