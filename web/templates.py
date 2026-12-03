@@ -5,13 +5,13 @@ CHROME_QUOTE = ("Chrome has no immediate plan to add traditional X.509 certifica
 
 def _statement(latest: dict) -> str:
     s = latest["summary"]
-    return f"""<p>Your browser trusts websites through a handful of digital
-"passport printers" &mdash; root certificate authorities. If a quantum computer
-fakes one printer's seal, every site under it turns fakeable at once, so these
-printers are the signal worth watching: <b>{s["distinct_roots"]} printers</b>
-stand behind today's top {s["tested"]} sites, and all of them still use
-classical seals. {CHROME_QUOTE.rstrip(".")} (Feb 2026). Measured daily from
-live connections &mdash; words are not actions.</p>"""
+    return f"""<p>I think of root CAs as the web's passport printers: your browser
+trusts a site because one of {s["distinct_roots"]} printers vouched for it, so if a
+quantum computer fakes a printer's seal, every site under it turns fakeable at
+once. All of them behind today's top {s["tested"]} sites still use classical
+seals, and Chrome has {CHROME_QUOTE.removeprefix("Chrome has ")} (Feb 2026) &mdash;
+so from what I can tell, this bar stays at zero for a while. Measured daily
+from live TLS handshakes; words are not actions.</p>"""
 
 METHOD_NOTE = ("How we measure: each site's TLS chain is captured live; the anchor "
                "is identified against the Mozilla root bundle; a site counts as "
@@ -60,6 +60,7 @@ def index_page(latest: dict) -> str:
     top = s["top_roots"][0]
     body = f"""
 <section class="card hero">
+{f'<div class="badge failbadge">audit failed on {latest["audit_status"]["as_of"][:10]} &mdash; showing last-good data</div>' if not latest.get("audit_status", {"ok": True}).get("ok", True) else ''}
 <h1>Are the web's trust anchors quantum-safe yet?</h1>
 <div class="score">{pq} / {tested}</div>
 <div class="bar" role="img" aria-label="post-quantum anchored share of top sites">
@@ -107,3 +108,80 @@ number on the <a href="index.html">front page</a>.</p></section>
 {''.join(rows)}
 </ul>"""
     return base("Announcements - PQ Root Watch", body, f"{now.isoformat()}")
+
+
+def methodology_page(latest: dict, status: dict | None = None) -> str:
+    s = latest["summary"]
+    chrome_full = ("Chrome has no immediate plan to add traditional X.509 certificates "
+                   "containing post-quantum cryptography to the Chrome Root Store.")
+    body = f"""
+<section class="card"><h1>Methodology</h1>
+<p class="note">How the front-page number is produced, why it is pinned at zero,
+and where every claim comes from.</p></section>
+
+<section class="card"><h2>What this page measures</h2>
+<p>I think of root certificate authorities as the web's passport printers: your
+browser trusts a site because one of these printers vouched for it, so if a
+quantum computer learns to fake a printer's seal, every site under it turns
+fakeable at once &mdash; which is why the printers, not the sites, are the signal
+worth watching. The audit captures each top site's live TLS chain with
+<code>openssl s_client -showcerts</code>, walks to the trust anchor, and matches
+that anchor against Mozilla's root bundle. A site counts as quantum-safe only
+when the trust path a PQ-capable browser verifies by default anchors to a
+post-quantum trust anchor &mdash; a Merkle Tree certificate's tree-head key or a
+PQ-signed root; a classical cross-sign next to a PQ anchor doesn't count,
+because a quantum attacker forges the classical anchor and the chain falls with
+it. Sites whose chain can't be captured are excluded from the denominator (you
+see "0 / 97 &middot; 3 untestable" rather than a silently padded zero), and
+chains whose issuer DN doesn't match the bundle render as an
+<b>unverified anchor</b> and stay out of the concentration stats.</p></section>
+
+<section class="card"><h2>Why the headline is pinned at zero</h2>
+<p>Chrome has {chrome_full.removeprefix("Chrome has ")} (Feb 2026), so under
+Chrome trust no traditional X.509 root containing post-quantum cryptography can
+exist, and the ecosystem has split into three competing paths: Merkle Tree
+Certificates (Chrome's bet, standardized in the IETF PLANTS working group, with
+public MTC bootstrapping targeted Q1 2027 and Chrome Quantum-resistant Root
+Store requirements targeted Q3 2027), pure ML-DSA X.509 chains, and composite
+signatures. So I'd expect this number to stay at zero until at least 2027, and
+honestly I'd guess longer &mdash; that's the finding, not a bug.</p></section>
+
+<section class="card"><h2>How the audit works</h2>
+<p>Daily: pull the latest CrUX top-domains list (CrUX is Chrome's own UX-report
+data, so the sample is defensible), normalize origins to IDNA-ASCII hostnames,
+and dedupe sites owned by the same organization so the sample stays diverse
+&mdash; then capture chains for 140 domains, 12 concurrent workers, 12-second
+timeout each. Root identification normalizes distinguished names (whitespace
+and "=" spacing squashed, components lowercased and sorted, so
+<code>C = US, O = DigiCert Inc</code> matches <code>C=US,O=DigiCert Inc</code>)
+and looks them up in the bundle parsed from
+<code>curl.se/ca/cacert.pem</code>. Post-quantum detection keys on ML-DSA (OIDs
+2.16.840.1.101.3.4.3.17&ndash;19) and SLH-DSA (.20&ndash;.21) plus the name
+substrings mldsa, dilithium, slh and sphincs. Every site links to its leaf
+certificate's CT log entry on crt.sh so you can check my work.</p></section>
+
+<section class="card"><h2>When the audit fails</h2>
+<p>Fail-soft by design: a run that captures fewer than 50 chains exits non-zero
+and the previous day's data stays live, with an "audit failed" badge on the
+front page naming the date &mdash; because a red dashboard must never be a
+broken dashboard. Partial runs still publish, with the untestable count shown
+next to the headline.</p></section>
+
+<section class="card"><h2>Announcements and evidence</h2>
+<p>The <a href="timeline.html">timeline</a> is curated weekly from an automated
+Brave Search candidate scan plus human review. An entry may claim "announced"
+only with a primary, dated, org-authored source &mdash; official blog, official
+docs, or an official standards-body position &mdash; and each entry carries a
+claim-strength label (official blog &gt; official docs &gt; conference talk
+&gt; credible press). Press-only claims display but can't flip a checkmark.
+Today the audit found {s["distinct_roots"]} distinct roots behind
+{s["tested"]} sites, {s["pq_anchored"]} of them post-quantum.</p></section>
+
+<section class="card"><h2>Sources</h2>
+<ul>
+<li><a href="https://blog.google/security/cultivating-a-robust-and-efficient-quantum-safe-https/">Google Security Blog: Cultivating a robust and efficient quantum-safe HTTPS</a> (2026-02-27)</li>
+<li><a href="https://www.chromium.org/Home/chromium-security/post-quantum-auth-roadmap/">Chromium: Post-Quantum HTTPS Authentication Roadmap</a> (2026-02-27)</li>
+<li><a href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">Chrome Quantum-resistant Root Program &mdash; testing instructions</a> (updated 2026-10-28)</li>
+<li><a href="https://curl.se/ca/cacert.pem">Mozilla CA bundle (curl.se)</a> &mdash; the trust list anchors are matched against</li>
+</ul></section>"""
+    return base("Methodology - PQ Root Watch", body, latest["as_of"])

@@ -33,3 +33,11 @@ def test_write_latest_fail_soft(tmp_path, monkeypatch):
     monkeypatch.setattr(run_mod, "MIN_SUCCESSFUL", 2)
     assert write_latest(result, str(out)) is True
     assert json.loads(out.read_text())["as_of"]
+
+
+def test_write_status(tmp_path):
+    from audit.run import write_status
+    p = tmp_path / "status.json"
+    write_status(False, 12, str(p))
+    d = json.loads(p.read_text())
+    assert d["ok"] is False and d["tested"] == 12 and d["as_of"]

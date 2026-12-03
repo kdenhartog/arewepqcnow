@@ -6,7 +6,7 @@ import shutil
 
 from datetime import date
 
-from web.templates import index_page, timeline_page
+from web.templates import index_page, methodology_page, timeline_page
 
 
 def render_index(latest: dict) -> str:
@@ -15,6 +15,16 @@ def render_index(latest: dict) -> str:
 
 def render_timeline(entries: list, now) -> str:
     return timeline_page(entries, now)
+
+
+def render_methodology(latest: dict | None = None, status: dict | None = None) -> str:
+    if latest is None:
+        latest = json.load(open("data/latest.json"))
+        import os
+        if os.path.exists("data/audit-status.json"):
+            status = json.load(open("data/audit-status.json"))
+            latest.setdefault("audit_status", status)
+    return methodology_page(latest, status)
 
 
 def stale(last_reviewed, now: date) -> bool:
@@ -35,6 +45,10 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     latest = json.load(open(args.data))
     import os
+    status = None
+    if os.path.exists("data/audit-status.json"):
+        status = json.load(open("data/audit-status.json"))
+        latest["audit_status"] = status
     os.makedirs(args.site_dir, exist_ok=True)
     with open(f"{args.site_dir}/index.html", "w") as f:
         f.write(render_index(latest))
@@ -44,6 +58,8 @@ def main(argv=None) -> int:
         entries.sort(key=lambda e: e.get("date", ""), reverse=True)
         with open(f"{args.site_dir}/timeline.html", "w") as f:
             f.write(render_timeline(entries, now=date.today()))
+    with open(f"{args.site_dir}/methodology.html", "w") as f:
+        f.write(render_methodology(latest, status))
     shutil.copy("web/style.css", f"{args.site_dir}/style.css")
     print(f"built {args.site_dir}/index.html ({latest['summary']['tested']} sites, "
           f"{latest['summary']['pq_anchored']} PQ)")

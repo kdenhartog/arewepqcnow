@@ -13,3 +13,10 @@ def test_index_renders_headline_bar_table_and_statement():
     assert "as of" in html.lower()
     assert "no immediate plan" in html                            # Chrome quote, verbatim
     assert f'{s["distinct_roots"]} printers' in html
+
+
+def test_index_shows_audit_failed_badge_only_on_failure():
+    latest = three_host_result()
+    assert "audit failed" not in render_index(latest)
+    latest["audit_status"] = {"ok": False, "as_of": "2026-12-03T00:00:00+00:00", "tested": 12}
+    assert "audit failed on 2026-12-03" in render_index(latest)

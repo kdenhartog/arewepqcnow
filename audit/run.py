@@ -80,6 +80,11 @@ def write_latest(result: dict, path: str) -> bool:
     return True
 
 
+def write_status(ok: bool, tested: int, path: str) -> None:
+    with open(path, "w") as f:
+        json.dump({"ok": ok, "as_of": _as_of(), "tested": tested}, f)
+
+
 def _load_bundle(cache_path: str) -> dict:
     from .roots import parse_bundle
     import os
@@ -99,6 +104,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default="data/latest.json")
     ap.add_argument("--ownership", default="data/ownership.json")
     ap.add_argument("--bundle-cache", default="data/cache/cacert.pem")
+    ap.add_argument("--status-out", default="data/audit-status.json")
     args = ap.parse_args(argv)
 
     ownership = load_ownership(args.ownership)
@@ -106,7 +112,9 @@ def main(argv=None) -> int:
     domains = fetch_crux_domains(args.limit)
     print(f"auditing {len(domains)} domains", file=sys.stderr)
     result = run_audit(domains, ownership, bundle)
+    write_status(True, result["summary"]["tested"], args.status_out)
     if not write_latest(result, args.out):
+        write_status(False, result["summary"]["tested"], args.status_out)
         print(f"FAIL-SOFT: only {result['summary']['tested']} captures (< {MIN_SUCCESSFUL}); "
               f"{args.out} left untouched", file=sys.stderr)
         return 1
