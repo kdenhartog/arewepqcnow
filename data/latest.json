@@ -1,19 +1,17 @@
 {
- "as_of": "2026-12-03T09:13:54+00:00",
+ "as_of": "2026-12-03T09:19:25+00:00",
  "source": {
   "name": "CrUX top domains",
   "url": "https://api.github.com/repos/zakird/crux-top-lists/contents/data/global"
  },
  "summary": {
-  "tested": 132,
+  "tested": 116,
   "pq_anchored": 0,
   "untestable": [
    "bblaa.com",
-   "www.aliexpress.com",
+   "www.livescore.cz",
    "new10.hdhub4u.cl",
-   "www.amazon.co.uk",
    "pmkisan.gov.in",
-   "www.ozon.ru",
    "scholarship.up.gov.in",
    "smt.docomo.ne.jp"
   ],
@@ -24,25 +22,19 @@
     "cn": "GTS Root R4",
     "org": "Google Trust Services LLC",
     "sigalg": "ecdsa-with-SHA384",
-    "sites": 45
+    "sites": 40
    },
    {
     "cn": "ISRG Root X1",
     "org": "Internet Security Research Group",
     "sigalg": "sha256WithRSAEncryption",
-    "sites": 36
+    "sites": 29
    },
    {
     "cn": "DigiCert Global Root G2",
     "org": "DigiCert Inc",
     "sigalg": "sha256WithRSAEncryption",
-    "sites": 17
-   },
-   {
-    "cn": "Starfield Services Root Certificate Authority - G2",
-    "org": "Starfield Technologies",
-    "sigalg": "sha256WithRSAEncryption",
-    "sites": 13
+    "sites": 16
    },
    {
     "cn": "USERTrust RSA Certification Authority",
@@ -54,13 +46,19 @@
     "cn": "DigiCert Global Root G3",
     "org": "DigiCert Inc",
     "sigalg": "ecdsa-with-SHA384",
-    "sites": 7
+    "sites": 8
+   },
+   {
+    "cn": "Starfield Services Root Certificate Authority - G2",
+    "org": "Starfield Technologies",
+    "sigalg": "sha256WithRSAEncryption",
+    "sites": 8
    },
    {
     "cn": "GlobalSign",
     "org": "GlobalSign",
     "sigalg": "sha256WithRSAEncryption",
-    "sites": 2
+    "sites": 3
    },
    {
     "cn": "Hellenic Academic and Research Institutions RootCA 2015",
@@ -157,7 +155,7 @@
   },
   {
    "domain": "dpbossnet.me",
-   "org": null,
+   "org": "Telegram",
    "root_cn": "GTS Root R4",
    "root_org": "Google Trust Services LLC",
    "root_sigalg": "ecdsa-with-SHA384",
@@ -237,24 +235,6 @@
    "ct_url": "https://crt.sh/?q=29b495879af6204d48014e1fdccf745a9637ba15f823126b663c5fcd25632bb4"
   },
   {
-   "domain": "www.redtube.com",
-   "org": "(adult)",
-   "root_cn": "ISRG Root X1",
-   "root_org": "Internet Security Research Group",
-   "root_sigalg": "sha256WithRSAEncryption",
-   "pq": false,
-   "ct_url": "https://crt.sh/?q=dad413d54036d93bd5d3db9b40c324e88a3031a2609b2d376c986b6a0d8d7b0b"
-  },
-  {
-   "domain": "bn.xhamster46.desi",
-   "org": "(adult)",
-   "root_cn": "GTS Root R4",
-   "root_org": "Google Trust Services LLC",
-   "root_sigalg": "ecdsa-with-SHA384",
-   "pq": false,
-   "ct_url": "https://crt.sh/?q=f55d04999dbe003dbd6c015cda2677013ad02700dba3d459b2c7e75207d74e41"
-  },
-  {
    "domain": "www.sondakika.com",
    "org": null,
    "root_cn": "GTS Root R4",
@@ -264,6 +244,15 @@
    "ct_url": "https://crt.sh/?q=fb0b29553b88949800a5986e3e797ce49bb089bb3048ccf9927486d189e56d37"
   },
   {
+   "domain": "www.aliexpress.com",
+   "org": null,
+   "root_cn": "DigiCert Global Root G3",
+   "root_org": "DigiCert Inc",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=f49353b7881b3ab8f04324a52012d5c1b8b2883693d5eba979171464d689ee49"
+  },
+  {
    "domain": "xosodaiphat.com",
    "org": null,
    "root_cn": "ISRG Root X1",
@@ -271,15 +260,6 @@
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
    "ct_url": "https://crt.sh/?q=e69f7f777bd6d4a68d2f799d4ebaac0e5770ea5fbef1a770947bd7da7b38db85"
-  },
-  {
-   "domain": "www.livescore.cz",
-   "org": null,
-   "root_cn": "GTS Root R4",
-   "root_org": "Google Trust Services LLC",
-   "root_sigalg": "ecdsa-with-SHA384",
-   "pq": false,
-   "ct_url": "https://crt.sh/?q=ea7d49991e2d58f5ef52128b6c420156db22da720297e3ec80bf1542324a4e63"
   },
   {
    "domain": "www.onet.pl",
@@ -310,7 +290,7 @@
   },
   {
    "domain": "claude.ai",
-   "org": null,
+   "org": "Anthropic",
    "root_cn": "ISRG Root X1",
    "root_org": "Internet Security Research Group",
    "root_sigalg": "sha256WithRSAEncryption",
@@ -363,15 +343,6 @@
    "ct_url": "https://crt.sh/?q=7bccd00501c07e0560fdd48ead33908b46033db0d7ea02095b470d5117dfca02"
   },
   {
-   "domain": "pt.xhamster.com",
-   "org": "(adult)",
-   "root_cn": "ISRG Root X1",
-   "root_org": "Internet Security Research Group",
-   "root_sigalg": "sha256WithRSAEncryption",
-   "pq": false,
-   "ct_url": "https://crt.sh/?q=cea02e73c309fd3b4b9cc56d0343e11f75ac51f37c96c9a7110351e568640595"
-  },
-  {
    "domain": "www.indeed.com",
    "org": null,
    "root_cn": "GTS Root R4",
@@ -390,33 +361,6 @@
    "ct_url": "https://crt.sh/?q=082af267aff5876a38b4e928a73662bc62a86bf97b8efa75f19b0c167b86af1d"
   },
   {
-   "domain": "www.amazon.com",
-   "org": "Amazon",
-   "root_cn": "Starfield Services Root Certificate Authority - G2",
-   "root_org": "Starfield Technologies",
-   "root_sigalg": "sha256WithRSAEncryption",
-   "pq": false,
-   "ct_url": "https://crt.sh/?q=ab1fe26963731abd166a55c3657277db884d4c2493510eff078a0170586fe565"
-  },
-  {
-   "domain": "www.amazon.de",
-   "org": "Amazon",
-   "root_cn": "Starfield Services Root Certificate Authority - G2",
-   "root_org": "Starfield Technologies",
-   "root_sigalg": "sha256WithRSAEncryption",
-   "pq": false,
-   "ct_url": "https://crt.sh/?q=5b979f25aceca270bcdd11c07ae15d00ad1c9b53309a7299ef099a7bc620753a"
-  },
-  {
-   "domain": "www.amazon.com.mx",
-   "org": "Amazon",
-   "root_cn": "Starfield Services Root Certificate Authority - G2",
-   "root_org": "Starfield Technologies",
-   "root_sigalg": "sha256WithRSAEncryption",
-   "pq": false,
-   "ct_url": "https://crt.sh/?q=51e67d04ba866991b469c3157c4709024e449727011ff8c49e4f1ed6f7d2a5d7"
-  },
-  {
    "domain": "www.sport24.gr",
    "org": null,
    "root_cn": "GTS Root R4",
@@ -426,15 +370,6 @@
    "ct_url": "https://crt.sh/?q=b7605ea6beb80577a72fc7ebdb7c4cbd98d4b76685942872170bf1b585d985c1"
   },
   {
-   "domain": "www.amazon.in",
-   "org": "Amazon",
-   "root_cn": "Starfield Services Root Certificate Authority - G2",
-   "root_org": "Starfield Technologies",
-   "root_sigalg": "sha256WithRSAEncryption",
-   "pq": false,
-   "ct_url": "https://crt.sh/?q=dedc2d57809af02175cc17d3fd2eab011d9bbc677277ad14f71d98c20df8cb56"
-  },
-  {
    "domain": "www.ladepeche.fr",
    "org": null,
    "root_cn": "ISRG Root X1",
@@ -442,15 +377,6 @@
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
    "ct_url": "https://crt.sh/?q=7b3b9f4e4a0ffd2969f03e81ab635e6215159fb8940f1000a76bf2fc116a8f2d"
-  },
-  {
-   "domain": "www.amazon.com.br",
-   "org": "Amazon",
-   "root_cn": "Starfield Services Root Certificate Authority - G2",
-   "root_org": "Starfield Technologies",
-   "root_sigalg": "sha256WithRSAEncryption",
-   "pq": false,
-   "ct_url": "https://crt.sh/?q=182a5ca51ba62e31ecf507bcc2ed3a2feb35c6a8a78290ae57c720bfc2e5e19f"
   },
   {
    "domain": "race.sp.netkeiba.com",
@@ -516,15 +442,6 @@
    "ct_url": "https://crt.sh/?q=2ec75fa86e3d6fdb3391b4544f431573b245dec000d6c6a834c05c4e2cef8928"
   },
   {
-   "domain": "xvideosbr.blog",
-   "org": "(adult)",
-   "root_cn": "GTS Root R4",
-   "root_org": "Google Trust Services LLC",
-   "root_sigalg": "ecdsa-with-SHA384",
-   "pq": false,
-   "ct_url": "https://crt.sh/?q=907c0684eac415b40ae2109fc5c1b9e122e484abaee08a420ed2f88cf4253cf7"
-  },
-  {
    "domain": "www.nytimes.com",
    "org": "NYT",
    "root_cn": "DigiCert Global Root G2",
@@ -532,15 +449,6 @@
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
    "ct_url": "https://crt.sh/?q=120d9a2a37d0416cf56ea52bd5fb2f65b83b05f60e7e52ca0028dcb4248ca1ce"
-  },
-  {
-   "domain": "www.xvideos-ar.com",
-   "org": "(adult)",
-   "root_cn": "GTS Root R4",
-   "root_org": "Google Trust Services LLC",
-   "root_sigalg": "ecdsa-with-SHA384",
-   "pq": false,
-   "ct_url": "https://crt.sh/?q=04193caa8b4d631ade5c1c6571e3e306444a636153eb68ec8ba1bb1de99de0a2"
   },
   {
    "domain": "m.ladies.de",
@@ -553,21 +461,12 @@
   },
   {
    "domain": "m.vk.ru",
-   "org": null,
+   "org": "VK",
    "root_cn": "Hellenic Academic and Research Institutions RootCA 2015",
    "root_org": "Hellenic Academic and Research Institutions Cert. Authority",
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
    "ct_url": "https://crt.sh/?q=2721696cbb9e2e3e1b62e3c732d1103be22634d195fde48251ec3633d95ec63c"
-  },
-  {
-   "domain": "www.xvideos2.com",
-   "org": "(adult)",
-   "root_cn": "GTS Root R4",
-   "root_org": "Google Trust Services LLC",
-   "root_sigalg": "ecdsa-with-SHA384",
-   "pq": false,
-   "ct_url": "https://crt.sh/?q=d7afebe24ecc33e3c2f7c327ef1b75a7fb120f6fe1e655259fbe139b86a7fdf8"
   },
   {
    "domain": "gamewith.jp",
@@ -894,24 +793,6 @@
    "ct_url": "https://crt.sh/?q=a13e5e15a9be53edc6ec0a6867b7b0c2b0755b874c20c00a420ff125f7daab9a"
   },
   {
-   "domain": "onlyfans.com",
-   "org": "(adult)",
-   "root_cn": "ISRG Root X1",
-   "root_org": "Internet Security Research Group",
-   "root_sigalg": "sha256WithRSAEncryption",
-   "pq": false,
-   "ct_url": "https://crt.sh/?q=fbff176b2a9c2aa15b4a6009bf6beb0cddc1580b1cf2240b2f93245f20256e9d"
-  },
-  {
-   "domain": "jp.xhamster.com",
-   "org": "(adult)",
-   "root_cn": "ISRG Root X1",
-   "root_org": "Internet Security Research Group",
-   "root_sigalg": "sha256WithRSAEncryption",
-   "pq": false,
-   "ct_url": "https://crt.sh/?q=986c7b09c9a9d39630fb0d7f520533a0bfcf7dbe47ff1ee1f4d4992427dd2ec1"
-  },
-  {
    "domain": "ma.afribaba.com",
    "org": null,
    "root_cn": "GTS Root R4",
@@ -1012,7 +893,7 @@
   },
   {
    "domain": "apps.apple.com",
-   "org": null,
+   "org": "Apple",
    "root_cn": "DigiCert Global Root G2",
    "root_org": "DigiCert Inc",
    "root_sigalg": "sha256WithRSAEncryption",
@@ -1092,15 +973,6 @@
    "ct_url": "https://crt.sh/?q=63fd77e64fe7e6befe45ea7b1f84e7e9a17790b79715e513810db04977e00256"
   },
   {
-   "domain": "zh.wikipedia.org",
-   "org": "Wikimedia",
-   "root_cn": "ISRG Root X1",
-   "root_org": "Internet Security Research Group",
-   "root_sigalg": "sha256WithRSAEncryption",
-   "pq": false,
-   "ct_url": "https://crt.sh/?q=14a7accb60f49ba0bedc0986c99750b37d25f0151312eb9d8f1a8a3f8748426f"
-  },
-  {
    "domain": "xhaccess.com",
    "org": null,
    "root_cn": "GTS Root R4",
@@ -1110,15 +982,6 @@
    "ct_url": "https://crt.sh/?q=2d70b534d449623cb61dc1965b2afe6f561b30c78f09fa1042e9492321c12fd3"
   },
   {
-   "domain": "xhamster.com",
-   "org": "(adult)",
-   "root_cn": "ISRG Root X1",
-   "root_org": "Internet Security Research Group",
-   "root_sigalg": "sha256WithRSAEncryption",
-   "pq": false,
-   "ct_url": "https://crt.sh/?q=36ea1237823d593ba98955e1ec2d8c250a225ae94da831d3e39505488a95317f"
-  },
-  {
    "domain": "xham.live",
    "org": null,
    "root_cn": "ISRG Root X1",
@@ -1126,6 +989,15 @@
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
    "ct_url": "https://crt.sh/?q=09bf2466cc81d9d42407ddb43ac06b65482fee23a71addc2f8750a4316fb2c37"
+  },
+  {
+   "domain": "www.ozon.ru",
+   "org": null,
+   "root_cn": "GlobalSign",
+   "root_org": "GlobalSign",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=6680ee5a1ca88e1e54c8a3510a895828236938596d6db609e2ebb903afd7c0ef"
   },
   {
    "domain": "missav.live",
@@ -1153,15 +1025,6 @@
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
    "ct_url": "https://crt.sh/?q=d17fa26238c49abeda0de7a530aa8146825597cc46b94053dd05fd5a06c8d01f"
-  },
-  {
-   "domain": "fr.wikipedia.org",
-   "org": "Wikimedia",
-   "root_cn": "ISRG Root X1",
-   "root_org": "Internet Security Research Group",
-   "root_sigalg": "sha256WithRSAEncryption",
-   "pq": false,
-   "ct_url": "https://crt.sh/?q=14a7accb60f49ba0bedc0986c99750b37d25f0151312eb9d8f1a8a3f8748426f"
   },
   {
    "domain": "www.screener.in",
@@ -1252,15 +1115,6 @@
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
    "ct_url": "https://crt.sh/?q=54f69d00000a7f63ff8b75b371670f07433735da891317605cab6f9169fc2809"
-  },
-  {
-   "domain": "faq.whatsapp.com",
-   "org": "Meta",
-   "root_cn": "DigiCert Global Root G2",
-   "root_org": "DigiCert Inc",
-   "root_sigalg": "sha256WithRSAEncryption",
-   "pq": false,
-   "ct_url": "https://crt.sh/?q=82a987899e8ee1fb642c8a454fd4c095cf45d3eacd67ef18165dffbb9d8177d7"
   },
   {
    "domain": "synergia.librus.pl",

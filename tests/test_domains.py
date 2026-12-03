@@ -37,3 +37,25 @@ def test_load_ownership_reads_json_map(tmp_path):
     p = tmp_path / "ownership.json"
     p.write_text(json.dumps([{"match": "goog|youtube", "org": "Google"}]))
     assert load_ownership(str(p)) == [("goog|youtube", "Google")]
+
+
+def test_http_get_retries_transient_failures(tmp_path, monkeypatch):
+    import urllib.error
+    from audit import domains as dm
+    calls = {"n": 0}
+    class R:
+        def read(self):
+            return b"ok"
+        def __enter__(self):
+            return self
+        def __exit__(self, *a):
+            return False
+    def flaky_urllib(req, timeout=None):
+        calls["n"] += 1
+        if calls["n"] < 3:
+            raise urllib.error.URLError("HTTP Error 403: Forbidden")
+        return R()
+    monkeypatch.setattr(dm.urllib.request, "urlopen", flaky_urllib)
+    monkeypatch.setattr(dm.time, "sleep", lambda s: None)
+    assert dm.http_get("https://example.com") == b"ok"
+    assert calls["n"] == 3

@@ -3,16 +3,26 @@
 import gzip
 import json
 import re
+import time
 import urllib.request
 
 INDEX_URL = "https://api.github.com/repos/zakird/crux-top-lists/contents/data/global"
 RAW_BASE = "https://raw.githubusercontent.com/zakird/crux-top-lists/main/data/global"
 
 
-def http_get(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": "pq-root-watch/0.1"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read()
+def http_get(url: str, attempts: int = 3, backoff: float = 5.0) -> bytes:
+    # GitHub API and Tranco-style endpoints rate-limit shared CI IPs; retry with backoff.
+    last: Exception = RuntimeError("unreachable")
+    for attempt in range(attempts):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "pq-root-watch/0.1"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.read()
+        except Exception as e:
+            last = e
+            if attempt < attempts - 1:
+                time.sleep(backoff * (attempt + 1))
+    raise last
 
 
 def normalize_origin(origin: str) -> str | None:

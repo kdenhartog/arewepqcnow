@@ -31,12 +31,13 @@ def run_audit(domains: list[str], ownership: list, bundle: dict,
         if cap.get("status") != "ok":
             untestable.append(host)
             continue
+        leaf_fp = cap.get("leaf_sha256")
         row = {
             "domain": host,
             "org": None,
             "root_cn": None, "root_org": None, "root_sigalg": None,
             "pq": False,
-            "ct_url": f"https://crt.sh/?q={cap.get('leaf_sha256')}",
+            "ct_url": f"https://crt.sh/?q={leaf_fp}" if leaf_fp else None,
         }
         from .domains import org_for
         row["org"] = org_for(host, ownership)
@@ -75,8 +76,11 @@ def run_audit(domains: list[str], ownership: list, bundle: dict,
 def write_latest(result: dict, path: str) -> bool:
     if result["summary"]["tested"] < MIN_SUCCESSFUL:
         return False
-    with open(path, "w") as f:
+    import os, tempfile
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path) or ".", text=True)
+    with os.fdopen(fd, "w") as f:
         json.dump(result, f, indent=1)
+    os.replace(tmp, path)
     return True
 
 
@@ -107,11 +111,16 @@ def main(argv=None) -> int:
     ap.add_argument("--status-out", default="data/audit-status.json")
     args = ap.parse_args(argv)
 
-    ownership = load_ownership(args.ownership)
-    bundle = _load_bundle(args.bundle_cache)
-    domains = fetch_crux_domains(args.limit)
+    try:
+        ownership = load_ownership(args.ownership)
+        bundle = _load_bundle(args.bundle_cache)
+        domains = dedupe_domains(fetch_crux_domains(args.limit), ownership)
+    except Exception as e:
+        write_status(False, 0, args.status_out)
+        print(f"audit fetch failed: {e}; latest.json left untouched", file=sys.stderr)
+        return 1
     print(f"auditing {len(domains)} domains", file=sys.stderr)
-    result = run_audit(domains, ownership, bundle)
+    result = run_audit(domains, ownership, bundle, capture_fn=capture_chain)
     write_status(True, result["summary"]["tested"], args.status_out)
     if not write_latest(result, args.out):
         write_status(False, result["summary"]["tested"], args.status_out)

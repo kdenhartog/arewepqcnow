@@ -1,5 +1,7 @@
 """HTML templates for PQ Root Watch. Stdlib f-strings only, no client JS required."""
 
+import html as _html
+
 CHROME_QUOTE = ("Chrome has no immediate plan to add traditional X.509 certificates "
                 "containing post-quantum cryptography to the Chrome Root Store.")
 
@@ -52,12 +54,18 @@ def index_page(latest: dict) -> str:
     rows = []
     for r in latest["sites"]:
         if r.get("unverified"):
-            anchor = f'<span class="badge warn">unverified anchor</span> <code>{r.get("issuer_dn", "?")}</code>'
+            anchor = f'<span class="badge warn">unverified anchor</span> <code>{_html.escape(r.get("issuer_dn", "?"))}</code>'
         else:
             pq_mark = '<span class="ok">✓ PQ</span>' if r["pq"] else '<span class="bad">✗ classical</span>'
-            anchor = f'<a href="{r["ct_url"]}">{r["root_cn"]}</a> &middot; {r["root_org"]} &middot; {r["root_sigalg"]} {pq_mark}'
-        rows.append(f'<tr><td class="domain">{r["domain"]}</td><td>{r.get("org") or "—"}</td><td>{anchor}</td></tr>')
-    top = s["top_roots"][0]
+            root = f'{_html.escape(r["root_cn"])} &middot; {_html.escape(r["root_org"])} &middot; {_html.escape(r["root_sigalg"])}'
+            if r.get("ct_url"):
+                anchor = f'<a href="{_html.escape(r["ct_url"], quote=True)}">{root}</a> {pq_mark}'
+            else:
+                anchor = f'{root} {pq_mark}'
+        rows.append(f'<tr><td class="domain">{_html.escape(r["domain"])}</td><td>{_html.escape(str(r.get("org") or "—"))}</td><td>{anchor}</td></tr>')
+    top_roots = s["top_roots"]
+    top_note = (f' &middot; top: {_html.escape(top_roots[0]["cn"])} ({top_roots[0]["sites"]})'
+                if top_roots else "")
     body = f"""
 <section class="card hero">
 {f'<div class="badge failbadge">audit failed on {latest["audit_status"]["as_of"][:10]} &mdash; showing last-good data</div>' if not latest.get("audit_status", {"ok": True}).get("ok", True) else ''}
@@ -65,7 +73,7 @@ def index_page(latest: dict) -> str:
 <div class="score">{pq} / {tested}</div>
 <div class="bar" role="img" aria-label="post-quantum anchored share of top sites">
 <div class="bar-fill" style="width: {pct:g}%"></div></div>
-<p class="note">as of {latest["as_of"]}{untested_note}</p>
+<p class="note">as of {latest["as_of"]}{untested_note} &middot; {s["distinct_roots"]} roots{top_note}</p>
 </section>
 <section class="card statement">
 {_statement(latest)}
@@ -85,6 +93,7 @@ def index_page(latest: dict) -> str:
 def timeline_page(entries: list, now) -> str:
     from build import stale  # single source of truth for the 30-day rule
 
+    entries = sorted(entries, key=lambda e: e.get("date", ""), reverse=True)
     rows = []
     for e in entries:
         badges = ""
@@ -93,12 +102,14 @@ def timeline_page(entries: list, now) -> str:
         if stale(e.get("last_reviewed"), now):
             badges += ' <span class="badge warn">stale</span>'
         strength = e.get("claim_strength", "")
+        esc = lambda v: _html.escape(str(v))
+        url = _html.escape(str(e.get("url", "#")), quote=True)
         rows.append(f"""<li class="entry">
-<div class="entry-head"><span class="date">{e.get("date", "?")}</span>
-<strong>{e.get("org", "?")}</strong>
-<span class="strength">{strength}</span>{badges}</div>
-<a href="{e.get("url", "#")}">{e.get("title", "(untitled)")}</a>
-<p>{e.get("summary", "")}</p>
+<div class="entry-head"><span class="date">{esc(e.get("date", "?"))}</span>
+<strong>{esc(e.get("org", "?"))}</strong>
+<span class="strength">{esc(strength)}</span>{badges}</div>
+<a href="{url}">{esc(e.get("title", "(untitled)"))}</a>
+<p>{esc(e.get("summary", ""))}</p>
 </li>""")
     body = f"""
 <section class="headline"><h1>Announcements &amp; timeline</h1>

@@ -113,6 +113,7 @@ td code { font-size: 0.78rem; word-break: break-all; color: var(--muted); }
 }
 .badge.warn { background: #fdf1d7; color: #8a5a00; }
 .badge.changed { background: #e1efff; color: var(--accent); }
+.badge.failbadge { background: #fbe3e8; color: var(--fail); display: block; margin: 0 auto 0.9rem; max-width: 34rem; }
 .ok { color: var(--pass); font-weight: 650; }
 .bad { color: var(--fail); font-weight: 650; }
 

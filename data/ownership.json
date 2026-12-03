@@ -8,15 +8,15 @@
   "org": "Amazon"
  },
  {
-  "match": "microsoft|microsoftonline|office\\\\.com|live\\\\.com|msn\\\\.com|xbox|bing\\\\.com|azureedge|windows\\\\.net|linkedin|github",
+  "match": "microsoft|microsoftonline|office\\.com|live\\.com|msn\\.com|xbox|bing\\.com|azureedge|windows\\.net|linkedin|github",
   "org": "Microsoft"
  },
  {
-  "match": "apple\\\\.com|icloud\\\\.com",
+  "match": "apple\\.com|icloud\\.com",
   "org": "Apple"
  },
  {
-  "match": "facebook|instagram|whatsapp|threads\\\\.net|meta\\\\.com|fbcdn",
+  "match": "facebook|instagram|whatsapp|threads\\.net|meta\\.com|fbcdn",
   "org": "Meta"
  },
  {
@@ -32,15 +32,15 @@
   "org": "Wikimedia"
  },
  {
-  "match": "reddit|redd\\\\.it",
+  "match": "reddit|redd\\.it",
   "org": "Reddit"
  },
  {
-  "match": "openai|chatgpt\\\\.com",
+  "match": "openai|chatgpt\\.com",
   "org": "OpenAI"
  },
  {
-  "match": "anthropic|claude\\\\.ai",
+  "match": "anthropic|claude\\.ai",
   "org": "Anthropic"
  },
  {
@@ -48,11 +48,11 @@
   "org": "Oracle"
  },
  {
-  "match": "yandex|ya\\\\.ru|dzen\\\\.ru",
+  "match": "yandex|ya\\.ru|dzen\\.ru",
   "org": "Yandex"
  },
  {
-  "match": "tencent|qq\\\\.com|wechat|weixin",
+  "match": "tencent|qq\\.com|wechat|weixin",
   "org": "Tencent"
  },
  {
@@ -64,11 +64,11 @@
   "org": "Baidu"
  },
  {
-  "match": "vk\\\\.com|vk\\\\.ru",
+  "match": "vk\\.com|vk\\.ru",
   "org": "VK"
  },
  {
-  "match": "telegram|t\\\\.me",
+  "match": "telegram|t\\.me",
   "org": "Telegram"
  },
  {
@@ -104,11 +104,11 @@
   "org": "PayPal"
  },
  {
-  "match": "salesforce|force\\\\.com",
+  "match": "salesforce|force\\.com",
   "org": "Salesforce"
  },
  {
-  "match": "ibm\\\\.com|cloud\\\\.ibm",
+  "match": "ibm\\.com|cloud\\.ibm",
   "org": "IBM"
  },
  {

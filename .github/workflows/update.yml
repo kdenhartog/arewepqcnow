@@ -30,7 +30,11 @@ jobs:
         run: pip install pytest
       - name: Run tests
         run: pytest -q
+      # Fail-soft: a failed audit still writes data/audit-status.json (ok=false) so the
+      # page deploys with last-good data PLUS the "audit failed" badge. pytest above
+      # remains the blocking gate.
       - name: Run top-100 anchor audit (fail-soft; exits 1 below 50 captures)
+        continue-on-error: true
         run: python3 -m audit.run --limit 140 --out data/latest.json
       - name: Build site
         run: python3 build.py --site-dir _site

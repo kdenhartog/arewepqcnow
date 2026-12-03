@@ -20,3 +20,34 @@ def test_index_shows_audit_failed_badge_only_on_failure():
     assert "audit failed" not in render_index(latest)
     latest["audit_status"] = {"ok": False, "as_of": "2026-12-03T00:00:00+00:00", "tested": 12}
     assert "audit failed on 2026-12-03" in render_index(latest)
+
+
+def test_index_escapes_remote_derived_values():
+    latest = three_host_result()
+    row = next(r for r in latest["sites"] if r.get("unverified"))
+    row["issuer_dn"] = 'CN = <script>alert(1)</script>, O = Evil Corp'
+    row["domain"] = "<script>bad.example</script>"
+    html = render_index(latest)
+    assert "<script>" not in html
+    assert "&lt;script&gt;" in html
+
+
+def test_index_renders_concentration_and_survives_empty_top_roots():
+    latest = three_host_result()
+    s = latest["summary"]
+    top = s["top_roots"][0]
+    html = render_index(latest)
+    assert f'{s["distinct_roots"]} roots' in html
+    assert f"top: {top['cn']}" in html
+    latest["summary"]["top_roots"] = []
+    html2 = render_index(latest)  # must not raise IndexError
+    assert f'{s["distinct_roots"]} roots' in html2
+
+
+def test_index_omits_ct_link_when_fingerprint_missing():
+    latest = three_host_result()
+    for r in latest["sites"]:
+        if r["domain"] == "ok.example":
+            r["ct_url"] = None
+    html = render_index(latest)
+    assert "crt.sh/?q=None" not in html
