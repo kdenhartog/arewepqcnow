@@ -1,0 +1,150 @@
+[
+ {
+  "match": "goog|google|youtube|gstatic|googleusercontent|blogger|doubleclick|googletagmanager|googleadservices",
+  "org": "Google"
+ },
+ {
+  "match": "amazon|amazonaws|primevideo|awstrust|twitch",
+  "org": "Amazon"
+ },
+ {
+  "match": "microsoft|microsoftonline|office\\\\.com|live\\\\.com|msn\\\\.com|xbox|bing\\\\.com|azureedge|windows\\\\.net|linkedin|github",
+  "org": "Microsoft"
+ },
+ {
+  "match": "apple\\\\.com|icloud\\\\.com",
+  "org": "Apple"
+ },
+ {
+  "match": "facebook|instagram|whatsapp|threads\\\\.net|meta\\\\.com|fbcdn",
+  "org": "Meta"
+ },
+ {
+  "match": "tiktok|bytedance",
+  "org": "ByteDance"
+ },
+ {
+  "match": "netflix",
+  "org": "Netflix"
+ },
+ {
+  "match": "wikipedia|wikimedia|wikidata",
+  "org": "Wikimedia"
+ },
+ {
+  "match": "reddit|redd\\\\.it",
+  "org": "Reddit"
+ },
+ {
+  "match": "openai|chatgpt\\\\.com",
+  "org": "OpenAI"
+ },
+ {
+  "match": "anthropic|claude\\\\.ai",
+  "org": "Anthropic"
+ },
+ {
+  "match": "oracle|oraclecloud",
+  "org": "Oracle"
+ },
+ {
+  "match": "yandex|ya\\\\.ru|dzen\\\\.ru",
+  "org": "Yandex"
+ },
+ {
+  "match": "tencent|qq\\\\.com|wechat|weixin",
+  "org": "Tencent"
+ },
+ {
+  "match": "alibaba|aliyun|taobao",
+  "org": "Alibaba"
+ },
+ {
+  "match": "baidu",
+  "org": "Baidu"
+ },
+ {
+  "match": "vk\\\\.com|vk\\\\.ru",
+  "org": "VK"
+ },
+ {
+  "match": "telegram|t\\\\.me",
+  "org": "Telegram"
+ },
+ {
+  "match": "pinterest",
+  "org": "Pinterest"
+ },
+ {
+  "match": "snapchat|sc-cdn",
+  "org": "Snap"
+ },
+ {
+  "match": "disney|espn",
+  "org": "Disney"
+ },
+ {
+  "match": "bbc",
+  "org": "BBC"
+ },
+ {
+  "match": "nytimes",
+  "org": "NYT"
+ },
+ {
+  "match": "zoom",
+  "org": "Zoom"
+ },
+ {
+  "match": "adobe",
+  "org": "Adobe"
+ },
+ {
+  "match": "paypal",
+  "org": "PayPal"
+ },
+ {
+  "match": "salesforce|force\\\\.com",
+  "org": "Salesforce"
+ },
+ {
+  "match": "ibm\\\\.com|cloud\\\\.ibm",
+  "org": "IBM"
+ },
+ {
+  "match": "discord",
+  "org": "Discord"
+ },
+ {
+  "match": "spotify",
+  "org": "Spotify"
+ },
+ {
+  "match": "roblox",
+  "org": "Roblox"
+ },
+ {
+  "match": "naver",
+  "org": "Naver"
+ },
+ {
+  "match": "huawei|huaweicloud",
+  "org": "Huawei"
+ },
+ {
+  "match": "samsung",
+  "org": "Samsung"
+ },
+ {
+  "match": "duckduckgo",
+  "org": "DuckDuckGo"
+ },
+ {
+  "match": "canva",
+  "org": "Canva"
+ },
+ {
+  "match": "xhamster|xvideos|pornhub|xnxx|stripchat|onlyfans|redtube",
+  "org": "(adult)"
+ }
+]
