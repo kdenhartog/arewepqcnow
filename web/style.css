@@ -311,7 +311,7 @@ footer {
 }
 footer a { font-family: var(--mono); }
 .ghicon { width: 15px; height: 15px; display: block; }
-.ghlink { padding: .32rem .5rem; }
+.ghlink { padding: .32rem .5rem; display: inline-flex; align-items: center; vertical-align: middle; }
 
 @media (max-width: 1080px) {
   .bline { column-gap: 1rem; grid-template-columns: 1fr 1fr 2fr; }
