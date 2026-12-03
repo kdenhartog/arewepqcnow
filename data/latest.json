@@ -1,17 +1,19 @@
 {
- "as_of": "2026-12-03T09:00:56+00:00",
+ "as_of": "2026-12-03T09:13:54+00:00",
  "source": {
   "name": "CrUX top domains",
   "url": "https://api.github.com/repos/zakird/crux-top-lists/contents/data/global"
  },
  "summary": {
-  "tested": 134,
+  "tested": 132,
   "pq_anchored": 0,
   "untestable": [
    "bblaa.com",
-   "www.livescore.cz",
+   "www.aliexpress.com",
    "new10.hdhub4u.cl",
+   "www.amazon.co.uk",
    "pmkisan.gov.in",
+   "www.ozon.ru",
    "scholarship.up.gov.in",
    "smt.docomo.ne.jp"
   ],
@@ -22,7 +24,7 @@
     "cn": "GTS Root R4",
     "org": "Google Trust Services LLC",
     "sigalg": "ecdsa-with-SHA384",
-    "sites": 44
+    "sites": 45
    },
    {
     "cn": "ISRG Root X1",
@@ -34,7 +36,7 @@
     "cn": "DigiCert Global Root G2",
     "org": "DigiCert Inc",
     "sigalg": "sha256WithRSAEncryption",
-    "sites": 18
+    "sites": 17
    },
    {
     "cn": "Starfield Services Root Certificate Authority - G2",
@@ -52,13 +54,13 @@
     "cn": "DigiCert Global Root G3",
     "org": "DigiCert Inc",
     "sigalg": "ecdsa-with-SHA384",
-    "sites": 8
+    "sites": 7
    },
    {
     "cn": "GlobalSign",
     "org": "GlobalSign",
     "sigalg": "sha256WithRSAEncryption",
-    "sites": 3
+    "sites": 2
    },
    {
     "cn": "Hellenic Academic and Research Institutions RootCA 2015",
@@ -262,15 +264,6 @@
    "ct_url": "https://crt.sh/?q=fb0b29553b88949800a5986e3e797ce49bb089bb3048ccf9927486d189e56d37"
   },
   {
-   "domain": "www.aliexpress.com",
-   "org": null,
-   "root_cn": "DigiCert Global Root G3",
-   "root_org": "DigiCert Inc",
-   "root_sigalg": "ecdsa-with-SHA384",
-   "pq": false,
-   "ct_url": "https://crt.sh/?q=f49353b7881b3ab8f04324a52012d5c1b8b2883693d5eba979171464d689ee49"
-  },
-  {
    "domain": "xosodaiphat.com",
    "org": null,
    "root_cn": "ISRG Root X1",
@@ -278,6 +271,15 @@
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
    "ct_url": "https://crt.sh/?q=e69f7f777bd6d4a68d2f799d4ebaac0e5770ea5fbef1a770947bd7da7b38db85"
+  },
+  {
+   "domain": "www.livescore.cz",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=ea7d49991e2d58f5ef52128b6c420156db22da720297e3ec80bf1542324a4e63"
   },
   {
    "domain": "www.onet.pl",
@@ -385,7 +387,7 @@
    "root_org": "Starfield Technologies",
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
-   "ct_url": "https://crt.sh/?q=f45c9b5ffc4354684ffee9f6a365f5dfc213209e142368456827ce1f860ce092"
+   "ct_url": "https://crt.sh/?q=082af267aff5876a38b4e928a73662bc62a86bf97b8efa75f19b0c167b86af1d"
   },
   {
    "domain": "www.amazon.com",
@@ -426,11 +428,11 @@
   {
    "domain": "www.amazon.in",
    "org": "Amazon",
-   "root_cn": "DigiCert Global Root G2",
-   "root_org": "DigiCert Inc",
+   "root_cn": "Starfield Services Root Certificate Authority - G2",
+   "root_org": "Starfield Technologies",
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
-   "ct_url": "https://crt.sh/?q=92297235e686123f750a47c2fa9cbe129305fa06b084320fde0f1100ba0fd90c"
+   "ct_url": "https://crt.sh/?q=dedc2d57809af02175cc17d3fd2eab011d9bbc677277ad14f71d98c20df8cb56"
   },
   {
    "domain": "www.ladepeche.fr",
@@ -440,15 +442,6 @@
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
    "ct_url": "https://crt.sh/?q=7b3b9f4e4a0ffd2969f03e81ab635e6215159fb8940f1000a76bf2fc116a8f2d"
-  },
-  {
-   "domain": "www.amazon.co.uk",
-   "org": "Amazon",
-   "root_cn": "Starfield Services Root Certificate Authority - G2",
-   "root_org": "Starfield Technologies",
-   "root_sigalg": "sha256WithRSAEncryption",
-   "pq": false,
-   "ct_url": "https://crt.sh/?q=d76e3be076bf74187c9e4d83f18601aaa6981328c2ce35c628ad7b7c82d16f1c"
   },
   {
    "domain": "www.amazon.com.br",
@@ -1024,7 +1017,7 @@
    "root_org": "DigiCert Inc",
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
-   "ct_url": "https://crt.sh/?q=81d382eebfd1240cdf3c6e57f0aa61d6e8ba9403765d39aa7e5320d5cdced9cc"
+   "ct_url": "https://crt.sh/?q=fa83fd4959c4cd4f1ba49e770e193df9b8dbd730c26ff92a9d3124d67764273f"
   },
   {
    "domain": "pubmed.ncbi.nlm.nih.gov",
@@ -1133,15 +1126,6 @@
    "root_sigalg": "sha256WithRSAEncryption",
    "pq": false,
    "ct_url": "https://crt.sh/?q=09bf2466cc81d9d42407ddb43ac06b65482fee23a71addc2f8750a4316fb2c37"
-  },
-  {
-   "domain": "www.ozon.ru",
-   "org": null,
-   "root_cn": "GlobalSign",
-   "root_org": "GlobalSign",
-   "root_sigalg": "sha256WithRSAEncryption",
-   "pq": false,
-   "ct_url": "https://crt.sh/?q=6680ee5a1ca88e1e54c8a3510a895828236938596d6db609e2ebb903afd7c0ef"
   },
   {
    "domain": "missav.live",
