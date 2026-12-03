@@ -3,13 +3,15 @@
 CHROME_QUOTE = ("Chrome has no immediate plan to add traditional X.509 certificates "
                 "containing post-quantum cryptography to the Chrome Root Store.")
 
-STATEMENT = f"""
-<p>A root certificate is the web's trust anchor &mdash; forge one, and every chain
-under it falls silently. Every anchor the top sites use is still classical:
-{CHROME_QUOTE.replace("Chrome has no immediate plan", "Chrome has <em>no immediate plan</em>", 1).rstrip(".")}
-&nbsp;(Feb 2026), so this number stays pinned at zero until a quantum-resistant root
-store ships. Measured daily from live connections &mdash; words are not actions.</p>
-"""
+def _statement(latest: dict) -> str:
+    s = latest["summary"]
+    return f"""<p>Your browser trusts websites through a handful of digital
+"passport printers" &mdash; root certificate authorities. If a quantum computer
+fakes one printer's seal, every site under it turns fakeable at once, so these
+printers are the signal worth watching: <b>{s["distinct_roots"]} printers</b>
+stand behind today's top {s["tested"]} sites, and all of them still use
+classical seals. {CHROME_QUOTE.rstrip(".")} (Feb 2026). Measured daily from
+live connections &mdash; words are not actions.</p>"""
 
 METHOD_NOTE = ("How we measure: each site's TLS chain is captured live; the anchor "
                "is identified against the Mozilla root bundle; a site counts as "
@@ -62,14 +64,10 @@ def index_page(latest: dict) -> str:
 <div class="score">{pq} / {tested}</div>
 <div class="bar" role="img" aria-label="post-quantum anchored share of top sites">
 <div class="bar-fill" style="width: {pct:g}%"></div></div>
-<p class="note">of the top sites rest on a post-quantum trust anchor
-(as of {latest["as_of"]}{untested_note})</p>
-<p class="callout"><b>{s["distinct_roots"]} distinct root certificates</b> anchor
-the top {tested} sites tested. The largest, <b>{top["cn"]}</b>
-({top["org"]}), covers {top["sites"]} of them.</p>
+<p class="note">as of {latest["as_of"]}{untested_note}</p>
 </section>
 <section class="card statement">
-{STATEMENT}
+{_statement(latest)}
 </section>
 <section class="card sites">
 <h2>Per-site audit</h2>
@@ -103,10 +101,8 @@ def timeline_page(entries: list, now) -> str:
 </li>""")
     body = f"""
 <section class="headline"><h1>Announcements &amp; timeline</h1>
-<p class="note">Dated, sourced announcements &mdash; words, not actions. The number
-on the <a href="index.html">front page</a> is measured from live connections
-daily; this timeline is context for reading it. Badges flag entries changed
-after publication or not human-reviewed in over 30 days.</p></section>
+<p class="note">Announcements and related reading &mdash; the context for the
+number on the <a href="index.html">front page</a>.</p></section>
 <ul class="timeline">
 {''.join(rows)}
 </ul>"""

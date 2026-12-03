@@ -12,4 +12,4 @@ def test_index_renders_headline_bar_table_and_statement():
     assert "https://crt.sh/?q=" + "a" * 64 in html
     assert "as of" in html.lower()
     assert "no immediate plan" in html                            # Chrome quote, verbatim
-    assert f'{s["distinct_roots"]} distinct root' in html
+    assert f'{s["distinct_roots"]} printers' in html
