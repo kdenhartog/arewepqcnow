@@ -5,7 +5,7 @@
   "status": "done",
   "short": "PQ key exchange",
   "title": "Post-quantum key exchange shipped by default",
-  "summary": "Major browsers and CDNs switched TLS key exchange to ML-KEM hybrids (X25519MLKEM768) during 2024. Session confidentiality is quantum-safe today; authentication is not.",
+  "summary": "During 2024 the major browsers and CDNs switched to quantum-safe key exchange. What you send is protected from a quantum computer today; proving the server is real is not.",
   "url": "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/",
   "citation_date": "2026-06-24",
   "last_reviewed": "2026-12-03"
@@ -16,7 +16,7 @@
   "status": "in progress",
   "short": "MTC design",
   "title": "Merkle Tree Certificates in design",
-  "summary": "The IETF PLANTS working group is standardizing Merkle Tree Certificates, Chrome's preferred path to post-quantum roots; its first standards document is targeted for November 2026.",
+  "summary": "The IETF working group responsible for the new certificate design is standardizing Merkle Tree Certificates, the approach Chrome prefers; its first standard is targeted for November 2026.",
   "url": "https://datatracker.ietf.org/wg/plants/about/",
   "citation_date": "2026-12-03",
   "last_reviewed": "2026-12-03"
@@ -27,7 +27,7 @@
   "status": "in progress",
   "short": "CAs waiting",
   "title": "CAs are waiting on the root programs",
-  "summary": "Let's Encrypt has tested ML-DSA issuance in pebble and is watching the MTC design, but reports no root program accepts ML-DSA roots yet and there are no firm timelines. Authentication has no harvest-now-decrypt-later risk, so the deadline is set by quantum computer forecasts; governments plan for 2030-2035.",
+  "summary": "Let's Encrypt has tested issuing quantum-safe certificates in a test environment and is tracking the new design, but reports that no root program accepts them yet and there are no firm timelines. Certificates carry no harvest-now-decrypt-later risk, so the deadline follows quantum computer forecasts; governments plan for 2030 to 2035.",
   "url": "https://community.letsencrypt.org/t/post-quantum-crypto-roadmap/245173",
   "citation_date": "2026-02-06",
   "last_reviewed": "2026-12-03"
@@ -38,7 +38,7 @@
   "status": "in progress",
   "short": "RFCs pending",
   "title": "Final RFCs for pure PQ certificates still pending",
-  "summary": "The standards are close but unfinished: the UK NCSC notes that publication of the final RFCs (equivalent to standards) for pure post-quantum TLS options is still awaited.",
+  "summary": "Close to done but not finished: the UK's cyber security agency notes that the final standards documents for fully post-quantum TLS are still awaited.",
   "url": "https://www.ncsc.gov.uk/blog/post-quantum-updates-to-our-tls-guidance",
   "citation_date": "2026-10-15",
   "last_reviewed": "2026-12-03"
@@ -49,9 +49,75 @@
   "status": "planned",
   "short": "Chrome 2027",
   "title": "Chrome's quantum-resistant root program targets 2027",
-  "summary": "Chrome targets Merkle Tree bootstrapping around Q1 2027 and quantum-resistant root store requirements around Q3 2027. Until a root program publishes requirements and accepts PQ roots, CAs cannot issue publicly trusted post-quantum certificates.",
+  "summary": "Chrome plans to begin its new root program in early 2027 and publish its full requirements around mid-2027. Until a root program accepts the new certificates, certificate authorities cannot issue publicly trusted ones.",
   "url": "https://www.chromium.org/Home/chromium-security/post-quantum-auth-roadmap/",
   "citation_date": "2026-02-27",
+  "last_reviewed": "2026-12-03"
+ },
+ {
+  "date": "2027",
+  "org": "Edge, Brave, Opera, Samsung Internet",
+  "status": "planned",
+  "short": "Chromium follows",
+  "title": "Chromium-based browsers follow Chrome's root program",
+  "summary": "Edge, Brave, Opera and Samsung Internet follow Chromium's root handling, so they inherit Chrome's quantum-resistant root program. Edge's security team is already urging organizations to start testing post-quantum certificate ecosystems now.",
+  "url": "https://www.microsoft.com/en-us/security/blog/2026/10/08/post-quantum-authentication-why-organizations-should-start-testing-certificate-ecosystems-now",
+  "citation_date": "2026-10-08",
+  "last_reviewed": "2026-12-04"
+ },
+ {
+  "date": "—",
+  "org": "Mozilla, Apple",
+  "status": "planned",
+  "short": "Firefox & Safari unannounced",
+  "title": "Firefox and Safari have announced no root plans",
+  "summary": "Neither Mozilla's nor Apple's root programs accept post-quantum roots yet, and neither maker has said when they will. Between them and Chromium, nearly every browser in use is covered — but only Chrome has a date.",
+  "url": "",
+  "citation_date": "",
+  "last_reviewed": "2026-12-04"
+ },
+ {
+  "date": "2027",
+  "org": "Cloudflare",
+  "status": "planned",
+  "short": "Cloudflare 2027",
+  "title": "Cloudflare moves its fully post-quantum deadline to 2027",
+  "summary": "Cloudflare had planned to be fully post-quantum by 2029; it brought the date forward to 2027, citing AI-accelerated cryptographic research and a joint NSA, CISA and ONCD statement. It plans to issue its first Merkle Tree certificates in early 2027 and launch a post-quantum certificate authority, so traffic proxied through Cloudflare is protected with post-quantum certificates.",
+  "url": "https://blog.cloudflare.com/project-quantum-leap/",
+  "citation_date": "2026-12-03",
+  "last_reviewed": "2026-12-04"
+ },
+ {
+  "date": "2029",
+  "org": "Certificate authorities",
+  "status": "planned",
+  "short": "CAs switch",
+  "title": "Certificate authorities start issuing post-quantum certificates",
+  "summary": "DigiCert, the authority behind 13 of the top 50 sites, has announced a 2029 migration plan; the others have announced nothing yet. Every authority that switches unlocks the sites under its roots. Cloudflare accelerates past that, targeting 2027.",
+  "url": "https://www.digicert.com/blog/digicert-post-quantum-infrastructure-migration-plan",
+  "citation_date": "2026-05-28",
+  "last_reviewed": "2026-12-04"
+ },
+ {
+  "date": "—",
+  "org": "Certificate authorities",
+  "status": "planned",
+  "short": "Most CAs silent",
+  "title": "Most certificate authorities have announced no date",
+  "summary": "Only DigiCert has announced a migration plan (2029); the others have announced nothing yet. Let's Encrypt has tested issuing post-quantum certificates but reports no firm timelines while it waits on the root programs.",
+  "url": "https://community.letsencrypt.org/t/post-quantum-crypto-roadmap/245173",
+  "citation_date": "2026-02-06",
+  "last_reviewed": "2026-12-04"
+ },
+ {
+  "date": "after",
+  "org": "Site operators",
+  "status": "planned",
+  "short": "Sites deploy",
+  "title": "The top sites deploy quantum-safe certificates",
+  "summary": "Only after root programs accept the new certificates and authorities issue them can sites deploy. No operator has announced a date; the meters on the front page count them.",
+  "url": "",
+  "citation_date": "",
   "last_reviewed": "2026-12-03"
  }
 ]

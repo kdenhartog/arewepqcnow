@@ -5,7 +5,7 @@
   "claim_strength": "official blog",
   "title": "Cultivating a robust and efficient quantum-safe HTTPS",
   "url": "https://blog.google/security/cultivating-a-robust-and-efficient-quantum-safe-https/",
-  "summary": "Chrome: no immediate plan to add traditional X.509 PQ certificates to the Chrome Root Store; Merkle Tree Certificates path with CQRS phases (MTC bootstrapping Q1 2027, CQRS requirements Q3 2027).",
+  "summary": "Chrome will not add post-quantum versions of today's certificates to its root store; it is building a new certificate type instead, with early steps in early 2027 and full root store requirements by mid-2027.",
   "changed": false,
   "last_reviewed": "2026-12-03"
  },
@@ -15,7 +15,7 @@
   "claim_strength": "official docs",
   "title": "Post-Quantum HTTPS Authentication Roadmap",
   "url": "https://www.chromium.org/Home/chromium-security/post-quantum-auth-roadmap/",
-  "summary": "Four stages: PQ options, opt-in HRPQ, PQ-CA-only downgrade protection, far-future PQ-only clients.",
+  "summary": "A four stage roadmap, from testing post-quantum options today to a future where only post-quantum clients connect.",
   "changed": false,
   "last_reviewed": "2026-12-03"
  },
@@ -25,8 +25,18 @@
   "claim_strength": "official docs",
   "title": "Chrome Quantum-resistant Root Program - Testing Instructions",
   "url": "https://googlechrome.github.io/chromerootprogram/cqrp/testing/",
-  "summary": "Testing instructions for the CQRP; Chrome will not add traditional X.509 certificates containing PQ to its root store.",
+  "summary": "How sites can test against Chrome's new root program today; Chrome will not add post-quantum versions of today's certificates to its root store.",
   "changed": false,
   "last_reviewed": "2026-12-03"
+},
+{
+  "date": "2026-12-03",
+  "org": "Cloudflare",
+  "claim_strength": "official blog",
+  "title": "Cloudflare will be fully post-quantum in 2027",
+  "url": "https://blog.cloudflare.com/project-quantum-leap/",
+        "summary": "Cloudflare accelerated its fully post-quantum target from 2029 to 2027, citing AI-accelerated research on cryptography and a joint NSA, CISA and ONCD statement. 73% of browser connections to its network already use post-quantum encryption; it plans to issue its first Merkle Tree certificates in early 2027 and launch a post-quantum certificate authority next year.",
+        "changed": false,
+        "last_reviewed": "2026-12-04"
  }
 ]
