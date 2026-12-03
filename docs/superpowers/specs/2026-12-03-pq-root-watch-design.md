@@ -1,8 +1,8 @@
 # PQ Root Watch — design
 
-**Date:** 2026-12-03
-**Status:** draft for review
-**Working title:** *Are we PQ yet?* (name still open — see Open items)
+**Date:** 2026-12-03 (revised 2026-12-04 to match the shipped build)
+**Status:** shipped v1
+**Working title:** shipped as **PQ Root Watch**, page title "Are We Using Post Quantum Crypto Now?"
 
 ## Intent and why
 
@@ -29,21 +29,46 @@ that scorecard.
 ## Goals (revised 2026-12-03 after data spike — see "Spike findings")
 
 **Governing principle (partner, 2026-12-03): actions speak louder than
-announcements.** The public reads measured deployment, not claims. Page 1 is
-facts only (headline, bar, table); all narrative explanation lives on the
-methodology page; announcements are context, explicitly framed as words rather
-than actions.
+announcements.** The public reads measured deployment, not claims. Page 1
+leads with measured figures and a short statement paragraph; the deeper
+narrative (audit mechanics, the three competing paths) lives on the
+methodology page; announcements are context, explicitly framed as words
+rather than actions. (Revised 2026-12-04: the single headline bar became a
+two-figure hero with in-place definitions — see Shipped page 1.)
 
-**Page 1 — the audit (the PSA):**
-- Headline: **"0 / 100 top sites rest on a post-quantum trust anchor"** as a bar to
-  100% (areweacpyet-style), with a one-paragraph statement explaining how the audit
-  works and why the number is pinned (Chrome: "no immediate plan" for PQ X.509 roots;
-  its path is Merkle Tree Certificates, CQRS requirements targeted Q3 2027).
-- Per-site table below the bar: site, root CA, org, signature algorithm, PQ status
-  (✗ classical today), link to the leaf cert's CT log entry (crt.sh). Same-org
-  sites deduplicated via a curated ownership map for diversity (140 → ~125).
-- The concentration finding is a first-class stat: 132 top sites anchored to 13
-  distinct roots; top 4 roots cover 77% (spike, 2026-12-03).
+**Page 1 — the audit (the PSA; revised 2026-12-04 to match the shipped build):**
+- Hero: two figures side by side, each with a one-line plain definition in place:
+  **"{pq_handshakes} / {tested} quantum-safe connections"** ("the scrambling that
+  hides what you send"; the ML-KEM handshake count, green) and
+  **"{pq_anchored} / {tested} quantum-safe certificates"** ("the site's ID card; a
+  quantum computer could forge it"; pinned at 0 until a root program accepts PQ
+  certificates). The handshake/certificate distinction is stated on the page, not
+  assumed.
+- Statement paragraph: what the audit does daily, why the certificate figure is
+  pinned (Chrome: "no immediate plan" for PQ X.509 roots; its path is Merkle Tree
+  Certificates, CQRS requirements targeted Q3 2027), and the takeaway: connections
+  made the switch in 2024; certificates are the step that is left. A copy variant
+  renders when pq_anchored > 0.
+- Dot strip: one dot per audited site, solid = quantum-safe connection, hollow =
+  not yet; solid dots lead so the strip reads as a bar; caption "each dot is one
+  website · ● quantum-safe · ○ not yet"; `role="img"` with a plain-text summary.
+- Browser verification as aligned rows (not equal-height cards, which let variable
+  status text stretch gaps): name + corner favicon citation, engine · TLS library,
+  ML-KEM status, root-program position in plain text.
+- Root concentration table: root certificate (links to crt.sh), site count,
+  signature family glyph (neutral chips; PQ families highlighted green), PQ
+  migration year as plain text with corner citation. The per-root PQ column renders
+  only when at least one root is PQ-signed — a column of identical marks is not
+  information. The concentration stat ("16 distinct roots behind the 50 sites")
+  sits in the table note; per-site CT links live in the repo's data files, not on
+  the page.
+- Per-site list (open by default): root → site chips, ✓ = quantum-safe connection.
+- One status hue: green = quantum-safe; every other pill and label is neutral gray;
+  accent blue is links only. Mobile ≤640px stacks the table into labeled cards and
+  the browser rows wrap.
+- Sample: the published audit covers the **top 50** sites (`SAMPLE_SIZE = 50` in
+  `audit/run.py`), not 100. Same-org sites are deduplicated via a curated ownership
+  map for diversity.
 
 **Page 2 — announcements/timeline (the shifting picture):**
 - Weekly automated candidate scan via `bx` (Brave Search) + hand-curated entries:
@@ -64,7 +89,9 @@ than actions.
 ## Anti-goals (failure modes)
 
 - Fear-mongering without dates or sources; also false reassurance by mixing the
-  key-exchange half (green) into the authentication story.
+  key-exchange half (green) into the authentication story. (Revised 2026-12-04:
+  the shipped hero shows both halves side by side with separate labels; the rule
+  stands — never merge them into one number.)
 - Silent staleness: any number on the page without a visible "as of" date.
 - Unsound claims: nothing on the page without a citation link or an audit-artifact
   path a reader can check.
@@ -111,20 +138,24 @@ than actions.
 
 ## The decided parts
 
-**Page structure (top to bottom)**
+**Page structure (top to bottom; revised 2026-12-04 to match the shipped build)**
 
-1. Headline block: `0 / 100` big number + one-line explanation + as-of stamp.
-2. Statement block: **one short paragraph maximum** — why roots are the high-value
-   target, the Chrome quote with its date, why the headline is pinned at zero.
-   Everything else (three competing paths, MTC/CQRS phases, audit mechanics)
-   belongs on the methodology page, not the front page.
-3. Dashboard blocks (areweacpyet cards/tables): org scorecard, engine verification,
-   root-program policies.
-4. Timeline: reverse-chronological, dated, sourced, "changed" badges.
-5. Engineer guidance block.
-6. Methodology page (linked): how each number is computed, audit definitions, failure
-   behavior. A journalist's "how do you know?" lands here.
-7. Footer: last-updated stamp, data license, repo link, contact.
+1. Top navigation: plain pills (Home on subpages, Timeline, Methodology); no
+   hamburger menu.
+2. Hero card: the two figures with in-place definitions, the statement paragraph,
+   the dot strip, and the as-of stamp.
+3. Browser verification: aligned rows per browser, corner favicon citations.
+4. Root concentration table with per-root crt.sh links and PQ migration years.
+5. Per-site list: root → site chips with ✓ marks.
+6. Timeline page: roadmap milestone line, reverse-chronological dated sourced
+   entries with "changed"/stale badges and claim-strength labels.
+7. Methodology page (linked): how each number is computed, audit definitions, the
+   three competing paths, failure behavior. A journalist's "how do you know?" lands
+   here.
+8. Footer: last-updated stamp, licenses, page links.
+
+(The org scorecard and engineer-guidance blocks were folded into the methodology
+page and browser rows rather than shipped as separate front-page blocks.)
 
 **Data flow**
 
@@ -148,11 +179,16 @@ than actions.
    near zero under Chrome policy — the count itself is the finding. Source: crt.sh
    by default (rate-limit politely); builder may swap to cert-spotter or direct log
    APIs if crt.sh can't express the query.
-3. **Top-100 anchor audit** — fetch Tranco top 100 → capture each site's chain
-   (`openssl s_client`) → match the anchor against CCADB / Chrome / Mozilla / Apple /
-   Microsoft root lists → classify: classical vs. PQ-signed vs. Merkle-Tree-anchored
-   → produce the headline count and a per-root concentration stat ("87 of the top 100
-   anchor to just 5 roots") as a journalist-friendly secondary fact.
+3. **Top-50 anchor audit** *(shipped shape, revised 2026-12-04)* — sample seeded
+   from SimilarWeb's top-50 ranking (its page is bot-walled, fetched locally and
+   committed), extended from Cloudflare Radar's top-500 and rank-ordered by the
+   Majestic Million when the committed sample goes stale (Tranco was replaced
+   pre-build) → capture each site's chain (`openssl s_client -showcerts`) → match
+   the trust anchor against the Mozilla root bundle (`curl.se/ca/cacert.pem`) by
+   normalized DN or authority-key identifier → classify: PQ-signed vs. classical
+   vs. unverified anchor, and record the negotiated key exchange (ML-KEM hybrid or
+   not) → produce the two hero figures and the per-root concentration stat.
+   Fail-soft below 50 captures.
 
 **Curated content** (hand-maintained, cited): org scorecard announcements, root-program
 policy entries, timeline entries, engineer guidance text.
@@ -170,8 +206,15 @@ policy entries, timeline entries, engineer guidance text.
 - Chrome Quantum-resistant Root Program testing instructions (last updated
   2026-10-28), https://googlechrome.github.io/chromerootprogram/cqrp/testing/
 
-**Headline semantics (decided — veto-able)**
+**Headline semantics (decided — veto-able; revised 2026-12-04 for the two-figure hero)**
 
+- Two figures, never merged: **connections** = sites whose captured TLS handshake
+  negotiated an ML-KEM hybrid (the key-exchange half; the number that moves), and
+  **certificates** = sites whose default trust path anchors to a post-quantum trust
+  anchor (the authentication half; pinned at 0 until a root program accepts PQ
+  certificates). Showing both side by side replaces the old single headline; the
+  anti-goal about mixing halves is met by keeping them separately labeled — never
+  summed, never let the green half imply the certificates are safe.
 - A site counts as "quantum-safe" only if the trust path a PQ-capable browser
   verifies *by default* anchors to a post-quantum trust anchor (MTC tree head key or
   PQ-signed root). A classical cross-sign alongside a PQ anchor does not count — a
@@ -224,8 +267,9 @@ than 30 days. Owner: the human partner, with agent assistance.
 1. ~~Maintenance model~~ — **decided**: weekly manual curation + weekly `bx` scan;
    staleness badges after 30 days.
 2. Site name and repo slug — **decided for v1 (my call, refine later)**: repo
-   `pq-root-watch`, page title "PQ Root Watch" with the question-style tagline "Are
-   the web's trust anchors quantum-safe yet?". Domain/name revisit before launch.
+   `pq-root-watch`, browser title "Are We Using Post Quantum Crypto Now?" (the
+   question is the headline, per the 2026-12-04 design passes). Domain/name revisit
+   before launch.
 3. Repo location — **local for now** (`~/Work/pq-root-watch`); GitHub + Pages at
    first push.
 4. ~~Add major CAs tier~~ — **decided**: page 2 announcements include DigiCert,
