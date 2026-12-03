@@ -2,6 +2,8 @@
 
 import html as _html
 
+from audit.classify import is_pq_signature
+
 CHROME_QUOTE = ("Chrome has no immediate plan to add traditional X.509 certificates "
                 "containing post-quantum cryptography to the Chrome Root Store.")
 
@@ -52,21 +54,29 @@ def index_page(latest: dict) -> str:
     pct = (pq / tested * 100) if tested else 0.0
     untestable = s.get("untestable", [])
     untested_note = (f" &middot; {len(untestable)} untestable" if untestable else "")
+    status_by_cn = {e["root_cn"]: e for e in latest.get("root_status") or []}
     rows = []
-    for r in latest["sites"]:
-        if r.get("unverified"):
-            anchor = f'<span class="badge warn">unverified anchor</span> <code>{_html.escape(r.get("issuer_dn", "?"))}</code>'
+    for t in s["top_roots"]:
+        st = status_by_cn.get(t["cn"])
+        pq_mark = '<span class="ok">✓ PQ</span>' if is_pq_signature(t["sigalg"]) else '<span class="bad">✗ classical</span>'
+        cn_url = f"https://crt.sh/?q={_html.escape(t['cn'], quote=True)}"
+        if st and st.get("eta"):
+            cite = (f' &mdash; <a href="{_html.escape(st["citation_url"], quote=True)}">'
+                    f'announcement {_html.escape(str(st.get("citation_date") or ""))}</a>') if st.get("citation_url") else ""
+            eta = f'ETA {_html.escape(str(st["eta"]))}{cite}'
+        elif st:
+            eta = (f'<span class="badge warn">Unclear</span> no public commitment '
+                   f'(reviewed {_html.escape(str(st.get("last_reviewed") or ""))})')
         else:
-            pq_mark = '<span class="ok">✓ PQ</span>' if r["pq"] else '<span class="bad">✗ classical</span>'
-            root = f'{_html.escape(r["root_cn"])} &middot; {_html.escape(r["root_org"])} &middot; {_html.escape(r["root_sigalg"])}'
-            if r.get("ct_url"):
-                anchor = f'<a href="{_html.escape(r["ct_url"], quote=True)}">{root}</a> {pq_mark}'
-            else:
-                anchor = f'{root} {pq_mark}'
-        rows.append(f'<tr><td class="domain">{_html.escape(r["domain"])}</td><td>{_html.escape(str(r.get("org") or "—"))}</td><td>{anchor}</td></tr>')
+            eta = '<span class="badge warn">Unclear</span> no public commitment found'
+        rows.append(f'<tr><td class="root-name"><a href="{cn_url}">{_html.escape(t["cn"])}</a></td>'
+                    f'<td class="count">{t["sites"]}</td><td>{pq_mark}</td>'
+                    f'<td>{_html.escape(t["sigalg"])}</td><td>{eta}</td></tr>')
     top_roots = s["top_roots"]
     top_note = (f' &middot; top: {_html.escape(top_roots[0]["cn"])} ({top_roots[0]["sites"]})'
                 if top_roots else "")
+    unverified = s.get("unverified_anchors") or []
+    unverified_note = (f' &middot; {len(unverified)} unverified' if unverified else "")
     body = f"""
 <section class="card hero">
 {f'<div class="badge failbadge">audit failed on {latest["audit_status"]["as_of"][:10]} &mdash; showing last-good data</div>' if not latest.get("audit_status", {"ok": True}).get("ok", True) else ''}
@@ -74,19 +84,22 @@ def index_page(latest: dict) -> str:
 <div class="score">{pq} / {tested}</div>
 <div class="bar" role="img" aria-label="post-quantum anchored share of top sites">
 <div class="bar-fill" style="width: {pct:g}%"></div></div>
-<p class="note">as of {latest["as_of"][:10]}{untested_note} &middot; {s["distinct_roots"]} roots{top_note}</p>
+<p class="note">as of {latest["as_of"][:10]}{untested_note}{unverified_note} &middot; {s["distinct_roots"]} roots{top_note}</p>
 </section>
 <section class="card statement">
 {_statement(latest)}
 </section>
 <section class="card sites">
-<h2>Per-site audit</h2>
+<h2>Root certificates behind the top 50 sites</h2>
 <table>
-<thead><tr><th>Site</th><th>Owner</th><th>Trust anchor</th></tr></thead>
+<thead><tr><th>Root certificate</th><th>Sites relying on it</th><th>PQC ready?</th><th>Algorithm</th><th>Migration ETA</th></tr></thead>
 <tbody>
 {''.join(rows)}
 </tbody>
 </table>
+<p class="note">Per-site chains (with CT log links) remain available in
+<a href="https://github.com/">the repo's data files</a>; "Unclear" means no
+public migration commitment was found as of the review date.</p>
 </section>"""
     return base("PQ Root Watch", body, latest["as_of"][:10])
 
@@ -162,8 +175,9 @@ least 2027 &mdash; likely longer. That is the finding, not a bug.</p></section>
 subnets; Chrome's CrUX list moved to bucketed ranks with no intra-bucket
 order, so it can no longer say which sites are "top"), normalize origins to
 IDNA-ASCII hostnames, exclude adult-content domains, dedupe sites owned by
-the same organization so the sample stays diverse &mdash; then capture chains
-for the top 50, 12 concurrent workers, 12-second timeout each. Root identification normalizes distinguished names (whitespace
+the same organization so the sample stays diverse, then keep the first 50
+sites and capture their chains &mdash; 12 concurrent workers, 12-second
+timeout each. Root identification normalizes distinguished names (whitespace
 and "=" spacing squashed, components lowercased and sorted, so
 <code>C = US, O = DigiCert Inc</code> matches <code>C=US,O=DigiCert Inc</code>)
 and looks them up in the bundle parsed from

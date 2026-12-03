@@ -59,3 +59,14 @@ def test_drop_orgs_removes_excluded_categories():
     ownership = [("xvideos|pornhub", "(adult)"), ("amazon", "Amazon")]
     domains = ["www.xvideos.com", "www.amazon.com", "www.pornhub.com", "youtube.com"]
     assert drop_orgs(domains, ownership, {"(adult)"}) == ["www.amazon.com", "youtube.com"]
+
+
+def test_dedupe_collapses_same_brand_across_tlds():
+    domains = ["nginx.org", "nginx.com", "bbc.co.uk", "bbc.com", "example.net"]
+    assert dedupe_domains(domains, []) == ["nginx.org", "bbc.co.uk", "example.net"]
+
+
+def test_dedupe_brand_rule_plays_fine_with_ownership_rule():
+    domains = ["google.com", "goo.gl", "nginx.org", "nginx.com"]
+    ownership = [("goog|youtube|goo\\.gl", "Google")]  # covers google.com AND goo.gl, like the real map
+    assert dedupe_domains(domains, ownership) == ["google.com", "nginx.org"]

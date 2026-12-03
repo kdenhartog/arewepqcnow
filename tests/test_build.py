@@ -8,8 +8,6 @@ def test_index_renders_headline_bar_table_and_statement():
     s = latest["summary"]
     assert f'{s["pq_anchored"]} / {s["tested"]}' in html          # "0 / 2"
     assert 'class="bar"' in html and "width: 0%" in html
-    assert "unverified anchor" in html
-    assert "https://crt.sh/?q=" + "a" * 64 in html
     assert "as of" in html.lower()
     assert f'{s["distinct_roots"]} roots' in html
 
@@ -23,9 +21,10 @@ def test_index_shows_audit_failed_badge_only_on_failure():
 
 def test_index_escapes_remote_derived_values():
     latest = three_host_result()
-    row = next(r for r in latest["sites"] if r.get("unverified"))
-    row["issuer_dn"] = 'CN = <script>alert(1)</script>, O = Evil Corp'
-    row["domain"] = "<script>bad.example</script>"
+    latest["summary"]["top_roots"][0]["cn"] = "<script>Evil Root</script>"
+    latest["root_status"] = [{"root_cn": "<script>Evil Root</script>",
+                              "eta": "<script>eta</script>",
+                              "citation_url": "https://example.com/a", "citation_date": "2026-05-28"}]
     html = render_index(latest)
     assert "<script>" not in html
     assert "&lt;script&gt;" in html
@@ -50,3 +49,23 @@ def test_index_omits_ct_link_when_fingerprint_missing():
             r["ct_url"] = None
     html = render_index(latest)
     assert "crt.sh/?q=None" not in html
+
+
+def test_root_table_rows_counts_eta_and_unclear():
+    latest = three_host_result()
+    s = latest["summary"]
+    latest["root_status"] = [
+        {"root_cn": s["top_roots"][0]["cn"], "eta": "2029 — plan", "last_reviewed": "2026-12-03",
+         "citation_url": "https://example.com/digicert-plan", "citation_date": "2026-05-28"},
+    ]
+    html = render_index(latest)
+    # one row per distinct root
+    assert html.count('<td class="root-name">') == s["distinct_roots"]
+    # per-root reliance counts (numbers) render
+    for t in s["top_roots"]:
+        assert f'<td class="count">{t["sites"]}</td>' in html
+    # cited ETA renders with link; roots without an entry render "Unclear"
+    assert "https://example.com/digicert-plan" in html
+    assert "Unclear" in html
+    # PQ column: classical algorithms get the red mark in every row
+    assert html.count("✗ classical") >= s["distinct_roots"]

@@ -130,3 +130,24 @@ def test_anchor_walk_matches_browser_behavior(tmp_path, monkeypatch):
     row = result["sites"][0]
     assert row["root_cn"] == "DigiCert Assured ID Root G3"
     assert not row.get("unverified")
+
+
+def test_main_truncates_sample_to_fifty_sites(tmp_path, monkeypatch):
+    def hit(host):
+        return {"host": host, "status": "ok", "chain_len": 3,
+                "leaf_sha256": "a" * 64, "leaf_issuer_dn": _known_issuer_dn(),
+                "last_subject_dn": "CN = Mid", "last_issuer_dn": _known_issuer_dn()}
+    hosts = [f"site{i}.example" for i in range(60)]
+    monkeypatch.setattr(run_mod, "fetch_majestic_top", lambda limit: hosts)
+    monkeypatch.setattr(run_mod, "capture_chain", lambda host, timeout=12.0: hit(host))
+    own = tmp_path / "own.json"
+    own.write_text(json.dumps([]))
+    monkeypatch.setattr(run_mod, "MIN_SUCCESSFUL", 50)
+    out = tmp_path / "latest.json"
+    rc = run_mod.main(["--out", str(out), "--ownership", str(own),
+                       "--bundle-cache", "tests/fixtures/roots-sample.pem",
+                       "--status-out", str(tmp_path / "status.json")])
+    assert rc == 0
+    d = json.loads(out.read_text())
+    assert d["summary"]["tested"] == 50                       # the published sample is exactly 50
+    assert [r["domain"] for r in d["sites"]][0] == "site0.example"

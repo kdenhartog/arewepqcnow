@@ -75,13 +75,18 @@ def drop_orgs(domains: list[str], ownership: list[tuple[str, str]],
 
 
 def dedupe_domains(domains: list[str], ownership: list[tuple[str, str]]) -> list[str]:
-    seen: set[str] = set()
+    seen_orgs: set[str] = set()
+    seen_brands: set[str] = set()
     kept: list[str] = []
     for d in domains:
         org = org_for(d, ownership)
+        brand = d.removeprefix("www.").split(".")[0]  # same brand across TLDs (nginx.org/nginx.com) = one org
+        if org and org in seen_orgs:
+            continue
+        if brand in seen_brands:
+            continue
         if org:
-            if org in seen:
-                continue
-            seen.add(org)
+            seen_orgs.add(org)
+        seen_brands.add(brand)
         kept.append(d)
     return kept

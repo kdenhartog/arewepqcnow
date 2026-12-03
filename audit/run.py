@@ -12,6 +12,8 @@ from .domains import MAJESTIC_URL, dedupe_domains, drop_orgs, fetch_majestic_top
 from .roots import find_root
 
 MIN_SUCCESSFUL = 50
+SAMPLE_SIZE = 50          # published sample: first 50 unique-org, non-adult sites
+RAW_FETCH_LIMIT = 250     # walk this deep into the ranked list before filtering
 BUNDLE_URL = "https://curl.se/ca/cacert.pem"
 
 
@@ -116,7 +118,7 @@ def _load_bundle(cache_path: str) -> dict:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="audit.run")
-    ap.add_argument("--limit", type=int, default=50)
+    ap.add_argument("--limit", type=int, default=RAW_FETCH_LIMIT)
     ap.add_argument("--out", default="data/latest.json")
     ap.add_argument("--ownership", default="data/ownership.json")
     ap.add_argument("--bundle-cache", default="data/cache/cacert.pem")
@@ -128,7 +130,7 @@ def main(argv=None) -> int:
         bundle = _load_bundle(args.bundle_cache)
         domains = dedupe_domains(
             drop_orgs(fetch_majestic_top(args.limit), ownership, {"(adult)"}),
-            ownership)
+            ownership)[:SAMPLE_SIZE]
     except Exception as e:
         write_status(False, 0, args.status_out)
         print(f"audit fetch failed: {e}; latest.json left untouched", file=sys.stderr)

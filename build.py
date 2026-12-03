@@ -49,6 +49,8 @@ def main(argv=None) -> int:
     if os.path.exists("data/audit-status.json"):
         status = json.load(open("data/audit-status.json"))
         latest["audit_status"] = status
+    if os.path.exists("data/root-status.json"):
+        latest["root_status"] = json.load(open("data/root-status.json"))
     os.makedirs(args.site_dir, exist_ok=True)
     with open(f"{args.site_dir}/index.html", "w") as f:
         f.write(render_index(latest))
