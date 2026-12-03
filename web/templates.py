@@ -171,26 +171,37 @@ chains, and composite signatures. So the headline should stay at zero until at
 least 2027 &mdash; likely longer. That is the finding, not a bug.</p></section>
 
 <section class="card"><h2>How the audit works</h2>
-<p>Daily: pull the Majestic Million top-domains list (ranked by linking
-subnets; Chrome's CrUX list moved to bucketed ranks with no intra-bucket
-order, so it can no longer say which sites are "top"), normalize origins to
-IDNA-ASCII hostnames, exclude adult-content domains, dedupe sites owned by
-the same organization so the sample stays diverse, then keep the first 50
-sites and capture their chains &mdash; 12 concurrent workers, 12-second
-timeout each. Root identification normalizes distinguished names (whitespace
-and "=" spacing squashed, components lowercased and sorted, so
+<p>Daily, the sample is composed from three ranked sources:
+<a href="https://www.similarweb.com/top-websites/">SimilarWeb's top-50 traffic
+ranking</a> seeds the list (fetched locally through a real browser and
+committed &mdash; the free page is bot-walled to plain HTTP);
+<a href="https://radar.cloudflare.com/domains">Cloudflare Radar's top-500
+most-traffic-ranked domains</a> extend it (deep but unordered); and the
+<a href="https://downloads.majestic.com/majestic_million.csv">Majestic
+Million</a> supplies rank order for the Radar set. Origins normalize to
+IDNA-ASCII hostnames, adult-content domains are excluded, sites owned by the
+same organization (or sharing a brand across TLDs &mdash; nginx.org and
+nginx.com are one operator) are deduplicated so the sample stays diverse, and
+the first 50 sites have their chains captured &mdash; 12 concurrent workers,
+12-second timeout each. When the committed sample goes stale, the audit falls
+back to Majestic alone and stamps the source on the page. Root identification
+normalizes distinguished names (whitespace and "=" spacing squashed,
+components lowercased and sorted, so
 <code>C = US, O = DigiCert Inc</code> matches <code>C=US,O=DigiCert Inc</code>)
-and looks them up in the bundle parsed from
+or matches the served chain's authority-key identifier against the trust
+store's subject-key identifiers &mdash; the same way a browser stops at the
+first anchor it trusts &mdash; and looks them up in the bundle parsed from
 <code>curl.se/ca/cacert.pem</code>. Post-quantum detection keys on ML-DSA (OIDs
 2.16.840.1.101.3.4.3.17&ndash;19) and SLH-DSA (.20&ndash;.21) plus the name
-substrings mldsa, dilithium, slh and sphincs. Every site links to its leaf
-certificate's CT log entry on crt.sh so anyone can check the work.</p></section>
+substrings mldsa, dilithium, slh and sphincs. Every root links to its crt.sh
+entry so anyone can check the work.</p></section>
 
 <section class="card"><h2>When the audit fails</h2>
-<p>Fail-soft by design: a run that captures fewer than 50 chains exits non-zero
-and the previous day's data stays live, with an "audit failed" badge on the
-front page naming the date &mdash; because a red dashboard must never be a
-broken dashboard. Partial runs still publish, with the untestable count shown
+<p>Fail-soft by design: a run that captures under 80% of its sample exits
+non-zero and the previous day's data stays live, with an "audit failed" badge
+on the front page naming the date &mdash; because a red dashboard must never
+be a broken dashboard. Partial runs still publish, with the untestable count
+shown
 next to the headline.</p></section>
 
 <section class="card"><h2>Announcements and evidence</h2>
