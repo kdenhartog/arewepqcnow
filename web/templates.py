@@ -56,7 +56,7 @@ def base(title: str, body: str, updated: str) -> str:
 <footer>
 <p>Last updated: {updated} &middot; Code: MIT &middot; Data: CC-BY-4.0 &middot;
 <a href="methodology.html">Methodology</a> &middot;
-<a href="timeline.html">Announcements</a></p>
+<a href="timeline.html">Timeline</a></p>
 </footer>
 </body>
 </html>"""
@@ -73,7 +73,9 @@ def _browsers_section(browsers: list) -> str:
                 f'{_html.escape(str(b.get("citation_date") or ""))}</a>') if b.get("citation_url") else \
             f'<span class="bcite">reviewed {_html.escape(str(b.get("last_reviewed") or ""))}</span>'
         cards.append(f"""<div class="bcard">
-<div class="bhead"><span class="bname">{_html.escape(b["browser"])}</span><span class="bengine">{_html.escape(b.get("engine") or "")}</span></div>
+<div class="bhead"><span class="bname">{_html.escape(b["browser"])}</span></div>
+<div class="brow"><span class="blabel">Engine</span>{_html.escape(b.get("engine") or "?")}</div>
+<div class="brow"><span class="blabel">TLS library</span>{_html.escape(b.get("tls") or "?")}</div>
 <div class="brow"><span class="blabel">Handshake</span>{kem}</div>
 <div class="brow"><span class="blabel">Certificates</span>{certs}</div>
 <div class="brow">{cite}</div>
@@ -149,13 +151,18 @@ def index_page(latest: dict) -> str:
             row = next(r for r in latest["sites"] if r["domain"] == d)
             cls = "sitechip pq" if row.get("pq_kem") else "sitechip"
             mark = ' <span class="ok">✓</span>' if row.get("pq_kem") else ""
-            chips.append(f'<span class="{cls}">{_html.escape(d)}{mark}</span>')
+            tip = (f' title="post-quantum handshake: {_html.escape(str(row.get("kem") or "ML-KEM hybrid"), quote=True)}"'
+                   if row.get("pq_kem") else "")
+            chips.append(f'<span class="{cls}"{tip}>{_html.escape(d)}{mark}</span>')
         groups.append(f'<div class="sgroup"><b>{_html.escape(name)}</b>'
                       f'<span class="sgcount">{len(sites)}</span>{" ".join(chips)}</div>')
     kem_note = f' &middot; {pq_kem_count} PQ handshakes' if pq_kem_count else ""
     sitedrop = f"""
 <details class="sitedrop card">
 <summary>Sites behind each certificate <span class="chip-count">{tested} sites, {len(by_root)} roots{kem_note}</span></summary>
+<p class="note">&#10003; marks a site that completed a post-quantum (ML-KEM
+hybrid) TLS handshake during the audit; every root's signature is still RSA
+or ECDSA.</p>
 <div class="site-groups">
 {''.join(groups)}
 </div>
@@ -169,7 +176,7 @@ audit trail ship in the repo's data files.</p>
     body = f"""
 <section class="card hero">
 {f'<div class="badge failbadge">audit failed on {latest["audit_status"]["as_of"][:10]} &middot; showing last-good data</div>' if not latest.get("audit_status", {"ok": True}).get("ok", True) else ''}
-<h1>Are the web's trust anchors quantum-safe yet?</h1>
+<h1>Are we PQC now?</h1>
 <div class="score">{pq} / {tested}</div>
 <div class="bar" role="img" aria-label="post-quantum anchored share of top sites">
 <div class="bar-fill" style="width: {pct:g}%"></div></div>
@@ -192,13 +199,42 @@ audit trail ship in the repo's data files.</p>
 </div>
 <p class="note">"Unclear" means no public migration commitment was found as of
 the review date. Algorithm pills show the signature family; hover for the
-exact algorithm.</p>
+exact algorithm. In the site list below, the &#10003; marks a post-quantum
+<em>handshake</em>, not a post-quantum certificate.</p>
 </section>
 {sitedrop}"""
-    return base("PQ Root Watch", body, latest["as_of"][:10])
+    return base("Are we PQC now", body, latest["as_of"][:10])
 
 
-def timeline_page(entries: list, now) -> str:
+_ROADMAP_BADGES = {"done": "done", "in progress": "inprogress", "planned": "planned"}
+
+
+def _roadmap_section(steps: list) -> str:
+    esc = lambda v, quote=False: _html.escape(str(v), quote=quote)
+    rows = []
+    for st in steps:
+        cls = _ROADMAP_BADGES.get(str(st.get("status", "")).lower(), "planned")
+        cite = (f'<a class="bcite" href="{esc(st.get("url", "#"), quote=True)}">source '
+                f'{esc(st.get("citation_date") or "")}</a>') if st.get("url") else ""
+        rows.append(f"""<li class="entry">
+<div class="entry-head"><span class="date">{esc(st.get("date", ""))}</span>
+<strong>{esc(st.get("title", ""))}</strong>
+<span class="badge {cls}">{esc(st.get("status", ""))}</span>{cite}</div>
+<p>{esc(st.get("summary", ""))}</p>
+</li>""")
+    return f"""
+<section class="card roadmap">
+<h2>Steps in progress</h2>
+<p class="note">The rough path to post-quantum root certificates, one step at
+a time, each with its citation. Target dates are each organization's own
+public target, not a commitment.</p>
+<ul class="timeline">
+{''.join(rows)}
+</ul>
+</section>"""
+
+
+def timeline_page(entries: list, now, roadmap: list | None = None) -> str:
     from build import stale  # single source of truth for the 30-day rule
 
     entries = sorted(entries, key=lambda e: e.get("date", ""), reverse=True)
@@ -218,14 +254,16 @@ def timeline_page(entries: list, now) -> str:
 <a href="{url}">{esc(e.get("title", "(untitled)"))}</a>
 <p>{esc(e.get("summary", ""))}</p>
 </li>""")
+    roadmap_html = _roadmap_section(roadmap) if roadmap else ""
     body = f"""
 <section class="headline"><h1>Announcements &amp; timeline</h1>
 <p class="note">Announcements and related reading: the context for the number
 on the <a href="index.html">front page</a>.</p></section>
+{roadmap_html}
 <ul class="timeline">
 {''.join(rows)}
 </ul>"""
-    return base("Announcements - PQ Root Watch", body, f"{now.isoformat()}")
+    return base("Announcements - Are we PQC now", body, f"{now.isoformat()}")
 
 
 def methodology_page(latest: dict, status: dict | None = None) -> str:
@@ -291,7 +329,7 @@ name substrings mldsa, dilithium, slh and sphincs. Every root links to its
 crt.sh entry so anyone can check the work.</p></section>
 
 <section class="card"><h2>Browser verification</h2>
-<p>The browser cards list the five most-used browsers by global usage share
+<p>The browser cards list the most-used browsers by global usage share
 (StatCounter GlobalStats, reviewed monthly). Handshake status reflects ML-KEM
 hybrid key exchange in stable releases. Certificate status reflects each root
 program's public position on post-quantum roots today: none of the five
@@ -328,4 +366,4 @@ Today the audit found {s["distinct_roots"]} distinct roots behind
 <li><a href="https://downloads.majestic.com/majestic_million.csv">Majestic Million</a> (rank order, fallback sample)</li>
 <li><a href="https://curl.se/ca/cacert.pem">Mozilla CA bundle (curl.se)</a>, the trust list anchors are matched against</li>
 </ul></section>"""
-    return base("Methodology - PQ Root Watch", body, latest["as_of"])
+    return base("Methodology - Are we PQC now", body, latest["as_of"])

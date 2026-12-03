@@ -105,6 +105,9 @@ h2 { font-size: 1.02rem; font-weight: 700; letter-spacing: -.01em; margin: 0 0 .
 .badge { display: inline-block; padding: .1rem .55rem; border-radius: 999px; font-size: .8rem; font-weight: 600; white-space: nowrap; }
 .badge.warn { background: var(--warn-bg); color: var(--warn); }
 .badge.changed { background: var(--accent-bg); color: var(--accent); }
+.badge.done { background: var(--pass-bg); color: var(--pass); }
+.badge.inprogress { background: var(--accent-bg); color: var(--accent); }
+.badge.planned { background: var(--line-soft); color: var(--muted); }
 .badge.failbadge { background: var(--fail-bg); color: var(--fail); display: block; margin: 0 auto .9rem; max-width: 34rem; }
 .ok { color: var(--pass); font-weight: 650; }
 .bad { color: var(--fail); font-weight: 650; }
@@ -172,13 +175,11 @@ tbody tr:hover td { background: color-mix(in srgb, var(--accent-bg) 45%, transpa
 .bcard {
   border: 1px solid var(--line); border-radius: var(--radius-sm);
   padding: .8rem .9rem; background: var(--paper);
+  display: flex; flex-direction: column;
 }
+.bcard .brow:last-child { margin-top: auto; }
 .bhead { display: flex; justify-content: space-between; align-items: baseline; gap: .4rem; }
 .bname { font-weight: 700; font-size: .95rem; }
-.bshare { font-weight: 800; font-variant-numeric: tabular-nums; color: var(--accent); }
-.bshare-bar { height: 5px; border-radius: 999px; background: var(--line-soft); overflow: hidden; margin: .35rem 0 .5rem; }
-.bshare-bar i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
-.bengine { color: var(--muted); font-size: .78rem; margin-bottom: .5rem; }
 .brow { display: flex; flex-wrap: wrap; gap: .3rem .4rem; align-items: baseline; margin: .22rem 0; font-size: .8rem; }
 .blabel { color: var(--muted); min-width: 6.8rem; }
 .bcite { font-size: .76rem; color: var(--muted); }

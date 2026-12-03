@@ -13,8 +13,8 @@ def render_index(latest: dict) -> str:
     return index_page(latest)
 
 
-def render_timeline(entries: list, now) -> str:
-    return timeline_page(entries, now)
+def render_timeline(entries: list, now, roadmap=None) -> str:
+    return timeline_page(entries, now, roadmap)
 
 
 def render_methodology(latest: dict | None = None, status: dict | None = None) -> str:
@@ -53,6 +53,9 @@ def main(argv=None) -> int:
         latest["root_status"] = json.load(open("data/root-status.json"))
     if os.path.exists("data/browsers.json"):
         latest["browsers"] = json.load(open("data/browsers.json"))
+    roadmap = None
+    if os.path.exists("data/roadmap.json"):
+        roadmap = json.load(open("data/roadmap.json"))
     os.makedirs(args.site_dir, exist_ok=True)
     with open(f"{args.site_dir}/index.html", "w") as f:
         f.write(render_index(latest))
@@ -61,7 +64,7 @@ def main(argv=None) -> int:
         entries = json.load(open(ann_path))
         entries.sort(key=lambda e: e.get("date", ""), reverse=True)
         with open(f"{args.site_dir}/timeline.html", "w") as f:
-            f.write(render_timeline(entries, now=date.today()))
+            f.write(render_timeline(entries, now=date.today(), roadmap=roadmap))
     with open(f"{args.site_dir}/methodology.html", "w") as f:
         f.write(render_methodology(latest, status))
     shutil.copy("web/style.css", f"{args.site_dir}/style.css")

@@ -77,12 +77,13 @@ def test_root_table_rows_counts_eta_and_unclear():
 def test_browsers_section_renders_numbers_and_citations():
     latest = three_host_result()
     latest["browsers"] = [
-        {"browser": "Chrome", "engine": "Chromium, BoringSSL", "share": 66.5,
+        {"browser": "Chrome", "engine": "Chromium", "tls": "BoringSSL", "share": 66.5,
          "kem": "ML-KEM hybrid on by default", "kem_ok": True,
          "certs": "Merkle Tree pilot (CQRP); no PQ X.509 roots", "certs_state": "pilot",
          "citation_url": "https://www.chromium.org/Home/chromium-security/post-quantum-auth-roadmap/",
          "citation_date": "2026-02-27", "last_reviewed": "2026-12-03"},
-        {"browser": "Safari", "engine": "WebKit", "share": 17.5, "kem": "ML-KEM hybrid on by default",
+        {"browser": "Safari", "engine": "WebKit", "tls": "Apple CoreTLS", "share": 17.5,
+         "kem": "ML-KEM hybrid on by default",
          "kem_ok": True, "certs": "no PQ root acceptance yet", "certs_state": "no",
          "citation_url": "", "citation_date": "", "last_reviewed": "2026-12-03"},
     ]
@@ -91,6 +92,8 @@ def test_browsers_section_renders_numbers_and_citations():
     assert "Chrome" in html and "Safari" in html
     assert "66%" not in html  # usage shares are not published
     assert "Handshake" in html and "Certificates" in html
+    assert "Engine" in html and "TLS library" in html
+    assert "BoringSSL" in html and "Apple CoreTLS" in html
     assert "https://www.chromium.org/Home/chromium-security/post-quantum-auth-roadmap/" in html
 
 
@@ -109,7 +112,8 @@ def test_published_pages_use_no_em_dashes():
     for html in pages:
         assert "\u2014" not in html and "&mdash;" not in html
     # and the real data files that flow onto the pages are em-dash-free too
-    for f in ("data/root-status.json", "data/browsers.json", "data/announcements.json"):
+    for f in ("data/root-status.json", "data/browsers.json", "data/announcements.json",
+              "data/roadmap.json"):
         assert "\u2014" not in open(f).read(), f
 
 

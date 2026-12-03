@@ -1,0 +1,52 @@
+[
+ {
+  "date": "2024",
+  "org": "Chrome, Firefox, Cloudflare",
+  "status": "done",
+  "title": "Post-quantum key exchange shipped by default",
+  "summary": "Major browsers and CDNs switched TLS key exchange to ML-KEM hybrids (X25519MLKEM768) during 2024. Session confidentiality is quantum-safe today; authentication is not.",
+  "url": "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/",
+  "citation_date": "2026-06-24",
+  "last_reviewed": "2026-12-03"
+ },
+ {
+  "date": "2025",
+  "org": "IETF PLANTS working group",
+  "status": "in progress",
+  "title": "Merkle Tree Certificates in design",
+  "summary": "The IETF PLANTS working group is standardizing Merkle Tree Certificates, Chrome's preferred path to post-quantum roots; its first standards document is targeted for November 2026.",
+  "url": "https://datatracker.ietf.org/wg/plants/about/",
+  "citation_date": "2026-12-03",
+  "last_reviewed": "2026-12-03"
+ },
+ {
+  "date": "2026-02",
+  "org": "Let's Encrypt",
+  "status": "in progress",
+  "title": "CAs are waiting on the root programs",
+  "summary": "Let's Encrypt has tested ML-DSA issuance in pebble and is watching the MTC design, but reports no root program accepts ML-DSA roots yet and there are no firm timelines. Authentication has no harvest-now-decrypt-later risk, so the deadline is set by quantum computer forecasts; governments plan for 2030-2035.",
+  "url": "https://community.letsencrypt.org/t/post-quantum-crypto-roadmap/245173",
+  "citation_date": "2026-02-06",
+  "last_reviewed": "2026-12-03"
+ },
+ {
+  "date": "2026-10",
+  "org": "UK NCSC",
+  "status": "in progress",
+  "title": "Final RFCs for pure PQ certificates still pending",
+  "summary": "The standards are close but unfinished: the UK NCSC notes that publication of the final RFCs (equivalent to standards) for pure post-quantum TLS options is still awaited.",
+  "url": "https://www.ncsc.gov.uk/blog/post-quantum-updates-to-our-tls-guidance",
+  "citation_date": "2026-10-15",
+  "last_reviewed": "2026-12-03"
+ },
+ {
+  "date": "2027",
+  "org": "Chrome",
+  "status": "planned",
+  "title": "Chrome's quantum-resistant root program targets 2027",
+  "summary": "Chrome targets Merkle Tree bootstrapping around Q1 2027 and quantum-resistant root store requirements around Q3 2027. Until a root program publishes requirements and accepts PQ roots, CAs cannot issue publicly trusted post-quantum certificates.",
+  "url": "https://www.chromium.org/Home/chromium-security/post-quantum-auth-roadmap/",
+  "citation_date": "2026-02-27",
+  "last_reviewed": "2026-12-03"
+ }
+]
