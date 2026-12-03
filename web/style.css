@@ -58,20 +58,11 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-main { max-width: 58rem; margin: 0 auto; padding: 1.3rem 1.25rem 1rem; }
-main.wide { max-width: 80rem; }
-/* cap prose measure on wide pages; data sections use the full width */
-main p, .entry p { max-width: 46rem; }
-.statement p { margin-inline: auto; }
+main { max-width: 80rem; margin: 0 auto; padding: 2.7rem 1.25rem 1rem; }
 
-/* top navigation */
-.topnav {
-  max-width: 58rem; margin: 0 auto; padding: 1rem 1.25rem 0;
-  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem;
-}
-.topnav.wide { max-width: 80rem; }
-.topnav .brand { font-weight: 750; font-size: .98rem; letter-spacing: -.01em; }
-.menu { position: relative; margin-left: auto; }
+/* floating corner menu: zero-height positioning wrapper, button in the top right */
+.topnav { max-width: 80rem; margin: 0 auto; position: relative; height: 0; z-index: 40; }
+.menu { position: absolute; top: .85rem; right: 1.25rem; }
 .menu summary {
   list-style: none; cursor: pointer; user-select: none;
   display: inline-block; padding: .1rem .65rem;
@@ -271,10 +262,9 @@ ul.timeline { list-style: none; padding: 0; margin: 0; }
 .mlabel { display: block; text-align: center; font-size: .68rem; line-height: 1.3; color: var(--muted); }
 
 footer {
-  max-width: 58rem; margin: 0 auto; padding: .5rem 1.25rem 2.4rem;
+  max-width: 80rem; margin: 0 auto; padding: .5rem 1.25rem 2.4rem;
   color: var(--muted); font-size: .85rem; text-align: center;
 }
-footer.wide { max-width: 80rem; }
 footer a {
   display: inline-block; padding: .14rem .7rem; margin: .2rem .12rem 0;
   border: 1px solid var(--line); border-radius: 999px; font-weight: 600;
