@@ -30,3 +30,10 @@ def test_dedupe_keeps_first_site_of_each_org():
         "www.google.com",
         "www.amazon.de",
     ]
+
+
+def test_load_ownership_reads_json_map(tmp_path):
+    from audit.domains import load_ownership
+    p = tmp_path / "ownership.json"
+    p.write_text(json.dumps([{"match": "goog|youtube", "org": "Google"}]))
+    assert load_ownership(str(p)) == [("goog|youtube", "Google")]

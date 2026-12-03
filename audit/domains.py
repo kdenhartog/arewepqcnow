@@ -44,6 +44,12 @@ def fetch_crux_domains(limit: int, index_url: str = INDEX_URL, fetch=http_get) -
     return domains
 
 
+def load_ownership(path: str) -> list[tuple[str, str]]:
+    """Read data/ownership.json ([{"match": regex, "org": name}, ...]) into tuples."""
+    with open(path) as f:
+        return [(e["match"], e["org"]) for e in json.load(f)]
+
+
 def org_for(domain: str, ownership: list[tuple[str, str]]) -> str | None:
     for pattern, org in ownership:
         if re.search(pattern, domain):
