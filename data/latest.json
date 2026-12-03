@@ -1,0 +1,1291 @@
+{
+ "as_of": "2026-12-03T09:00:56+00:00",
+ "source": {
+  "name": "CrUX top domains",
+  "url": "https://api.github.com/repos/zakird/crux-top-lists/contents/data/global"
+ },
+ "summary": {
+  "tested": 134,
+  "pq_anchored": 0,
+  "untestable": [
+   "bblaa.com",
+   "www.livescore.cz",
+   "new10.hdhub4u.cl",
+   "pmkisan.gov.in",
+   "scholarship.up.gov.in",
+   "smt.docomo.ne.jp"
+  ],
+  "unverified_anchors": [],
+  "distinct_roots": 10,
+  "top_roots": [
+   {
+    "cn": "GTS Root R4",
+    "org": "Google Trust Services LLC",
+    "sigalg": "ecdsa-with-SHA384",
+    "sites": 44
+   },
+   {
+    "cn": "ISRG Root X1",
+    "org": "Internet Security Research Group",
+    "sigalg": "sha256WithRSAEncryption",
+    "sites": 36
+   },
+   {
+    "cn": "DigiCert Global Root G2",
+    "org": "DigiCert Inc",
+    "sigalg": "sha256WithRSAEncryption",
+    "sites": 18
+   },
+   {
+    "cn": "Starfield Services Root Certificate Authority - G2",
+    "org": "Starfield Technologies",
+    "sigalg": "sha256WithRSAEncryption",
+    "sites": 13
+   },
+   {
+    "cn": "USERTrust RSA Certification Authority",
+    "org": "The USERTRUST Network",
+    "sigalg": "sha384WithRSAEncryption",
+    "sites": 9
+   },
+   {
+    "cn": "DigiCert Global Root G3",
+    "org": "DigiCert Inc",
+    "sigalg": "ecdsa-with-SHA384",
+    "sites": 8
+   },
+   {
+    "cn": "GlobalSign",
+    "org": "GlobalSign",
+    "sigalg": "sha256WithRSAEncryption",
+    "sites": 3
+   },
+   {
+    "cn": "Hellenic Academic and Research Institutions RootCA 2015",
+    "org": "Hellenic Academic and Research Institutions Cert. Authority",
+    "sigalg": "sha256WithRSAEncryption",
+    "sites": 1
+   },
+   {
+    "cn": "GlobalSign Root R46",
+    "org": "GlobalSign nv-sa",
+    "sigalg": "sha384WithRSAEncryption",
+    "sites": 1
+   },
+   {
+    "cn": "Go Daddy Root Certificate Authority - G2",
+    "org": "GoDaddy.com",
+    "sigalg": "sha256WithRSAEncryption",
+    "sites": 1
+   }
+  ]
+ },
+ "sites": [
+  {
+   "domain": "escortalligator.com.listcrawler.eu",
+   "org": null,
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=28ee530930ef9eb8ca4cbf7a174efae193786cfb441e96abc4779f9144888486"
+  },
+  {
+   "domain": "www.absher.sa",
+   "org": null,
+   "root_cn": "DigiCert Global Root G2",
+   "root_org": "DigiCert Inc",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=6d5766e32048994ee1e3a33d5a3c299712f9f68f6d03317199ed2559b42d787d"
+  },
+  {
+   "domain": "zoom.us",
+   "org": "Zoom",
+   "root_cn": "DigiCert Global Root G2",
+   "root_org": "DigiCert Inc",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=4d05dbdf2fd331a99433d1a45353aee9b6f6373b0614a6412c1e5584d9b8289b"
+  },
+  {
+   "domain": "dpbossb.net",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=f3e415362ad7cb215975e8fc458ea52afb5fd34ba7ae8c4ae8737afdae3ae36d"
+  },
+  {
+   "domain": "s.mogg.ameba.jp",
+   "org": null,
+   "root_cn": "DigiCert Global Root G2",
+   "root_org": "DigiCert Inc",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=38f9d4a34845fa267c6140225978495250961cc38f148abd4ccaaffaf79229ee"
+  },
+  {
+   "domain": "hi.faphouse2.com",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=bcd3d0435a1db3a938464483b125782ce1176cd72de3093ee08b9f412e729c1a"
+  },
+  {
+   "domain": "es.stripchat.com",
+   "org": "(adult)",
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=25caea5965540ee21148c783cd2db41e5fc188150df69dbb4a1fe15e3ecc217b"
+  },
+  {
+   "domain": "bbs.ruliweb.com",
+   "org": null,
+   "root_cn": "USERTrust RSA Certification Authority",
+   "root_org": "The USERTRUST Network",
+   "root_sigalg": "sha384WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=f783b94af6859ed06e55cc886ee491c1c659cac315e77e2ecbd45c52ed5868c7"
+  },
+  {
+   "domain": "dpbossnet.me",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=9378572c8973df86bcad3853b334989a77132b011a2c024e827a7e2ef4e9db2f"
+  },
+  {
+   "domain": "my.konami.net",
+   "org": null,
+   "root_cn": "DigiCert Global Root G2",
+   "root_org": "DigiCert Inc",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=445e4eb741915fdb670784a363e85b84bc9e4ee715b7a302efd2e71e35f3d73f"
+  },
+  {
+   "domain": "namu.wiki",
+   "org": null,
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=7189937fa485cea9fe1e835196cc4dcaed3cb2a7131d72f688ad48820d66a8dc"
+  },
+  {
+   "domain": "www.adobe.com",
+   "org": "Adobe",
+   "root_cn": "DigiCert Global Root G3",
+   "root_org": "DigiCert Inc",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=3a64dbf6e613573a5d7ee11b8143228da4b0123341c5200762e72d3dba74e02b"
+  },
+  {
+   "domain": "ssstik.io",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=d5dd221d17d4aa35254b84fb1e993eec0663e37bd0b907df3fec8966c0335910"
+  },
+  {
+   "domain": "www.thscore99.com",
+   "org": null,
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=ba20bb21627b2040d819526d3a7c611068d8dab3de8c74c3b2c7aa894ca3299c"
+  },
+  {
+   "domain": "www.roblox.com",
+   "org": "Roblox",
+   "root_cn": "USERTrust RSA Certification Authority",
+   "root_org": "The USERTRUST Network",
+   "root_sigalg": "sha384WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=962d218d92d738a1ce7fbfe778fc1278d0adda5e8d4626fc5efea58f7a6707e2"
+  },
+  {
+   "domain": "people.com",
+   "org": null,
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=f00bbc4eddb0924e0b660f4e045ba96eef4816942ad507950a248047f7459858"
+  },
+  {
+   "domain": "missav.ai",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=29b495879af6204d48014e1fdccf745a9637ba15f823126b663c5fcd25632bb4"
+  },
+  {
+   "domain": "www.redtube.com",
+   "org": "(adult)",
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=dad413d54036d93bd5d3db9b40c324e88a3031a2609b2d376c986b6a0d8d7b0b"
+  },
+  {
+   "domain": "bn.xhamster46.desi",
+   "org": "(adult)",
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=f55d04999dbe003dbd6c015cda2677013ad02700dba3d459b2c7e75207d74e41"
+  },
+  {
+   "domain": "www.sondakika.com",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=fb0b29553b88949800a5986e3e797ce49bb089bb3048ccf9927486d189e56d37"
+  },
+  {
+   "domain": "www.aliexpress.com",
+   "org": null,
+   "root_cn": "DigiCert Global Root G3",
+   "root_org": "DigiCert Inc",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=f49353b7881b3ab8f04324a52012d5c1b8b2883693d5eba979171464d689ee49"
+  },
+  {
+   "domain": "xosodaiphat.com",
+   "org": null,
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=e69f7f777bd6d4a68d2f799d4ebaac0e5770ea5fbef1a770947bd7da7b38db85"
+  },
+  {
+   "domain": "www.onet.pl",
+   "org": null,
+   "root_cn": "DigiCert Global Root G2",
+   "root_org": "DigiCert Inc",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=69909a5b3897b0252000865f78b5b921850a5429b21cee0bf071ab64e117aaa9"
+  },
+  {
+   "domain": "jp.spankbang.com",
+   "org": null,
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=e3c051c358465d0cad8dbe93922837d621269540d4587399af923d77e5d9c5df"
+  },
+  {
+   "domain": "sp.pf.mbga.jp",
+   "org": null,
+   "root_cn": "Starfield Services Root Certificate Authority - G2",
+   "root_org": "Starfield Technologies",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=f19ce9d183bf2870963f956938584f0ef97461f64c2dd4c30f27d8f708fb47b7"
+  },
+  {
+   "domain": "claude.ai",
+   "org": null,
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=189f10934c50e254cb76f26fb5223ca05598a36fe92a82b87039af9a9395e88a"
+  },
+  {
+   "domain": "www.researchgate.net",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=0b5790cdb6e1817b90c92bce37aa67a3e337722fd15b88aeaf7f58dfc0bc3270"
+  },
+  {
+   "domain": "jp.indeed.com",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=df34549f8f4e73d700ffdda9a2a713ccacb45c2fcc324caacaff3507edc97b3c"
+  },
+  {
+   "domain": "xn--18-3qi3cza3b2a2dxc4b9a.com",
+   "org": null,
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=a05dbed54b6170f1060453102ac13462831853accfe0eec224c393a9d5e96c3d"
+  },
+  {
+   "domain": "www.pw.live",
+   "org": null,
+   "root_cn": "Starfield Services Root Certificate Authority - G2",
+   "root_org": "Starfield Technologies",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=d756daa260f7e29bb97cebbd00b7ffe21f7f8844b4ea617ded5748ddc9b300eb"
+  },
+  {
+   "domain": "www.imagefap.com",
+   "org": null,
+   "root_cn": "USERTrust RSA Certification Authority",
+   "root_org": "The USERTRUST Network",
+   "root_sigalg": "sha384WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=7bccd00501c07e0560fdd48ead33908b46033db0d7ea02095b470d5117dfca02"
+  },
+  {
+   "domain": "pt.xhamster.com",
+   "org": "(adult)",
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=cea02e73c309fd3b4b9cc56d0343e11f75ac51f37c96c9a7110351e568640595"
+  },
+  {
+   "domain": "www.indeed.com",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=8ad25a1c97215f81e65032c40a528dd18d9159cb78e3b54966e34e5ba67250ee"
+  },
+  {
+   "domain": "www.amazon.com.be",
+   "org": "Amazon",
+   "root_cn": "Starfield Services Root Certificate Authority - G2",
+   "root_org": "Starfield Technologies",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=f45c9b5ffc4354684ffee9f6a365f5dfc213209e142368456827ce1f860ce092"
+  },
+  {
+   "domain": "www.amazon.com",
+   "org": "Amazon",
+   "root_cn": "Starfield Services Root Certificate Authority - G2",
+   "root_org": "Starfield Technologies",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=ab1fe26963731abd166a55c3657277db884d4c2493510eff078a0170586fe565"
+  },
+  {
+   "domain": "www.amazon.de",
+   "org": "Amazon",
+   "root_cn": "Starfield Services Root Certificate Authority - G2",
+   "root_org": "Starfield Technologies",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=5b979f25aceca270bcdd11c07ae15d00ad1c9b53309a7299ef099a7bc620753a"
+  },
+  {
+   "domain": "www.amazon.com.mx",
+   "org": "Amazon",
+   "root_cn": "Starfield Services Root Certificate Authority - G2",
+   "root_org": "Starfield Technologies",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=51e67d04ba866991b469c3157c4709024e449727011ff8c49e4f1ed6f7d2a5d7"
+  },
+  {
+   "domain": "www.sport24.gr",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=b7605ea6beb80577a72fc7ebdb7c4cbd98d4b76685942872170bf1b585d985c1"
+  },
+  {
+   "domain": "www.amazon.in",
+   "org": "Amazon",
+   "root_cn": "DigiCert Global Root G2",
+   "root_org": "DigiCert Inc",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=92297235e686123f750a47c2fa9cbe129305fa06b084320fde0f1100ba0fd90c"
+  },
+  {
+   "domain": "www.ladepeche.fr",
+   "org": null,
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=7b3b9f4e4a0ffd2969f03e81ab635e6215159fb8940f1000a76bf2fc116a8f2d"
+  },
+  {
+   "domain": "www.amazon.co.uk",
+   "org": "Amazon",
+   "root_cn": "Starfield Services Root Certificate Authority - G2",
+   "root_org": "Starfield Technologies",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=d76e3be076bf74187c9e4d83f18601aaa6981328c2ce35c628ad7b7c82d16f1c"
+  },
+  {
+   "domain": "www.amazon.com.br",
+   "org": "Amazon",
+   "root_cn": "Starfield Services Root Certificate Authority - G2",
+   "root_org": "Starfield Technologies",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=182a5ca51ba62e31ecf507bcc2ed3a2feb35c6a8a78290ae57c720bfc2e5e19f"
+  },
+  {
+   "domain": "race.sp.netkeiba.com",
+   "org": null,
+   "root_cn": "Starfield Services Root Certificate Authority - G2",
+   "root_org": "Starfield Technologies",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=93b361fd84f7d610b5a8eac77d95e6a6240eb9dd82b3dab9fbf25dffa8eb0f50"
+  },
+  {
+   "domain": "xxxbp.tv",
+   "org": null,
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=0a99d578c4e8924d6f70db65b9e1ffd03055f6bef4edf4cbf2cfb007ce8a8e0f"
+  },
+  {
+   "domain": "xxxvideo.link",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=68eabac8f0bc89ce5cbefb77251e31de56bcdd24e02b4045ad778ffe154a0b70"
+  },
+  {
+   "domain": "indown.io",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=64a83a62afd0171b3d769aa573cc2900aca4370c47e5a0d1621edd7e028a1e42"
+  },
+  {
+   "domain": "ara.xhfuck.com",
+   "org": null,
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=7190959d24064d52700f499d9647084bbb606a2a4f846258fdcdfab48825c6e8"
+  },
+  {
+   "domain": "www.pornpics.com",
+   "org": null,
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=3e437c3e1eef6958b9d5173092d4188cc055a8d8b375797ed76b11be40c6813c"
+  },
+  {
+   "domain": "www.dropbox.com",
+   "org": null,
+   "root_cn": "DigiCert Global Root G3",
+   "root_org": "DigiCert Inc",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=2ec75fa86e3d6fdb3391b4544f431573b245dec000d6c6a834c05c4e2cef8928"
+  },
+  {
+   "domain": "xvideosbr.blog",
+   "org": "(adult)",
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=907c0684eac415b40ae2109fc5c1b9e122e484abaee08a420ed2f88cf4253cf7"
+  },
+  {
+   "domain": "www.nytimes.com",
+   "org": "NYT",
+   "root_cn": "DigiCert Global Root G2",
+   "root_org": "DigiCert Inc",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=120d9a2a37d0416cf56ea52bd5fb2f65b83b05f60e7e52ca0028dcb4248ca1ce"
+  },
+  {
+   "domain": "www.xvideos-ar.com",
+   "org": "(adult)",
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=04193caa8b4d631ade5c1c6571e3e306444a636153eb68ec8ba1bb1de99de0a2"
+  },
+  {
+   "domain": "m.ladies.de",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=e1268df9129757d592ff4187776959733f66b2016fd4bd08c7b817195cbf1caa"
+  },
+  {
+   "domain": "m.vk.ru",
+   "org": null,
+   "root_cn": "Hellenic Academic and Research Institutions RootCA 2015",
+   "root_org": "Hellenic Academic and Research Institutions Cert. Authority",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=2721696cbb9e2e3e1b62e3c732d1103be22634d195fde48251ec3633d95ec63c"
+  },
+  {
+   "domain": "www.xvideos2.com",
+   "org": "(adult)",
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=d7afebe24ecc33e3c2f7c327ef1b75a7fb120f6fe1e655259fbe139b86a7fdf8"
+  },
+  {
+   "domain": "gamewith.jp",
+   "org": null,
+   "root_cn": "Starfield Services Root Certificate Authority - G2",
+   "root_org": "Starfield Technologies",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=f2927ae0204727de2ba61cbf7ec73ca2d6cd80e42534c7f461133fcc642ba705"
+  },
+  {
+   "domain": "www.aznude.com",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=2b9c0e64bc56c8b206768384c4a3bbb7fe267c32ed663bacd8b71ad9caaaac44"
+  },
+  {
+   "domain": "nustargame.com",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=8a1a42a94cb906aff61b788f7af62c5c1c14d9f0df580a1a9e50a807d4ad516d"
+  },
+  {
+   "domain": "www.bbc.com",
+   "org": "BBC",
+   "root_cn": "GlobalSign",
+   "root_org": "GlobalSign",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=4fe2799f2e3d4fbae8769de9747db046c21ed04481eb1e1cfc3852d7937fa275"
+  },
+  {
+   "domain": "static.ptgaming.ph",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=5898d4ba56620a90785d12fe102faf419279f7039f22ab7a4bfe71e98fb539ee"
+  },
+  {
+   "domain": "www.justdial.com",
+   "org": null,
+   "root_cn": "DigiCert Global Root G2",
+   "root_org": "DigiCert Inc",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=5292bb8893944f59ff70f569c9caaa3d00406eca50ec428b235315ecc4080faa"
+  },
+  {
+   "domain": "tw.yahoo.com",
+   "org": null,
+   "root_cn": "DigiCert Global Root G2",
+   "root_org": "DigiCert Inc",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=a1aa866cda2c6b20fcfb353c01a8ef325627886b0a2a2d6612b52e302af9161c"
+  },
+  {
+   "domain": "www.naukri.com",
+   "org": null,
+   "root_cn": "GlobalSign Root R46",
+   "root_org": "GlobalSign nv-sa",
+   "root_sigalg": "sha384WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=d37bca342a4f9b871668330c0db5617d26cbd59dafeb64e966d24d87e07005ea"
+  },
+  {
+   "domain": "www.xxxbule.com",
+   "org": null,
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=19d249abfa684d466d06e968c3eaa6e834be51360100106f96c272044504dddd"
+  },
+  {
+   "domain": "testing.illuminateed.com",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=2be1cda98217e170e935c26af70473b1deb0d5cd6e74cd19458f576e12bb3c96"
+  },
+  {
+   "domain": "www.homedepot.com",
+   "org": null,
+   "root_cn": "DigiCert Global Root G3",
+   "root_org": "DigiCert Inc",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=bc3e687209dab1ca973440884fc1db1869c81c372918b073ceb0a11880d44dae"
+  },
+  {
+   "domain": "darkero.com",
+   "org": null,
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=ff6c2bdff4efaca98ab40c414a2ab4b50ea5c10fd2174947891a410b4e22eb2f"
+  },
+  {
+   "domain": "www2.xxxpostpic.org",
+   "org": null,
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=f5440beae099ced2019c2d2813bda2a83c99c0d75ad4808131d8e4cf43a308c7"
+  },
+  {
+   "domain": "xorgasmo.com",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=ae881ec73586bce320ea067ee76b2556cd413ecc3a1528a76dd86b83fd6838c6"
+  },
+  {
+   "domain": "bpexch.live",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=3d71efd1d471abb88401bb468e28e31132e27cee1cd02e4ca7fc1c82c78c7d22"
+  },
+  {
+   "domain": "www.turkiye.gov.tr",
+   "org": null,
+   "root_cn": "GlobalSign",
+   "root_org": "GlobalSign",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=f3067db520f00b93a64fbd60d46c33edaeb1e7e35cd2978a62ed0c629e6784dd"
+  },
+  {
+   "domain": "hot.noodlemagazine.com",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=e75471c7188ea4a974972acce4431d7016fc511b59cafca6e49dbcb01189527e"
+  },
+  {
+   "domain": "shahvani.com",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=71530a173ea7a120b77313be919cd9aff896df6e187e5be008502f068f4ec637"
+  },
+  {
+   "domain": "poki.com",
+   "org": null,
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=982c462500948f1a53ccf8f963043783f31af933e79602efd6410943c092645c"
+  },
+  {
+   "domain": "www.ouest-france.fr",
+   "org": null,
+   "root_cn": "DigiCert Global Root G3",
+   "root_org": "DigiCert Inc",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=bad01f18bd739f70e34b9183dcf8a1c7954e4427f4e2f197763945de59759f1f"
+  },
+  {
+   "domain": "www.zalando.de",
+   "org": null,
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=993c69743015bd9f2e36708f7555592203b56b0a1943f025ce07115909bd4c6e"
+  },
+  {
+   "domain": "www.craigslist.org",
+   "org": null,
+   "root_cn": "DigiCert Global Root G3",
+   "root_org": "DigiCert Inc",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=4a6cd6c282c88bd0a0ae1054a6328a928f0d672cad0bbdc4061fe7ac05b901f1"
+  },
+  {
+   "domain": "nouen.sp.mbga.jp",
+   "org": null,
+   "root_cn": "Starfield Services Root Certificate Authority - G2",
+   "root_org": "Starfield Technologies",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=032749a0039255aa1b9519a87efb1b4a776c773db5d8bd67ddf6fe8789c889f1"
+  },
+  {
+   "domain": "bbs.animanch.com",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=5577302e11041e3c32e6671db41aa62daa41e425c1a8d58fc1722d5fdbb1b0ef"
+  },
+  {
+   "domain": "www.boyfriendtv.com",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=73c15209a929c2e4cc7813fd465fdd2e3066ff19337333bfc8e26ba118af4e93"
+  },
+  {
+   "domain": "apkpure.com",
+   "org": null,
+   "root_cn": "USERTrust RSA Certification Authority",
+   "root_org": "The USERTRUST Network",
+   "root_sigalg": "sha384WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=4f3e074dede2226ecf8d14685ccb4346520888c51cc8d41c9fe058f0694c5c05"
+  },
+  {
+   "domain": "apkvision.org",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=d33f33b6265cf0b1c5fcfe0e080927034a582f7d133e4470b8a2f5a1f1997fd5"
+  },
+  {
+   "domain": "viralan.space",
+   "org": null,
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=486c11e5fdecf460362bc7205ae868e071f7d7060a321d349164481f7c7ccd0c"
+  },
+  {
+   "domain": "www.forebet.com",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=919501bdfc48467169b8c645664e7f7fd15002d24264b26ec3696e521d9367ee"
+  },
+  {
+   "domain": "okxxx1.com",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=22be9f400a4d958cdb0340a3e7d50ab35a7badefada1818d8da495596065abe0"
+  },
+  {
+   "domain": "xn--l3ca4b6dsc1b.com",
+   "org": null,
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=7b67d33386d90f91c9ca93112416fb24c371a947191446d914bcb0e626976726"
+  },
+  {
+   "domain": "sattamatkano1.me",
+   "org": null,
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=ec63883f59df2ae4eaece252739d33822a1f3a24a6a0a3bf770ae327815462ec"
+  },
+  {
+   "domain": "beauty.hotpepper.jp",
+   "org": null,
+   "root_cn": "DigiCert Global Root G2",
+   "root_org": "DigiCert Inc",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=972ad4ca70b534b9a63ed591fff608dceac40bfe3927575910d8edd35f13549b"
+  },
+  {
+   "domain": "zozo.jp",
+   "org": null,
+   "root_cn": "DigiCert Global Root G3",
+   "root_org": "DigiCert Inc",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=afd98b2c1598fc4f0a7ed11b2f140b495b5db858e7a376d231e4ce4e62a5158d"
+  },
+  {
+   "domain": "www.action.com",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=98c26d58caced247d44b26d54ce74edf8c1e5607381ba6ad3622bd33a0fb9680"
+  },
+  {
+   "domain": "m.9ffyu1g9c.com",
+   "org": null,
+   "root_cn": "USERTrust RSA Certification Authority",
+   "root_org": "The USERTRUST Network",
+   "root_sigalg": "sha384WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=a13e5e15a9be53edc6ec0a6867b7b0c2b0755b874c20c00a420ff125f7daab9a"
+  },
+  {
+   "domain": "onlyfans.com",
+   "org": "(adult)",
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=fbff176b2a9c2aa15b4a6009bf6beb0cddc1580b1cf2240b2f93245f20256e9d"
+  },
+  {
+   "domain": "jp.xhamster.com",
+   "org": "(adult)",
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=986c7b09c9a9d39630fb0d7f520533a0bfcf7dbe47ff1ee1f4d4992427dd2ec1"
+  },
+  {
+   "domain": "ma.afribaba.com",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=c8a609d680183849a91a4b3f934eb505dd51353b1344a0b393ffc64d938960ee"
+  },
+  {
+   "domain": "genius.com",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=ded2143dab55bf82a39790ab9d62f57b77370845639a99c11e3986089f5d6eb0"
+  },
+  {
+   "domain": "www.focus.de",
+   "org": null,
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=5af11e836b9e033627690ed68b797b29c8323e67a23275213be47910edad9e7c"
+  },
+  {
+   "domain": "www.ancestry.com",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=f9bc058b67412b795434b535f06bfd5a753aa09f8343c10355ba5d99027ada78"
+  },
+  {
+   "domain": "kahoot.it",
+   "org": null,
+   "root_cn": "Starfield Services Root Certificate Authority - G2",
+   "root_org": "Starfield Technologies",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=415bb087beb76351310fab23cf7281b66de907da1accfd62bf4856c8d5f6c143"
+  },
+  {
+   "domain": "serviziweb2.inps.it",
+   "org": null,
+   "root_cn": "USERTrust RSA Certification Authority",
+   "root_org": "The USERTRUST Network",
+   "root_sigalg": "sha384WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=fc6f4f8689f20f7af2b4714841ae21b03107438a20d3cb99a2145efca0d8411b"
+  },
+  {
+   "domain": "ww1.goojara.to",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=bc384a54c36c659d9d8dfa09c1fc05e9b931e6bc3852a64aa95c17cfd1ad5067"
+  },
+  {
+   "domain": "leakgallery.com",
+   "org": null,
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=64b589d494376978e91ae248a0e950e20f215bdbb4b97251f89a142a151f851b"
+  },
+  {
+   "domain": "efacility.jamb.gov.ng",
+   "org": null,
+   "root_cn": "DigiCert Global Root G2",
+   "root_org": "DigiCert Inc",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=c8c3cc71bacd12479ffd501391e935597b95bcfbd68ba7c41da00f24dba1f416"
+  },
+  {
+   "domain": "www.5movierulz.directory",
+   "org": null,
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=1bedaca5394c3d10203851a7714514048a61c4daa8de168585f30adf8a74c7c0"
+  },
+  {
+   "domain": "www.myinstants.com",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=4b2d09d2f76267638d0658ee929c0d3cda0f65f29a3167807acee904f47d4015"
+  },
+  {
+   "domain": "apps.apple.com",
+   "org": null,
+   "root_cn": "DigiCert Global Root G2",
+   "root_org": "DigiCert Inc",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=81d382eebfd1240cdf3c6e57f0aa61d6e8ba9403765d39aa7e5320d5cdced9cc"
+  },
+  {
+   "domain": "pubmed.ncbi.nlm.nih.gov",
+   "org": null,
+   "root_cn": "Go Daddy Root Certificate Authority - G2",
+   "root_org": "GoDaddy.com",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=acfe1a14729972d976ca3d575eae483afbfa70334595daadaa8c6fbe065a0f00"
+  },
+  {
+   "domain": "www.mediafire.com",
+   "org": null,
+   "root_cn": "USERTrust RSA Certification Authority",
+   "root_org": "The USERTRUST Network",
+   "root_sigalg": "sha384WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=65e0d8f2a1e5c0453ef6b94b332c2847046f40bc066a89609c870ee772987686"
+  },
+  {
+   "domain": "www.reddit.com",
+   "org": "Reddit",
+   "root_cn": "DigiCert Global Root G2",
+   "root_org": "DigiCert Inc",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=7a35356b270e2cf70d871018cb498e400f5c6fa8bdcb7d1c93753b10bd071a93"
+  },
+  {
+   "domain": "www.qorno.com",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=d8b1609d7fb029d8c220cc6e2067151a988968d5fe1ca9d07a1b1cd7f162fefe"
+  },
+  {
+   "domain": "examinationservices.nic.in",
+   "org": null,
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=d33171a0577e1d4e15a48d593ec872f1e44add5b91e33ea6ae1f046dad1c6d51"
+  },
+  {
+   "domain": "it.wikipedia.org",
+   "org": "Wikimedia",
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=14a7accb60f49ba0bedc0986c99750b37d25f0151312eb9d8f1a8a3f8748426f"
+  },
+  {
+   "domain": "www.betano.pe",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=6e6b02259a6596fded2f20350e79e5404fb70657b6bbe13ae8db4fb75c7285c3"
+  },
+  {
+   "domain": "www.bet365.com",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=63fd77e64fe7e6befe45ea7b1f84e7e9a17790b79715e513810db04977e00256"
+  },
+  {
+   "domain": "zh.wikipedia.org",
+   "org": "Wikimedia",
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=14a7accb60f49ba0bedc0986c99750b37d25f0151312eb9d8f1a8a3f8748426f"
+  },
+  {
+   "domain": "xhaccess.com",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=2d70b534d449623cb61dc1965b2afe6f561b30c78f09fa1042e9492321c12fd3"
+  },
+  {
+   "domain": "xhamster.com",
+   "org": "(adult)",
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=36ea1237823d593ba98955e1ec2d8c250a225ae94da831d3e39505488a95317f"
+  },
+  {
+   "domain": "xham.live",
+   "org": null,
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=09bf2466cc81d9d42407ddb43ac06b65482fee23a71addc2f8750a4316fb2c37"
+  },
+  {
+   "domain": "www.ozon.ru",
+   "org": null,
+   "root_cn": "GlobalSign",
+   "root_org": "GlobalSign",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=6680ee5a1ca88e1e54c8a3510a895828236938596d6db609e2ebb903afd7c0ef"
+  },
+  {
+   "domain": "missav.live",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=524ce89e2d8ef774b098478516893e715db1faeebb0c912e3940168ef95b8216"
+  },
+  {
+   "domain": "m.ruliweb.com",
+   "org": null,
+   "root_cn": "USERTrust RSA Certification Authority",
+   "root_org": "The USERTRUST Network",
+   "root_sigalg": "sha384WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=f783b94af6859ed06e55cc886ee491c1c659cac315e77e2ecbd45c52ed5868c7"
+  },
+  {
+   "domain": "m.search.naver.com",
+   "org": "Naver",
+   "root_cn": "DigiCert Global Root G2",
+   "root_org": "DigiCert Inc",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=d17fa26238c49abeda0de7a530aa8146825597cc46b94053dd05fd5a06c8d01f"
+  },
+  {
+   "domain": "fr.wikipedia.org",
+   "org": "Wikimedia",
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=14a7accb60f49ba0bedc0986c99750b37d25f0151312eb9d8f1a8a3f8748426f"
+  },
+  {
+   "domain": "www.screener.in",
+   "org": null,
+   "root_cn": "USERTrust RSA Certification Authority",
+   "root_org": "The USERTRUST Network",
+   "root_sigalg": "sha384WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=d363d3d17f7f5950b97b92282b4dcb991abe9e2b3bddf9122c25a361da681297"
+  },
+  {
+   "domain": "www.scribd.com",
+   "org": null,
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=74efd021bcb2398e29f973810c0f476c82e0649c4b3040e9e40ebcb2fabd2cc6"
+  },
+  {
+   "domain": "exhentai.org",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=2fda9eb1924905443cbf6c89a89692390f34c009d97e644806081294212ece44"
+  },
+  {
+   "domain": "www.navitime.co.jp",
+   "org": null,
+   "root_cn": "Starfield Services Root Certificate Authority - G2",
+   "root_org": "Starfield Technologies",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=6888f39b837dccbb895d482dfeb32eb254fa2a0b6df51f0708ca7807c43f4454"
+  },
+  {
+   "domain": "mangabuff.ru",
+   "org": null,
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=51b207050938094f1726ea8b8e9ca3549e3de0c588f4ac3e37ab147c7f026b3a"
+  },
+  {
+   "domain": "www.nike.com",
+   "org": null,
+   "root_cn": "DigiCert Global Root G3",
+   "root_org": "DigiCert Inc",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=d3b9866f9a749f7d30c776f9a9a5e255e7d828661485c8ebbe80d79bc644cf12"
+  },
+  {
+   "domain": "web.whatsapp.com",
+   "org": "Meta",
+   "root_cn": "DigiCert Global Root G2",
+   "root_org": "DigiCert Inc",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=82a987899e8ee1fb642c8a454fd4c095cf45d3eacd67ef18165dffbb9d8177d7"
+  },
+  {
+   "domain": "winner.bet",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=cb30868255218cc1609ec754e480b156d707dbbee4d14aa1b7388ce1b7a49522"
+  },
+  {
+   "domain": "schools.emaktab.uz",
+   "org": null,
+   "root_cn": "DigiCert Global Root G2",
+   "root_org": "DigiCert Inc",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=a30b704071ad985178013aa4395e4e48fac7a4045a879a05bcd05aa41d143e9f"
+  },
+  {
+   "domain": "www.letras.mus.br",
+   "org": null,
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=54f69d00000a7f63ff8b75b371670f07433735da891317605cab6f9169fc2809"
+  },
+  {
+   "domain": "faq.whatsapp.com",
+   "org": "Meta",
+   "root_cn": "DigiCert Global Root G2",
+   "root_org": "DigiCert Inc",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=82a987899e8ee1fb642c8a454fd4c095cf45d3eacd67ef18165dffbb9d8177d7"
+  },
+  {
+   "domain": "synergia.librus.pl",
+   "org": null,
+   "root_cn": "DigiCert Global Root G2",
+   "root_org": "DigiCert Inc",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "pq": false,
+   "ct_url": "https://crt.sh/?q=bb9f4579d04909aa3ee9f73e96f37f7210dd90e5b59120a9507c5043844da48c"
+  }
+ ]
+}
