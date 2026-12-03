@@ -83,6 +83,13 @@ def run_audit(domains: list[str], ownership: list, bundle: dict,
               capture_fn=capture_chain, source: dict | None = None) -> dict:
     with cf.ThreadPoolExecutor(max_workers=12) as ex:
         captures = list(ex.map(lambda h: capture_fn(h), domains))
+    # One retry for transient capture failures (timeouts, reset connections) so
+    # the denominator doesn't flap run to run; a site that fails twice stays failed.
+    failed = [c["host"] for c in captures if c.get("status") != "ok"]
+    if failed:
+        for i, c in enumerate(captures):
+            if c.get("status") != "ok":
+                captures[i] = capture_fn(c["host"])
 
     sites, untestable, unverified = [], [], []
     root_counter: dict[tuple, int] = {}

@@ -251,3 +251,25 @@ def test_build_sample_dedupes_fill_and_respects_exclusions():
                                       sample_size=3)
     # youtube excluded as adult? no — as same-org Google; www.google.com brand dupe; nginx.com brand dupe
     assert domains == ["google.com", "nginx.org"]
+
+
+def test_run_audit_retries_transient_capture_failures():
+    calls = {"flaky.example": 0}
+
+    def flaky(host, timeout=12.0):
+        if host == "flaky.example":
+            calls["flaky.example"] += 1
+            if calls["flaky.example"] == 1:
+                return {"host": host, "status": "error"}
+            return {"host": host, "status": "ok", "chain_len": 3,
+                    "leaf_sha256": "a" * 64, "leaf_issuer_dn": _known_issuer_dn(),
+                    "leaf_aki": None, "last_subject_dn": "CN = Mid", "last_issuer_dn": _known_issuer_dn()}
+        return {"host": host, "status": "ok", "chain_len": 3,
+                "leaf_sha256": "b" * 64, "leaf_issuer_dn": _known_issuer_dn(),
+                "leaf_aki": None, "last_subject_dn": "CN = Mid", "last_issuer_dn": _known_issuer_dn()}
+
+    result = run_audit(["flaky.example", "steady.example"], ownership=[],
+                       bundle=_bundle(), capture_fn=flaky)
+    assert calls["flaky.example"] == 2          # retried exactly once
+    assert result["summary"]["tested"] == 2
+    assert result["summary"]["untestable"] == []
