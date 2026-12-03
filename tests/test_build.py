@@ -91,8 +91,9 @@ def test_browsers_section_renders_numbers_and_citations():
     assert html.count('class="bcard"') == 2
     assert "Chrome" in html and "Safari" in html
     assert "66%" not in html  # usage shares are not published
-    assert "Handshake" in html and "Certificates" in html
-    assert "Engine" in html and "TLS library" in html
+    assert "ML-KEM" in html
+    assert "engine" in html and "TLS library" in html  # section note names the stacked line
+    assert html.count('class="bstack"') == 2
     assert "BoringSSL" in html and "Apple CoreTLS" in html
     assert "https://www.chromium.org/Home/chromium-security/post-quantum-auth-roadmap/" in html
 

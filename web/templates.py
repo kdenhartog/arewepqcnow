@@ -67,25 +67,28 @@ def _browsers_section(browsers: list) -> str:
     for b in browsers:
         kem = f'<span class="pill ok-pill">ML-KEM &#10003;</span>' if b.get("kem_ok") \
             else f'<span class="pill warn-pill">not yet</span>'
-        certs = f'<span class="pill pilot-pill">{_html.escape(b["certs"])}</span>' if b.get("certs_state") == "pilot" \
-            else f'<span class="pill warn-pill">{_html.escape(b.get("certs") or "unknown")}</span>'
+        certs_full = _html.escape(str(b.get("certs") or "unknown"), quote=True)
+        pill_cls = "pilot-pill" if b.get("certs_state") == "pilot" else "warn-pill"
+        certs = (f'<span class="pill {pill_cls} certpill" title="{certs_full}">'
+                 f'{_html.escape(b.get("certs") or "unknown")}</span>')
         cite = (f'<a class="bcite" href="{_html.escape(b["citation_url"], quote=True)}">source '
                 f'{_html.escape(str(b.get("citation_date") or ""))}</a>') if b.get("citation_url") else \
             f'<span class="bcite">reviewed {_html.escape(str(b.get("last_reviewed") or ""))}</span>'
+        engine = _html.escape(b.get("engine") or "?")
+        tls = _html.escape(b.get("tls") or "?")
         cards.append(f"""<div class="bcard">
-<div class="bhead"><span class="bname">{_html.escape(b["browser"])}</span></div>
-<div class="brow"><span class="blabel">Engine</span>{_html.escape(b.get("engine") or "?")}</div>
-<div class="brow"><span class="blabel">TLS library</span>{_html.escape(b.get("tls") or "?")}</div>
-<div class="brow"><span class="blabel">Handshake</span>{kem}</div>
-<div class="brow"><span class="blabel">Certificates</span>{certs}</div>
+<div class="bname">{_html.escape(b["browser"])}</div>
+<div class="bstack" title="Engine: {engine} &middot; TLS library: {tls}">{engine} &middot; {tls}</div>
+<div class="brow">{kem}</div>
+<div class="brow">{certs}</div>
 <div class="brow">{cite}</div>
 </div>""")
     return f"""
 <section class="card browsers">
 <h2>Can your browser verify post-quantum?</h2>
-<p class="note">Handshake status means ML-KEM hybrid key exchange in stable
-releases; certificate status is each root program's public position on
-post-quantum roots today.</p>
+<p class="note">Each card: engine &middot; TLS library, then ML-KEM handshake
+status in stable releases and certificate status, meaning each root program's
+public position on post-quantum roots today. Hover a pill for the full text.</p>
 <div class="browser-grid">
 {''.join(cards)}
 </div>
@@ -176,7 +179,7 @@ audit trail ship in the repo's data files.</p>
     body = f"""
 <section class="card hero">
 {f'<div class="badge failbadge">audit failed on {latest["audit_status"]["as_of"][:10]} &middot; showing last-good data</div>' if not latest.get("audit_status", {"ok": True}).get("ok", True) else ''}
-<h1>Are we PQC now?</h1>
+<h1>Are We Using Post Quantum Crypto Now?</h1>
 <div class="score">{pq} / {tested}</div>
 <div class="bar" role="img" aria-label="post-quantum anchored share of top sites">
 <div class="bar-fill" style="width: {pct:g}%"></div></div>
@@ -203,7 +206,7 @@ exact algorithm. In the site list below, the &#10003; marks a post-quantum
 <em>handshake</em>, not a post-quantum certificate.</p>
 </section>
 {sitedrop}"""
-    return base("Are we PQC now", body, latest["as_of"][:10])
+    return base("Are We Using Post Quantum Crypto Now?", body, latest["as_of"][:10])
 
 
 _ROADMAP_BADGES = {"done": "done", "in progress": "inprogress", "planned": "planned"}
@@ -211,9 +214,13 @@ _ROADMAP_BADGES = {"done": "done", "in progress": "inprogress", "planned": "plan
 
 def _roadmap_section(steps: list) -> str:
     esc = lambda v, quote=False: _html.escape(str(v), quote=quote)
+    dots = []
     rows = []
     for st in steps:
         cls = _ROADMAP_BADGES.get(str(st.get("status", "")).lower(), "planned")
+        dots.append(f"""<li class="{cls}"><span class="dot"></span>
+<span class="myear">{esc(st.get("date", ""))}</span>
+<span class="mlabel">{esc(st.get("short") or st.get("title", ""))}</span></li>""")
         cite = (f'<a class="bcite" href="{esc(st.get("url", "#"), quote=True)}">source '
                 f'{esc(st.get("citation_date") or "")}</a>') if st.get("url") else ""
         rows.append(f"""<li class="entry">
@@ -225,6 +232,9 @@ def _roadmap_section(steps: list) -> str:
     return f"""
 <section class="card roadmap">
 <h2>Steps in progress</h2>
+<ol class="mstones">
+{''.join(dots)}
+</ol>
 <p class="note">The rough path to post-quantum root certificates, one step at
 a time, each with its citation. Target dates are each organization's own
 public target, not a commitment.</p>
@@ -263,7 +273,7 @@ on the <a href="index.html">front page</a>.</p></section>
 <ul class="timeline">
 {''.join(rows)}
 </ul>"""
-    return base("Announcements - Are we PQC now", body, f"{now.isoformat()}")
+    return base("Announcements - Are We Using Post Quantum Crypto Now?", body, f"{now.isoformat()}")
 
 
 def methodology_page(latest: dict, status: dict | None = None) -> str:
@@ -366,4 +376,4 @@ Today the audit found {s["distinct_roots"]} distinct roots behind
 <li><a href="https://downloads.majestic.com/majestic_million.csv">Majestic Million</a> (rank order, fallback sample)</li>
 <li><a href="https://curl.se/ca/cacert.pem">Mozilla CA bundle (curl.se)</a>, the trust list anchors are matched against</li>
 </ul></section>"""
-    return base("Methodology - Are we PQC now", body, latest["as_of"])
+    return base("Methodology - Are We Using Post Quantum Crypto Now?", body, latest["as_of"])

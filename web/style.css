@@ -170,19 +170,24 @@ tbody tr:hover td { background: color-mix(in srgb, var(--accent-bg) 45%, transpa
 .root-name a { font-weight: 600; }
 .eta-cell { max-width: 22rem; overflow: hidden; text-overflow: ellipsis; }
 
-/* browsers */
-.browser-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .8rem; }
+/* browsers: one row of compact cards */
+.browser-grid { display: flex; gap: .55rem; align-items: stretch; }
 .bcard {
+  flex: 1 1 0; min-width: 0;
   border: 1px solid var(--line); border-radius: var(--radius-sm);
-  padding: .8rem .9rem; background: var(--paper);
+  padding: .55rem .6rem; background: var(--paper);
   display: flex; flex-direction: column;
 }
 .bcard .brow:last-child { margin-top: auto; }
-.bhead { display: flex; justify-content: space-between; align-items: baseline; gap: .4rem; }
-.bname { font-weight: 700; font-size: .95rem; }
-.brow { display: flex; flex-wrap: wrap; gap: .3rem .4rem; align-items: baseline; margin: .22rem 0; font-size: .8rem; }
-.blabel { color: var(--muted); min-width: 6.8rem; }
-.bcite { font-size: .76rem; color: var(--muted); }
+.bname { font-weight: 700; font-size: .82rem; line-height: 1.25; }
+.bstack { color: var(--muted); font-size: .68rem; margin: .1rem 0 .3rem; line-height: 1.35; }
+.brow { margin: .18rem 0; font-size: .72rem; }
+.browser-grid .pill { font-size: .7rem; padding: .08rem .4rem; line-height: 1.4; }
+.certpill {
+  display: -webkit-box; width: 100%; text-align: left;
+  -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.bcite { font-size: .68rem; color: var(--muted); }
 
 /* folded site mapping */
 .sitedrop summary {
@@ -217,15 +222,43 @@ ul.timeline { list-style: none; padding: 0; margin: 0; }
 .entry p { margin: .3rem 0 0; font-size: .92rem; color: var(--ink-soft); }
 .entry a { font-weight: 600; }
 
+/* roadmap milestone line */
+.mstones { display: flex; list-style: none; margin: .2rem 0 1.1rem; padding: 0; }
+.mstones li { flex: 1; position: relative; padding-top: .1rem; }
+.mstones li::before {
+  content: ""; position: absolute; top: 7px; left: -50%; width: 100%;
+  height: 2px; background: var(--line);
+}
+.mstones li:first-child::before { display: none; }
+.mstones .dot {
+  position: relative; z-index: 1; display: block;
+  width: 11px; height: 11px; margin: 0 auto .25rem; border-radius: 50%;
+  background: var(--muted);
+}
+.mstones li.done .dot { background: var(--pass); }
+.mstones li.inprogress .dot { background: var(--accent); }
+.mstones li.planned .dot { background: var(--card); box-shadow: inset 0 0 0 2px var(--muted); }
+.myear { display: block; text-align: center; font-size: .72rem; font-weight: 650; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.mlabel { display: block; text-align: center; font-size: .68rem; line-height: 1.3; color: var(--muted); }
+
 footer {
   max-width: 58rem; margin: 0 auto; padding: .5rem 1.25rem 2.4rem;
   color: var(--muted); font-size: .85rem; text-align: center;
+}
+footer a {
+  display: inline-block; padding: .14rem .7rem; margin: .2rem .12rem 0;
+  border: 1px solid var(--line); border-radius: 999px; font-weight: 600;
+}
+footer a:hover { border-color: var(--accent); text-decoration: none; }
+
+@media (max-width: 1080px) {
+  .browser-grid { overflow-x: auto; padding-bottom: .3rem; }
+  .bcard { flex: 0 0 9.5rem; }
 }
 
 @media (max-width: 640px) {
   .card { padding: 1.15rem 1rem; }
   .hero { padding: 1.8rem .9rem 1.5rem; }
-  .blabel { min-width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

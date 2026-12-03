@@ -40,5 +40,6 @@ def test_timeline_roadmap_section_renders_steps_with_citations():
     ]
     html2 = render_timeline(_entries(), now=date(2026, 12, 3), roadmap=roadmap)
     assert "Steps in progress" in html2
+    assert 'class="mstones"' in html2 and 'class="dot"' in html2
     assert "badge done" in html2 and "badge planned" in html2
     assert "https://example.com/x" in html2 and "https://example.com/y" in html2
