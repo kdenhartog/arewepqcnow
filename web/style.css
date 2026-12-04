@@ -179,6 +179,9 @@ p { text-wrap: pretty; }
           vertical-align: -1px; margin: 0 .2rem 0 .35rem; }
 .keydot.half { background: var(--warn); border-color: var(--warn); }
 .keydot.full { background: var(--pass); border-color: var(--pass); }
+.keydot.done { background: var(--pass); border-color: var(--pass); }
+.keydot.inprogress { background: var(--warn); border-color: var(--warn); }
+.keydot.planned { background: var(--bg); border-color: var(--muted); }
 
 /* taller viewports get the relaxed rhythm; short ones keep the tight fold */
 @media (min-height: 840px) {
@@ -195,12 +198,12 @@ p { text-wrap: pretty; }
          font-family: var(--mono); font-size: .72rem; font-weight: 600; white-space: nowrap; }
 .badge.warn { background: var(--warn-bg); color: var(--warn); }
 .badge.changed { background: var(--accent-bg); color: var(--accent); }
-.badge.done { background: var(--pass-bg); color: var(--pass); }
-.badge.inprogress { background: var(--warn-bg); color: var(--warn); }
-.badge.planned { background: var(--line-soft); color: var(--muted); }
 .badge.failbadge { background: var(--fail-bg); color: var(--fail); }
 .ok { color: var(--pass); font-weight: 600; }
 .bad { color: var(--fail); font-weight: 600; }
+.p256mark { color: var(--ink-soft); }
+.p256icon { width: 12px; height: 12px; color: var(--fail); vertical-align: -1px; margin-left: .25rem; }
+.p256mark .srcicon { width: 12px; height: 12px; margin-left: .25rem; vertical-align: -1px; display: inline-block; }
 .half { color: var(--warn); font-weight: 600; }
 .notyet { color: var(--muted); }
 
@@ -272,7 +275,7 @@ tbody tr:last-child td { border-bottom: 0; }
 .sitechip.pq { border-color: color-mix(in srgb, var(--pass) 45%, transparent); }
 
 /* timeline */
-ul.timeline { list-style: none; padding: 0; margin: 0; }
+.timeline { list-style: none; padding: 0; margin: 0; }
 .timeline .entry { border-bottom: 1px solid var(--line-soft); padding: .95rem 0; }
 .timeline .entry:last-child { border-bottom: 0; }
 .entry-head { display: flex; flex-wrap: wrap; gap: .5rem; align-items: baseline; }
@@ -285,26 +288,25 @@ ul.timeline { list-style: none; padding: 0; margin: 0; }
 .announcements .entry-head { margin-top: .1rem; }
 .announcements .entry-head strong { font-weight: 500; font-size: .85rem; color: var(--ink-soft); }
 section.roadmap h2, section.announcements h2 { text-align: center; }
-section.roadmap ul.timeline, .announcements ul.timeline { max-width: 70ch; margin: 0 auto; }
+section.roadmap .timeline, .announcements .timeline { max-width: 70ch; margin: 0 auto; }
 
-/* roadmap milestone line */
-.mstones { display: flex; list-style: none; margin: .3rem 0 1.3rem; padding: 0; }
-.mstones li { flex: 1; position: relative; padding-top: .1rem; }
-.mstones li::before {
-  content: ""; position: absolute; top: 7px; left: -50%; width: 100%;
-  height: 1px; background: var(--line);
+/* roadmap entries: one rail of status dots down the left edge, text beside each */
+section.roadmap .gridkey { text-align: center; margin-bottom: 1.15rem; }
+.milestones .entry { position: relative; padding-left: 1.5rem; }
+.milestones .entry::before {
+  content: ""; position: absolute; top: 0; left: 5px; width: 1px; height: 100%;
+  background: var(--line);
 }
-.mstones li:first-child::before { display: none; }
-.mstones .dot {
-  position: relative; z-index: 1; display: block;
-  width: 11px; height: 11px; margin: 0 auto .3rem; border-radius: 50%;
+.milestones .entry:first-child::before { top: 1.4rem; height: calc(100% - 1.4rem); }
+.milestones .entry:last-child::before { height: 1.4rem; }
+.milestones .dot {
+  position: absolute; z-index: 1; left: 0; top: 1.4rem;
+  width: 11px; height: 11px; border-radius: 50%;
   background: var(--muted);
 }
-.mstones li.done .dot { background: var(--pass); }
-.mstones li.inprogress .dot { background: var(--warn); }
-.mstones li.planned .dot { background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--muted); }
-.myear { display: block; text-align: center; font: 600 .72rem/1.4 var(--mono); color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-.mlabel { display: block; text-align: center; font-size: .7rem; line-height: 1.35; color: var(--muted); }
+.milestones .entry.done .dot { background: var(--pass); }
+.milestones .entry.inprogress .dot { background: var(--warn); }
+.milestones .entry.planned .dot { background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--muted); }
 
 footer {
   max-width: 74rem; margin: 0 auto; padding: .8rem 1.4rem 2.6rem;
@@ -341,15 +343,6 @@ footer a { font-family: var(--mono); line-height: 1.4; }
   .root-name a { font-size: .95rem; }
   .bline { display: flex; flex-wrap: wrap; column-gap: 1rem; }
   .bid { min-width: 7rem; }
-  /* milestone line becomes a vertical rail: dots on a left spine */
-  .mstones { flex-direction: column; }
-  .mstones li { padding: 0 0 1.1rem 1.5rem; }
-  .mstones li:last-child { padding-bottom: 0; }
-  .mstones li::before { top: 0; left: 5px; width: 1px; height: 100%; }
-  .mstones li:first-child::before { display: block; top: 11px; height: calc(100% - 11px); }
-  .mstones li:last-child::before { height: 11px; }
-  .mstones .dot { position: absolute; left: 0; top: .3rem; margin: 0; }
-  .myear, .mlabel { text-align: left; }
 }
 
 @media (prefers-reduced-motion: reduce) {

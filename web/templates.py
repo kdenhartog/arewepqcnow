@@ -17,27 +17,20 @@ _SRC_GLYPH = ('<svg class="srcicon" viewBox="0 0 16 16" aria-hidden="true">'
               '<path d="M4.5 11.5 L11.5 4.5 M6 4.5 h5.5 v5.5" fill="none" '
               'stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>')
 
+_WARN_GLYPH = ('<svg class="p256icon" viewBox="0 0 16 16" aria-hidden="true">'
+               '<path d="M8 2 L14.2 13.4 H1.8 Z" fill="none" stroke="currentColor" '
+               'stroke-width="1.6" stroke-linejoin="round"/>'
+               '<path d="M8 5.6 V9.4" stroke="currentColor" stroke-width="1.6" '
+               'stroke-linecap="round"/>'
+               '<circle cx="8" cy="11.9" r="1" fill="currentColor"/></svg>')
 
-def _host(url) -> str:
-    import urllib.parse
-    try:
-        return urllib.parse.urlsplit(str(url)).netloc.lower().removeprefix("www.")
-    except Exception:
-        return ""
 
-
-def _src_link(url, date, icons=None) -> str:
-    """Corner citation: the build-fetched favicon when available, drawn glyph otherwise."""
+def _src_link(url, date) -> str:
+    """Corner citation: drawn arrow glyph linking the primary source."""
     if not url:
         return ""
-    host = _host(url)
-    if icons and host in icons:
-        icon = (f'<img class="srcicon" src="img/{_html.escape(icons[host], quote=True)}" '
-                f'alt="" width="16" height="16">')
-    else:
-        icon = _SRC_GLYPH
     return (f'<a class="srclink" href="{_html.escape(str(url), quote=True)}" '
-            f'title="source {_html.escape(str(date or ""))}">{icon}</a>')
+            f'title="source {_html.escape(str(date or ""))}">{_SRC_GLYPH}</a>')
 
 
 def base(title: str, body: str, home: bool = False,
@@ -78,7 +71,7 @@ _BROWSERS_PLAIN = {
 }
 
 
-def _browsers_section(browsers: list, icons=None) -> str:
+def _browsers_section(browsers: list) -> str:
     cards = []
     for b in browsers:
         kem = '<span class="half">✓ connections only</span>' if b.get("kem_ok") \
@@ -89,7 +82,7 @@ def _browsers_section(browsers: list, icons=None) -> str:
         state_cls = {"pilot": "warn", "no": "notyet"}.get(state, "")
         bcert_cls = f"bcert {state_cls}" if state_cls else "bcert"
         certs = (f'<span class="{bcert_cls}" title="{certs_full}">{_html.escape(shown)}</span>')
-        cite = _src_link(b.get("citation_url"), b.get("citation_date"), icons)
+        cite = _src_link(b.get("citation_url"), b.get("citation_date"))
         cards.append(f"""<div class="bline">
 <div class="bid"><span class="bname">{_html.escape(b["browser"])}</span>{cite}</div>
 <div class="bkem">{kem}</div>
@@ -106,7 +99,7 @@ and where it stands on quantum-safe certificates.</p>
 </section>"""
 
 
-def index_page(latest: dict, icons=None) -> str:
+def index_page(latest: dict) -> str:
     s = latest["summary"]
     tested, pq = s["tested"], s["pq_anchored"]
     sites = latest.get("sites") or []
@@ -115,6 +108,7 @@ def index_page(latest: dict, icons=None) -> str:
     status_by_cn = {e["root_cn"]: e for e in latest.get("root_status") or []}
     any_pq = any(is_pq_signature(t["sigalg"]) for t in top_roots)
     pq_head = '<th>PQ-signed?</th>' if any_pq else ""
+    any_p256 = any(t.get("p256") for t in top_roots)
 
     # hero: two dominant numbers with in-place definitions, then the takeaway
     pk_pct = round(pk / tested * 100) if tested else 0
@@ -195,7 +189,7 @@ def index_page(latest: dict, icons=None) -> str:
         if st and st.get("eta"):
             eta_year = _html.escape(str(st["eta"]).split(" (")[0])
             year = f'<span title="{eta_full}">{eta_year}</span>' if eta_full else eta_year
-            eta = f'{year} {_src_link(st.get("citation_url"), st.get("citation_date"), icons)}'.rstrip()
+            eta = f'{year} {_src_link(st.get("citation_url"), st.get("citation_date"))}'.rstrip()
         elif st:
             eta = '<span class="unclear" title="no public commitment">Unclear</span>'
         else:
@@ -205,12 +199,34 @@ def index_page(latest: dict, icons=None) -> str:
             pq_mark = ('<td data-label="PQ-signed?">' +
                        ('<span class="ok">✓</span>' if is_pq_signature(t["sigalg"])
                         else '<span class="bad">✗</span>') + '</td>')
+        p256_date = ""
+        if t.get("p256"):
+            # Chrome's P-256 sunset supersedes any quantum migration ETA here
+            p256_date = (f'<a class="p256mark" '
+                         f'href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" '
+                         f'title="Every observed chain behind this root uses an ECDSA P-256 CA key, '
+                         f'which Chrome stops trusting on March 15, 2027">'
+                         f'{_WARN_GLYPH} Deprecated 03/15/2027 {_SRC_GLYPH}</a>')
+            eta = p256_date
         rows.append(f"""<tr>
 <td class="root-name"><a href="{cn_url}">{_html.escape(root_name)}</a></td>
 <td class="count" data-label="Sites">{t["sites"]}</td>
 {pq_mark}
 <td class="eta-cell" data-label="Quantum-safe plans">{eta}</td>
 </tr>""")
+
+    p256_note = ""
+    if any_p256:
+        p256_note = (f'<br>{_WARN_GLYPH} Deprecated 03/15/2027: every observed chain '
+                     f'behind this root uses an ECDSA P-256 CA key, which Chrome '
+                     f'stops trusting that day'
+                     f' {_src_link("https://blog.google/security/keeping-https-connections-safe-in-chrome/", "2026-12-03")}')
+
+    p256_sitenote = ""
+    if any(r.get("ca_p256") for r in latest.get("sites") or []):
+        p256_sitenote = (f'<br>{_WARN_GLYPH} chain uses an ECDSA P-256 CA key: '
+                         f'Chrome interstitial after March 15, 2027'
+                         f' {_src_link("https://blog.google/security/keeping-https-connections-safe-in-chrome/", "2026-12-03")}')
 
     # folded per-root site mapping (developer detail)
     by_root: dict[str, tuple[str, list]] = {}
@@ -229,9 +245,16 @@ def index_page(latest: dict, icons=None) -> str:
             row = next(r for r in latest["sites"] if r["domain"] == d)
             cls = "sitechip pq" if row.get("pq_kem") else "sitechip"
             mark = ' <span class="ok">✓</span>' if row.get("pq_kem") else ""
-            tip = (f' title="post-quantum handshake: {_html.escape(str(row.get("kem") or "ML-KEM hybrid"), quote=True)}"'
-                   if row.get("pq_kem") else "")
-            chips.append(f'<span class="{cls}"{tip}>{_html.escape(d)}{mark}</span>')
+            tips = []
+            if row.get("pq_kem"):
+                tips.append(f'post-quantum handshake: '
+                            f'{_html.escape(str(row.get("kem") or "ML-KEM hybrid"), quote=True)}')
+            if row.get("ca_p256"):
+                tips.append("chain uses an ECDSA P-256 CA key: Chrome interstitial "
+                            "after March 15, 2027")
+            tip = f' title="{_html.escape("; ".join(tips), quote=True)}"' if tips else ""
+            warn = _WARN_GLYPH if row.get("ca_p256") else ""
+            chips.append(f'<span class="{cls}"{tip}>{_html.escape(d)}{mark}{warn}</span>')
         groups.append(f'<div class="sgroup"><b>{_html.escape(name)}</b>'
                       f'<span class="sgcount">{len(sites)}</span>{" ".join(chips)}</div>')
     kem_note = f', {pq_kem_count} quantum-safe connections' if pq_kem_count else ""
@@ -239,7 +262,7 @@ def index_page(latest: dict, icons=None) -> str:
 <details class="sitedrop card" open>
 <summary>Sites behind each certificate <span class="chip-count">{tested} sites, {len(by_root)} roots{kem_note}</span></summary>
 <p class="note">&#10003; means the site used a quantum-safe connection during
-the audit. Its certificate is still traditional.</p>
+the audit. Its certificate is still traditional.{p256_sitenote}</p>
 <div class="site-groups">
 {''.join(groups)}
 </div>
@@ -247,7 +270,7 @@ the audit. Its certificate is still traditional.</p>
 audit trail ship in the repo's data files.</p>
 </details>"""
 
-    browsers_section = _browsers_section(latest.get("browsers") or [], icons) \
+    browsers_section = _browsers_section(latest.get("browsers") or []) \
         if latest.get("browsers") else ""
 
     verdict = ("Connections: yes, since 2024. Certificates: no; browsers do not "
@@ -275,7 +298,7 @@ audit trail ship in the repo's data files.</p>
 </table>
 </div>
 <p class="note">{s["distinct_roots"]} distinct roots behind the {tested} sites.
-"Unclear" means no public plan to switch has been announced.</p>
+"Unclear" means no public plan to switch has been announced.{p256_note}</p>
 </section>
 {sitedrop}"""
     return base(SITE, body, home=True,
@@ -285,35 +308,33 @@ audit trail ship in the repo's data files.</p>
 _ROADMAP_BADGES = {"done": "done", "in progress": "inprogress", "planned": "planned"}
 
 
-def _roadmap_section(steps: list, icons=None) -> str:
+def _roadmap_section(steps: list) -> str:
     esc = lambda v, quote=False: _html.escape(str(v), quote=quote)
-    dots = []
     rows = []
     for st in steps:
         cls = _ROADMAP_BADGES.get(str(st.get("status", "")).lower(), "planned")
-        dots.append(f"""<li class="{cls}"><span class="dot"></span>
-<span class="myear">{esc(st.get("date", ""))}</span>
-<span class="mlabel">{esc(st.get("short") or st.get("title", ""))}</span></li>""")
-        cite = _src_link(st.get("url"), st.get("citation_date"), icons)
-        rows.append(f"""<li class="entry">
+        cite = _src_link(st.get("url"), st.get("citation_date"))
+        rows.append(f"""<li class="entry {cls}">
+<span class="dot"></span>
 <div class="entry-head"><span class="date">{esc(st.get("date", ""))}</span>
-<strong>{esc(st.get("title", ""))}</strong>
-<span class="badge {cls}">{esc(st.get("status", ""))}</span>{cite}</div>
+<strong>{esc(st.get("title", ""))}</strong>{cite}</div>
 <p>{esc(st.get("summary", ""))}</p>
 </li>""")
+    key = ('<p class="gridkey">each dot is one step: '
+           '<span class="keydot done"></span> done, '
+           '<span class="keydot inprogress"></span> in progress, '
+           '<span class="keydot planned"></span> planned</p>')
     return f"""
 <section class="card roadmap">
 <h2>Steps in progress</h2>
-<ol class="mstones">
-{''.join(dots)}
-</ol>
-<ul class="timeline">
+{key}
+<ol class="timeline milestones">
 {''.join(rows)}
-</ul>
+</ol>
 </section>"""
 
 
-def timeline_page(entries: list, roadmap: list | None = None, icons=None) -> str:
+def timeline_page(entries: list, roadmap: list | None = None) -> str:
     entries = sorted(entries, key=lambda e: e.get("date", ""), reverse=True)
     rows = []
     for e in entries:
@@ -327,7 +348,7 @@ def timeline_page(entries: list, roadmap: list | None = None, icons=None) -> str
 <span class="strength">{esc(e.get("claim_strength", ""))}</span>{badges}</div>
 <p>{esc(e.get("summary", ""))}</p>
 </li>""")
-    roadmap_html = _roadmap_section(roadmap, icons) if roadmap else ""
+    roadmap_html = _roadmap_section(roadmap) if roadmap else ""
     body = f"""
 <section class="headline"><h1>Announcements &amp; timeline</h1>
 <p class="lead">Attacks on today's cryptography are why this page exists. The
