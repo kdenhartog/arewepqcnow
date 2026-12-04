@@ -44,6 +44,17 @@
   "last_reviewed": "2026-12-03"
  },
  {
+  "date": "2027-03",
+  "org": "Chrome",
+  "status": "planned",
+  "short": "P-256 sunset",
+  "title": "Chrome stops trusting ECDSA P-256 CA keys",
+  "summary": "From March 15, 2027 Chrome will not trust certificates that chain to an ECDSA P-256 CA key and will show a full-page interstitial to sites still using one; affected sites need a replacement certificate issued by a CA that does not use a P-256 key, ideally one that is CNSA 1.0 compliant. Chrome has notified all CAs using impacted keys.",
+  "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+  "citation_date": "2026-12-03",
+  "last_reviewed": "2026-12-04"
+ },
+ {
   "date": "2027",
   "org": "Chrome",
   "status": "planned",

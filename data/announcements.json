@@ -78,5 +78,15 @@
   "summary": "Mozilla is accelerating its post-quantum deployment timeline following the NSA's immediate-transition advisory. Post-quantum authentication support landed in Firefox last month, usable with private certificate infrastructures, and 52% of Firefox TLS handshakes are already post-quantum protected. Mozilla calls Merkle Tree certificates the right path forward for post-quantum authentication on the web, with its authentication roadmap due in coming weeks.",
   "changed": false,
   "last_reviewed": "2026-12-04"
+ },
+ {
+  "date": "2026-12-03",
+  "org": "Google / Chrome",
+  "claim_strength": "official blog",
+  "title": "Keeping HTTPS Connections Safe in Chrome",
+  "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+  "summary": "As of March 15, 2027, Chrome will stop trusting CA keys that use ECDSA P-256 (secp256r1): sites whose certificates chain to a P-256 CA will need a new certificate issued by a CA that does not use an ECDSA P-256 key, ideally one that is CNSA 1.0 compliant, or visitors will meet a full-page interstitial. Chrome also urges site operators to move their server keys off ECDSA P-256 and adopt hybrid ML-KEM key agreement (X25519MLKEM768), and reiterates that Merkle Tree certificate support arrives very early next year with interop testing underway and most other major browsers on board.",
+  "changed": false,
+  "last_reviewed": "2026-12-04"
  }
 ]
