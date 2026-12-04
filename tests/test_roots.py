@@ -53,3 +53,27 @@ def test_bundle_entries_carry_ski_and_find_root_matches_by_keyid():
     ski2 = _ski_of(_blocks()[2])
     hit = find_root([], bundle, keyid_candidates=[ski2])
     assert hit == bundle[normalize_dn(_x509(_blocks()[2], "-subject").removeprefix("subject=").strip())]
+
+
+def _self_signed_p256_pem():
+    import tempfile
+    key = subprocess.run(["openssl", "ecparam", "-name", "prime256v1", "-genkey"],
+                         capture_output=True, check=True).stdout
+    with tempfile.NamedTemporaryFile(suffix=".pem") as kf:
+        kf.write(key)
+        kf.flush()
+        out = subprocess.run(
+            ["openssl", "req", "-new", "-x509", "-key", kf.name,
+             "-subj", "/CN=Test P256 Root/O=Curve Test", "-days", "1"],
+            capture_output=True, check=True)
+    return out.stdout.decode()
+
+
+def test_bundle_entries_carry_curve_and_flag_p256():
+    # fixture holds two ECDSA P-384 roots and one RSA root: no P-256
+    bundle = parse_bundle(open(FIXTURE).read())
+    assert {e["curve"] for e in bundle.values()} == {"P-384", None}
+    assert not any(e["p256"] for e in bundle.values())
+    p256 = parse_bundle(_self_signed_p256_pem())
+    entry = next(iter(p256.values()))
+    assert entry["curve"] == "P-256" and entry["p256"] is True

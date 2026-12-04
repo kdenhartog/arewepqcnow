@@ -14,9 +14,12 @@ def test_run_audit_summary_and_rows():
     assert s["unverified_anchors"] == ["mystery.example"]
     assert s["distinct_roots"] == 1
     assert s["top_roots"][0]["sites"] == 1
+    assert s["top_roots"][0]["p256"] is True  # fake chain carries a P-256 CA cert
     rows = {r["domain"]: r for r in result["sites"]}
     assert rows["ok.example"]["ct_url"] == "https://crt.sh/?q=" + "a" * 64
     assert rows["ok.example"]["pq"] is False
+    assert rows["ok.example"]["ca_p256"] is True
+    assert rows["mystery.example"]["ca_p256"] is False
     assert rows["mystery.example"]["unverified"] is True
     assert "Mystery Root" in rows["mystery.example"]["issuer_dn"]
     assert "as_of" in result and result["source"]["name"]

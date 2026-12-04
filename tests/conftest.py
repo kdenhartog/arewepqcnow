@@ -23,7 +23,11 @@ def fake_captures():
         if host == "ok.example":
             return {"host": host, "status": "ok", "chain_len": 3,
                     "leaf_sha256": "a" * 64, "leaf_issuer_dn": _known_issuer_dn(),
-                    "last_subject_dn": "CN = Mid", "last_issuer_dn": _known_issuer_dn()}
+                    "last_subject_dn": "CN = Mid", "last_issuer_dn": _known_issuer_dn(),
+                    "certs": [
+                        {"subject": None, "aki": None, "curve": "P-384"},
+                        {"subject": None, "aki": None, "curve": "P-256"},
+                    ]}
         if host == "mystery.example":
             return {"host": host, "status": "ok", "chain_len": 2,
                     "leaf_sha256": "b" * 64, "leaf_issuer_dn": "CN = Mystery Root, O = Unknown Org",

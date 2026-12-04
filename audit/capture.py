@@ -3,6 +3,8 @@
 import re
 import subprocess
 
+from .roots import curve_of
+
 _PEM_RE = re.compile(r"-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----", re.S)
 
 
@@ -33,6 +35,7 @@ def parse_chain(raw: str) -> dict | None:
         certs.append({
             "subject": m_subj.group(1).strip() if m_subj else None,
             "aki": m_aki.group(1).replace(":", "").lower() if m_aki else None,
+            "curve": curve_of(out),
         })
 
     last = subprocess.run(

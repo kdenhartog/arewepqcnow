@@ -93,6 +93,7 @@ def run_audit(domains: list[str], ownership: list, bundle: dict,
 
     sites, untestable, unverified = [], [], []
     root_counter: dict[tuple, int] = {}
+    root_p256_hits: dict[tuple, int] = {}
     for cap in captures:
         host = cap["host"]
         if cap.get("status") != "ok":
@@ -103,12 +104,15 @@ def run_audit(domains: list[str], ownership: list, bundle: dict,
         row = {
             "domain": host,
             "org": None,
-            "root_cn": None, "root_org": None, "root_sigalg": None,
+            "root_cn": None, "root_org": None, "root_sigalg": None, "ca_p256": False,
             "pq": False, "kem": kem or None, "pq_kem": "MLKEM" in kem.upper(),
             "ct_url": f"https://crt.sh/?q={leaf_fp}" if leaf_fp else None,
         }
         from .domains import org_for
         row["org"] = org_for(host, ownership)
+        # Chrome stops trusting ECDSA P-256 CA keys on 2027-03-15; its check is
+        # chain-wide: every served cert after the leaf is a CA certificate.
+        chain_ca_p256 = any(c.get("curve") == "P-256" for c in (cap.get("certs") or [])[1:])
         # Browser-accurate walk: stop at the first served certificate that is a
         # trust anchor (subject DN in bundle), else chase its AKI to a root SKI.
         root = None
@@ -125,17 +129,23 @@ def run_audit(domains: list[str], ownership: list, bundle: dict,
                 keyid_candidates=[cap.get("last_aki") or "", cap.get("leaf_aki") or ""],
             )
         if root:
+            ca_p256 = bool(root.get("p256")) or chain_ca_p256
             row.update(root_cn=root["cn"], root_org=root["org"], root_sigalg=root["sigalg"],
-                       pq=is_pq_signature(root["sigalg"]))
+                       pq=is_pq_signature(root["sigalg"]), ca_p256=ca_p256)
             key = (root["cn"], root["org"], root["sigalg"])
             root_counter[key] = root_counter.get(key, 0) + 1
+            if ca_p256:
+                root_p256_hits[key] = root_p256_hits.get(key, 0) + 1
         else:
             row.update(unverified=True,
-                       issuer_dn=cap.get("leaf_issuer_dn") or cap.get("last_issuer_dn") or "?")
+                       issuer_dn=cap.get("leaf_issuer_dn") or cap.get("last_issuer_dn") or "?",
+                       ca_p256=chain_ca_p256)
             unverified.append(host)
         sites.append(row)
 
-    top_roots = [{"cn": k[0], "org": k[1], "sigalg": k[2], "sites": v}
+    # A root row carries the P-256 sunset marker only when every observed chain
+    # behind it is affected; per-site chips carry the partial cases.
+    top_roots = [{"cn": k[0], "org": k[1], "sigalg": k[2], "p256": root_p256_hits.get(k, 0) == v, "sites": v}
                  for k, v in sorted(root_counter.items(), key=lambda kv: -kv[1])]
     return {
         "as_of": _as_of(),
