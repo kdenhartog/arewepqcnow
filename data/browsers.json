@@ -19,11 +19,11 @@
   "tls": "Apple CoreTLS",
   "kem": "ML-KEM hybrid on by default",
   "kem_ok": true,
-  "certs": "no PQ root acceptance yet",
+  "certs": "no PQ root acceptance yet; stack advertises no PQ signature schemes",
   "certs_state": "no",
-  "citation_url": "",
+  "citation_url": "https://support.apple.com/en-us/122756",
   "citation_date": "",
-  "last_reviewed": "2026-12-03"
+  "last_reviewed": "2026-12-04"
  },
  {
   "browser": "Edge",
@@ -45,11 +45,11 @@
   "tls": "NSS",
   "kem": "ML-KEM hybrid on by default",
   "kem_ok": true,
-  "certs": "no PQ roots accepted yet",
-  "certs_state": "no",
-  "citation_url": "",
-  "citation_date": "",
-  "last_reviewed": "2026-12-03"
+  "certs": "PQ cert auth testing landed (private PKI); backs Merkle Tree certs; no PQ roots accepted yet",
+  "certs_state": "pilot",
+  "citation_url": "https://blog.mozilla.org/en/mozilla/post-quantum-transition/",
+  "citation_date": "2026-12-03",
+  "last_reviewed": "2026-12-04"
  },
  {
   "browser": "Samsung Internet",
