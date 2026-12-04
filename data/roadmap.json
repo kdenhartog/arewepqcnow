@@ -66,12 +66,23 @@
   "last_reviewed": "2026-12-04"
  },
  {
-  "date": "—",
-  "org": "Mozilla, Apple",
+  "date": "\u2014",
+  "org": "Mozilla",
   "status": "planned",
-  "short": "Firefox & Safari unannounced",
-  "title": "Firefox and Safari have announced no root plans",
-  "summary": "Neither Mozilla's nor Apple's root programs accept post-quantum roots yet, and neither maker has said when they will. Between them and Chromium, nearly every browser in use is covered — but only Chrome has a date.",
+  "short": "Firefox testing",
+  "title": "Firefox has PQ certificate testing; root program still closed",
+  "summary": "Mozilla's root program does not accept post-quantum roots yet. Firefox has landed post-quantum certificate verification for testing with private PKIs, endorses Merkle Tree certificates as the path forward, and promises its full authentication roadmap in coming weeks.",
+  "url": "https://blog.mozilla.org/en/mozilla/post-quantum-transition/",
+  "citation_date": "2026-12-03",
+  "last_reviewed": "2026-12-04"
+ },
+ {
+  "date": "\u2014",
+  "org": "Apple",
+  "status": "planned",
+  "short": "Apple silent",
+  "title": "Apple: no PQ roots, no announcement",
+  "summary": "Apple's root program does not accept post-quantum roots and Apple has said nothing about when it will. Its published post-quantum guidance covers key exchange only; the system TLS stack advertises no post-quantum signature schemes, so PQ certificates cannot be verified yet.",
   "url": "",
   "citation_date": "",
   "last_reviewed": "2026-12-04"
@@ -99,7 +110,7 @@
   "last_reviewed": "2026-12-04"
  },
  {
-  "date": "—",
+  "date": "\u2014",
   "org": "Certificate authorities",
   "status": "planned",
   "short": "Most CAs silent",

@@ -68,5 +68,15 @@
   "summary": "Cloudflare accelerated its fully post-quantum target from 2029 to 2027, citing AI-accelerated research on cryptography and a joint NSA, CISA and ONCD statement. 73% of browser connections to its network already use post-quantum encryption; it plans to issue its first Merkle Tree certificates in early 2027 and launch a post-quantum certificate authority next year.",
   "changed": false,
   "last_reviewed": "2026-12-04"
+ },
+ {
+  "date": "2026-12-03",
+  "org": "Mozilla / Firefox",
+  "claim_strength": "official blog",
+  "title": "Accelerating Mozilla's post-quantum cryptography transition",
+  "url": "https://blog.mozilla.org/en/mozilla/post-quantum-transition/",
+  "summary": "Mozilla is accelerating its post-quantum deployment timeline following the NSA's immediate-transition advisory. Post-quantum authentication support landed in Firefox last month, usable with private certificate infrastructures, and 52% of Firefox TLS handshakes are already post-quantum protected. Mozilla calls Merkle Tree certificates the right path forward for post-quantum authentication on the web, with its authentication roadmap due in coming weeks.",
+  "changed": false,
+  "last_reviewed": "2026-12-04"
  }
 ]
