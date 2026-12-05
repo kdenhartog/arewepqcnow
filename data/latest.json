@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-04T13:48:09+00:00",
+ "as_of": "2026-12-05T12:11:47+00:00",
  "source": {
   "name": "SimilarWeb + Cloudflare Radar",
   "url": "https://www.similarweb.com/top-websites/"
@@ -9,14 +9,14 @@
   "pq_anchored": 0,
   "untestable": [],
   "unverified_anchors": [],
-  "distinct_roots": 16,
+  "distinct_roots": 15,
   "top_roots": [
    {
     "cn": "DigiCert Global Root G2",
     "org": "DigiCert Inc",
     "sigalg": "sha256WithRSAEncryption",
     "p256": false,
-    "sites": 13
+    "sites": 14
    },
    {
     "cn": "GTS Root R4",
@@ -89,13 +89,6 @@
     "sites": 1
    },
    {
-    "cn": "GlobalSign",
-    "org": "GlobalSign",
-    "sigalg": "sha256WithRSAEncryption",
-    "p256": false,
-    "sites": 1
-   },
-   {
     "cn": "GlobalSign Root R46",
     "org": "GlobalSign nv-sa",
     "sigalg": "sha384WithRSAEncryption",
@@ -148,7 +141,7 @@
    "pq": false,
    "kem": "X25519MLKEM768",
    "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=610069d7ca2714dc306bdc99ad14904a83d78f07080ccab7e0144a3af3851858"
+   "ct_url": "https://crt.sh/?q=86e053aeab0bb4fcdc709e5128a03156889e65dcb8e2731f79b55da103957d67"
   },
   {
    "domain": "chatgpt.com",
@@ -261,14 +254,14 @@
   {
    "domain": "baidu.com",
    "org": "Baidu",
-   "root_cn": "GlobalSign",
-   "root_org": "GlobalSign",
+   "root_cn": "DigiCert Global Root G2",
+   "root_org": "DigiCert Inc",
    "root_sigalg": "sha256WithRSAEncryption",
    "ca_p256": false,
    "pq": false,
    "kem": null,
    "pq_kem": false,
-   "ct_url": "https://crt.sh/?q=ca5688c552685190e98b94c40e94f842ee7fda39b08846fbd4d7e2ed7211b4f2"
+   "ct_url": "https://crt.sh/?q=fce74ef996f73ff8952acaf9adb36bb2ca4d957c872730c8e6af051cee54448e"
   },
   {
    "domain": "pinterest.com",
@@ -676,7 +669,7 @@
    "pq": false,
    "kem": "X25519MLKEM768",
    "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=e3a76d9a101d58402db820495409ce453b57122ce4773383892dc0608647fde7"
+   "ct_url": "https://crt.sh/?q=0797431c81a265caef3d6d8d430a9b140eabea3ef9eb37066c7344c441f0a123"
   },
   {
    "domain": "hp.com",
@@ -703,18 +696,6 @@
    "ct_url": "https://crt.sh/?q=fa0ca6fac346a3dcd8aac5c46e1606b063676b1757d20a30e952adb856bd192d"
   },
   {
-   "domain": "ebay.com",
-   "org": null,
-   "root_cn": "Sectigo Public Server Authentication Root R46",
-   "root_org": "Sectigo Limited",
-   "root_sigalg": "sha384WithRSAEncryption",
-   "ca_p256": false,
-   "pq": false,
-   "kem": "X25519MLKEM768",
-   "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=65ad10936abdd051acb1332e38f364d60eeb2eab32e2b68b9368c044b68749fa"
-  },
-  {
    "domain": "zendesk.com",
    "org": null,
    "root_cn": "ISRG Root X2",
@@ -725,6 +706,18 @@
    "kem": "X25519MLKEM768",
    "pq_kem": true,
    "ct_url": "https://crt.sh/?q=7e29be66cf4ee404dfd03176e3381f5b96be135e42536d96e75a56848e6297ad"
+  },
+  {
+   "domain": "ebay.com",
+   "org": null,
+   "root_cn": "Sectigo Public Server Authentication Root R46",
+   "root_org": "Sectigo Limited",
+   "root_sigalg": "sha384WithRSAEncryption",
+   "ca_p256": false,
+   "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
+   "ct_url": "https://crt.sh/?q=65ad10936abdd051acb1332e38f364d60eeb2eab32e2b68b9368c044b68749fa"
   }
  ]
 }
