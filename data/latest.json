@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-06T12:08:39+00:00",
+ "as_of": "2026-12-07T13:45:24+00:00",
  "source": {
   "name": "SimilarWeb + Cloudflare Radar",
   "url": "https://www.similarweb.com/top-websites/"
@@ -148,7 +148,7 @@
    "pq": false,
    "kem": "X25519MLKEM768",
    "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=4a2b1aadcf986bf1476fa71263dc3eed34483b9f42c900a0ae91dc31c133008f"
+   "ct_url": "https://crt.sh/?q=ceb54da7e08154a3aa0c4f20a70061d1ec65d7dfeebec127887d0bcec6b62883"
   },
   {
    "domain": "chatgpt.com",
@@ -568,7 +568,7 @@
    "pq": false,
    "kem": "X25519MLKEM768",
    "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=5b63ca3373886cc026e002c1c51634059e5b4a5b812331f312ecfe579d8e059d"
+   "ct_url": "https://crt.sh/?q=a6554db1ea621b1df23fa26f1bcade9e66058ac790d574c532e1b61ace76ff48"
   },
   {
    "domain": "oracle.com",
@@ -691,18 +691,6 @@
    "ct_url": "https://crt.sh/?q=7e29be66cf4ee404dfd03176e3381f5b96be135e42536d96e75a56848e6297ad"
   },
   {
-   "domain": "hubspot.com",
-   "org": null,
-   "root_cn": "GTS Root R4",
-   "root_org": "Google Trust Services LLC",
-   "root_sigalg": "ecdsa-with-SHA384",
-   "ca_p256": true,
-   "pq": false,
-   "kem": "X25519MLKEM768",
-   "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=fa0ca6fac346a3dcd8aac5c46e1606b063676b1757d20a30e952adb856bd192d"
-  },
-  {
    "domain": "hp.com",
    "org": null,
    "root_cn": "DigiCert Global Root G2",
@@ -713,6 +701,18 @@
    "kem": "X25519MLKEM768",
    "pq_kem": true,
    "ct_url": "https://crt.sh/?q=937eb5ec16ed56192b1a1e74353abf7082aee9dbebd1b611b3f0c3bcf7d591ca"
+  },
+  {
+   "domain": "hubspot.com",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "ca_p256": true,
+   "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
+   "ct_url": "https://crt.sh/?q=fa0ca6fac346a3dcd8aac5c46e1606b063676b1757d20a30e952adb856bd192d"
   },
   {
    "domain": "ebay.com",
