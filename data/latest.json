@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-08T14:37:55+00:00",
+ "as_of": "2026-12-09T16:58:09+00:00",
  "source": {
   "name": "SimilarWeb + Cloudflare Radar",
   "url": "https://www.similarweb.com/top-websites/"
@@ -148,7 +148,7 @@
    "pq": false,
    "kem": "X25519MLKEM768",
    "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=bd04e4e4979fd1de07e1459236cfbd4416269d7a0c44df3683e938ba6fa9a6d5"
+   "ct_url": "https://crt.sh/?q=2040c7397c8c4d088b929410ebed63ef14318da37482368244b29daebd7d9d19"
   },
   {
    "domain": "chatgpt.com",
@@ -218,8 +218,8 @@
    "root_sigalg": "ecdsa-with-SHA384",
    "ca_p256": false,
    "pq": false,
-   "kem": null,
-   "pq_kem": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=14a7accb60f49ba0bedc0986c99750b37d25f0151312eb9d8f1a8a3f8748426f"
   },
   {
@@ -388,7 +388,7 @@
    "pq": false,
    "kem": "X25519MLKEM768",
    "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=e86306a3a2b4001c1fd793569689b7550edb51d256f3d84b1fd05f33876dd5af"
+   "ct_url": "https://crt.sh/?q=64ed70b22585cd5255768d9ab719686cbf42fd54b64bc8294f68fb1632626907"
   },
   {
    "domain": "samsung.com",
@@ -676,7 +676,19 @@
    "pq": false,
    "kem": "X25519MLKEM768",
    "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=0797431c81a265caef3d6d8d430a9b140eabea3ef9eb37066c7344c441f0a123"
+   "ct_url": "https://crt.sh/?q=e3a76d9a101d58402db820495409ce453b57122ce4773383892dc0608647fde7"
+  },
+  {
+   "domain": "zendesk.com",
+   "org": null,
+   "root_cn": "ISRG Root X2",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "ca_p256": false,
+   "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
+   "ct_url": "https://crt.sh/?q=7e29be66cf4ee404dfd03176e3381f5b96be135e42536d96e75a56848e6297ad"
   },
   {
    "domain": "hp.com",
@@ -713,18 +725,6 @@
    "kem": "X25519MLKEM768",
    "pq_kem": true,
    "ct_url": "https://crt.sh/?q=65ad10936abdd051acb1332e38f364d60eeb2eab32e2b68b9368c044b68749fa"
-  },
-  {
-   "domain": "zendesk.com",
-   "org": null,
-   "root_cn": "ISRG Root X2",
-   "root_org": "Internet Security Research Group",
-   "root_sigalg": "ecdsa-with-SHA384",
-   "ca_p256": false,
-   "pq": false,
-   "kem": "X25519MLKEM768",
-   "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=7e29be66cf4ee404dfd03176e3381f5b96be135e42536d96e75a56848e6297ad"
   }
  ]
 }
