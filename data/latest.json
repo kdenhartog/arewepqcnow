@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-09T16:58:09+00:00",
+ "as_of": "2026-12-10T18:29:46+00:00",
  "source": {
   "name": "SimilarWeb + Cloudflare Radar",
   "url": "https://www.similarweb.com/top-websites/"
@@ -148,7 +148,7 @@
    "pq": false,
    "kem": "X25519MLKEM768",
    "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=2040c7397c8c4d088b929410ebed63ef14318da37482368244b29daebd7d9d19"
+   "ct_url": "https://crt.sh/?q=bb309207a471f8c4c55e81052cdb3309ea8c1c5b829f60a15c1d77cb96c63117"
   },
   {
    "domain": "chatgpt.com",
@@ -532,7 +532,7 @@
    "pq": false,
    "kem": "X25519MLKEM768",
    "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=d85c8120bd652625f321b787bced47701205bd8d023856b427c3f8a32fee6028"
+   "ct_url": "https://crt.sh/?q=2f982b76930de656339dc65f46b0134f5b0b3dca84b66cf18a1c2ae63fbde9e6"
   },
   {
    "domain": "spotify.com",
