@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-10T18:29:46+00:00",
+ "as_of": "2026-12-11T19:47:53+00:00",
  "source": {
   "name": "SimilarWeb + Cloudflare Radar",
   "url": "https://www.similarweb.com/top-websites/"
@@ -9,14 +9,14 @@
   "pq_anchored": 0,
   "untestable": [],
   "unverified_anchors": [],
-  "distinct_roots": 16,
+  "distinct_roots": 15,
   "top_roots": [
    {
     "cn": "DigiCert Global Root G2",
     "org": "DigiCert Inc",
     "sigalg": "sha256WithRSAEncryption",
     "p256": false,
-    "sites": 13
+    "sites": 14
    },
    {
     "cn": "GTS Root R4",
@@ -89,13 +89,6 @@
     "sites": 1
    },
    {
-    "cn": "GlobalSign",
-    "org": "GlobalSign",
-    "sigalg": "sha256WithRSAEncryption",
-    "p256": false,
-    "sites": 1
-   },
-   {
     "cn": "GlobalSign Root R46",
     "org": "GlobalSign nv-sa",
     "sigalg": "sha384WithRSAEncryption",
@@ -136,7 +129,7 @@
    "pq": false,
    "kem": "X25519MLKEM768",
    "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=2b1e9fec6eadf7a870af643f924fbb952f8cc675a93f33926c5e9b392ec574f2"
+   "ct_url": "https://crt.sh/?q=fa5211db287081697d7461aaa95f1e5b7ff8c64e9cc92a3a122b2ebfd399e515"
   },
   {
    "domain": "facebook.com",
@@ -148,7 +141,7 @@
    "pq": false,
    "kem": "X25519MLKEM768",
    "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=bb309207a471f8c4c55e81052cdb3309ea8c1c5b829f60a15c1d77cb96c63117"
+   "ct_url": "https://crt.sh/?q=f46e5342ae30efa240f2366b6c4b15afad2da9ca36d1c2761ee1520a6eb25cb2"
   },
   {
    "domain": "chatgpt.com",
@@ -220,7 +213,7 @@
    "pq": false,
    "kem": "X25519MLKEM768",
    "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=14a7accb60f49ba0bedc0986c99750b37d25f0151312eb9d8f1a8a3f8748426f"
+   "ct_url": "https://crt.sh/?q=2ea2b629b111ab2d0db42718ba2d7604ee0b5daaf820750cb5c375828cf568e1"
   },
   {
    "domain": "yahoo.co.jp",
@@ -261,14 +254,14 @@
   {
    "domain": "baidu.com",
    "org": "Baidu",
-   "root_cn": "GlobalSign",
-   "root_org": "GlobalSign",
+   "root_cn": "DigiCert Global Root G2",
+   "root_org": "DigiCert Inc",
    "root_sigalg": "sha256WithRSAEncryption",
    "ca_p256": false,
    "pq": false,
    "kem": null,
    "pq_kem": false,
-   "ct_url": "https://crt.sh/?q=ca5688c552685190e98b94c40e94f842ee7fda39b08846fbd4d7e2ed7211b4f2"
+   "ct_url": "https://crt.sh/?q=fce74ef996f73ff8952acaf9adb36bb2ca4d957c872730c8e6af051cee54448e"
   },
   {
    "domain": "pinterest.com",
@@ -424,7 +417,7 @@
    "pq": false,
    "kem": "X25519MLKEM768",
    "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=2c1a60c03c92a7fdf8f9c027ea8d00c7f50a7eaa1eca33ada7d059d2159508ba"
+   "ct_url": "https://crt.sh/?q=8ae035f63f62385a8f153d1195b587616797d81249bb99c327b3ba32f21d554c"
   },
   {
    "domain": "brave.com",
@@ -532,7 +525,7 @@
    "pq": false,
    "kem": "X25519MLKEM768",
    "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=2f982b76930de656339dc65f46b0134f5b0b3dca84b66cf18a1c2ae63fbde9e6"
+   "ct_url": "https://crt.sh/?q=44633594af7b1db036f6b38e03f12a014e0c23de303e1b597fa3e75f4df0b7c3"
   },
   {
    "domain": "spotify.com",
