@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-11T19:47:53+00:00",
+ "as_of": "2026-12-12T18:29:11+00:00",
  "source": {
   "name": "SimilarWeb + Cloudflare Radar",
   "url": "https://www.similarweb.com/top-websites/"
@@ -9,14 +9,14 @@
   "pq_anchored": 0,
   "untestable": [],
   "unverified_anchors": [],
-  "distinct_roots": 15,
+  "distinct_roots": 16,
   "top_roots": [
    {
     "cn": "DigiCert Global Root G2",
     "org": "DigiCert Inc",
     "sigalg": "sha256WithRSAEncryption",
     "p256": false,
-    "sites": 14
+    "sites": 13
    },
    {
     "cn": "GTS Root R4",
@@ -89,6 +89,13 @@
     "sites": 1
    },
    {
+    "cn": "GlobalSign",
+    "org": "GlobalSign",
+    "sigalg": "sha256WithRSAEncryption",
+    "p256": false,
+    "sites": 1
+   },
+   {
     "cn": "GlobalSign Root R46",
     "org": "GlobalSign nv-sa",
     "sigalg": "sha384WithRSAEncryption",
@@ -141,7 +148,7 @@
    "pq": false,
    "kem": "X25519MLKEM768",
    "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=f46e5342ae30efa240f2366b6c4b15afad2da9ca36d1c2761ee1520a6eb25cb2"
+   "ct_url": "https://crt.sh/?q=2f65f53b6ad79b1010d3a20f29ea026253891be2722c3e85f784281b2bc042da"
   },
   {
    "domain": "chatgpt.com",
@@ -254,14 +261,14 @@
   {
    "domain": "baidu.com",
    "org": "Baidu",
-   "root_cn": "DigiCert Global Root G2",
-   "root_org": "DigiCert Inc",
+   "root_cn": "GlobalSign",
+   "root_org": "GlobalSign",
    "root_sigalg": "sha256WithRSAEncryption",
    "ca_p256": false,
    "pq": false,
    "kem": null,
    "pq_kem": false,
-   "ct_url": "https://crt.sh/?q=fce74ef996f73ff8952acaf9adb36bb2ca4d957c872730c8e6af051cee54448e"
+   "ct_url": "https://crt.sh/?q=ca5688c552685190e98b94c40e94f842ee7fda39b08846fbd4d7e2ed7211b4f2"
   },
   {
    "domain": "pinterest.com",
@@ -669,7 +676,7 @@
    "pq": false,
    "kem": "X25519MLKEM768",
    "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=e3a76d9a101d58402db820495409ce453b57122ce4773383892dc0608647fde7"
+   "ct_url": "https://crt.sh/?q=e7b415b36a06090110c11c8be918c95adf2ac5bc1c6a2e977806b75d60bf38fe"
   },
   {
    "domain": "zendesk.com",
