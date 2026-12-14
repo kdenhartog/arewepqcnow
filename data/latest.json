@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-13T17:57:26+00:00",
+ "as_of": "2026-12-14T19:33:44+00:00",
  "source": {
   "name": "SimilarWeb + Cloudflare Radar",
   "url": "https://www.similarweb.com/top-websites/"
@@ -148,7 +148,7 @@
    "pq": false,
    "kem": "X25519MLKEM768",
    "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=2f65f53b6ad79b1010d3a20f29ea026253891be2722c3e85f784281b2bc042da"
+   "ct_url": "https://crt.sh/?q=89261dd3034c3fe0c69efe242e1ba002bd83e47c9c133397224b2d482363040c"
   },
   {
    "domain": "chatgpt.com",
