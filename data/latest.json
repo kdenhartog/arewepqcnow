@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-14T19:33:44+00:00",
+ "as_of": "2026-12-15T23:23:23+00:00",
  "source": {
   "name": "SimilarWeb + Cloudflare Radar",
   "url": "https://www.similarweb.com/top-websites/"
@@ -23,7 +23,7 @@
     "org": "Google Trust Services LLC",
     "sigalg": "ecdsa-with-SHA384",
     "p256": true,
-    "sites": 7
+    "sites": 6
    },
    {
     "cn": "ISRG Root X2",
@@ -45,6 +45,13 @@
     "sigalg": "sha256WithRSAEncryption",
     "p256": false,
     "sites": 4
+   },
+   {
+    "cn": "GTS Root R1",
+    "org": "Google Trust Services LLC",
+    "sigalg": "sha384WithRSAEncryption",
+    "p256": false,
+    "sites": 2
    },
    {
     "cn": "ISRG Root X1",
@@ -110,13 +117,6 @@
     "sites": 1
    },
    {
-    "cn": "GTS Root R1",
-    "org": "Google Trust Services LLC",
-    "sigalg": "sha384WithRSAEncryption",
-    "p256": false,
-    "sites": 1
-   },
-   {
     "cn": "DigiCert TLS RSA4096 Root G5",
     "org": "DigiCert",
     "sigalg": "sha384WithRSAEncryption",
@@ -129,14 +129,14 @@
   {
    "domain": "google.com",
    "org": "Google",
-   "root_cn": "GTS Root R4",
+   "root_cn": "GTS Root R1",
    "root_org": "Google Trust Services LLC",
-   "root_sigalg": "ecdsa-with-SHA384",
-   "ca_p256": true,
+   "root_sigalg": "sha384WithRSAEncryption",
+   "ca_p256": false,
    "pq": false,
    "kem": "X25519MLKEM768",
    "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=fa5211db287081697d7461aaa95f1e5b7ff8c64e9cc92a3a122b2ebfd399e515"
+   "ct_url": "https://crt.sh/?q=c2d6d88312a0ed3f968ab2d63ce13ee05a3b5bceab9c8c29916ab3870d14ab5d"
   },
   {
    "domain": "facebook.com",
@@ -148,7 +148,7 @@
    "pq": false,
    "kem": "X25519MLKEM768",
    "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=89261dd3034c3fe0c69efe242e1ba002bd83e47c9c133397224b2d482363040c"
+   "ct_url": "https://crt.sh/?q=53d66d5f6e77f792cd56cc82bc1f6290c70ce53ab434e4e0d8c060f8725db90d"
   },
   {
    "domain": "chatgpt.com",
@@ -638,8 +638,8 @@
    "root_sigalg": "ecdsa-with-SHA384",
    "ca_p256": false,
    "pq": false,
-   "kem": null,
-   "pq_kem": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=15948f33112bd06ef06861e03f0bf255b839a0063497bf6fcd027bc95abdbf4f"
   },
   {
