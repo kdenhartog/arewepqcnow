@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-15T23:23:23+00:00",
+ "as_of": "2026-12-16T14:33:39+00:00",
  "source": {
   "name": "SimilarWeb + Cloudflare Radar",
   "url": "https://www.similarweb.com/top-websites/"
@@ -40,23 +40,23 @@
     "sites": 4
    },
    {
+    "cn": "ISRG Root X1",
+    "org": "Internet Security Research Group",
+    "sigalg": "sha256WithRSAEncryption",
+    "p256": false,
+    "sites": 3
+   },
+   {
     "cn": "Amazon Root CA 1",
     "org": "Amazon",
     "sigalg": "sha256WithRSAEncryption",
     "p256": false,
-    "sites": 4
+    "sites": 3
    },
    {
     "cn": "GTS Root R1",
     "org": "Google Trust Services LLC",
     "sigalg": "sha384WithRSAEncryption",
-    "p256": false,
-    "sites": 2
-   },
-   {
-    "cn": "ISRG Root X1",
-    "org": "Internet Security Research Group",
-    "sigalg": "sha256WithRSAEncryption",
     "p256": false,
     "sites": 2
    },
@@ -357,14 +357,14 @@
   {
    "domain": "canva.com",
    "org": "Canva",
-   "root_cn": "Amazon Root CA 1",
-   "root_org": "Amazon",
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
    "root_sigalg": "sha256WithRSAEncryption",
    "ca_p256": false,
    "pq": false,
    "kem": "X25519MLKEM768",
    "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=3943acfa28e9630d3751082ac12591e4c12f23987e4bd2bc166d8bbfd906b6bf"
+   "ct_url": "https://crt.sh/?q=a03c1bcb67a916e9a9a8a966707b89d4580adfe300fca676d4b4c136d5c3a2e8"
   },
   {
    "domain": "globo.com",
@@ -638,8 +638,8 @@
    "root_sigalg": "ecdsa-with-SHA384",
    "ca_p256": false,
    "pq": false,
-   "kem": "X25519MLKEM768",
-   "pq_kem": true,
+   "kem": null,
+   "pq_kem": false,
    "ct_url": "https://crt.sh/?q=15948f33112bd06ef06861e03f0bf255b839a0063497bf6fcd027bc95abdbf4f"
   },
   {
@@ -679,18 +679,6 @@
    "ct_url": "https://crt.sh/?q=e7b415b36a06090110c11c8be918c95adf2ac5bc1c6a2e977806b75d60bf38fe"
   },
   {
-   "domain": "zendesk.com",
-   "org": null,
-   "root_cn": "ISRG Root X2",
-   "root_org": "Internet Security Research Group",
-   "root_sigalg": "ecdsa-with-SHA384",
-   "ca_p256": false,
-   "pq": false,
-   "kem": "X25519MLKEM768",
-   "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=7e29be66cf4ee404dfd03176e3381f5b96be135e42536d96e75a56848e6297ad"
-  },
-  {
    "domain": "hp.com",
    "org": null,
    "root_cn": "DigiCert Global Root G2",
@@ -713,6 +701,18 @@
    "kem": "X25519MLKEM768",
    "pq_kem": true,
    "ct_url": "https://crt.sh/?q=fa0ca6fac346a3dcd8aac5c46e1606b063676b1757d20a30e952adb856bd192d"
+  },
+  {
+   "domain": "zendesk.com",
+   "org": null,
+   "root_cn": "ISRG Root X2",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "ca_p256": false,
+   "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
+   "ct_url": "https://crt.sh/?q=7e29be66cf4ee404dfd03176e3381f5b96be135e42536d96e75a56848e6297ad"
   },
   {
    "domain": "ebay.com",
