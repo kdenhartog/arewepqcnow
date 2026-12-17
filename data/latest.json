@@ -1,29 +1,22 @@
 {
- "as_of": "2026-12-16T14:33:39+00:00",
+ "as_of": "2026-12-17T10:00:34+00:00",
  "source": {
-  "name": "SimilarWeb + Cloudflare Radar",
-  "url": "https://www.similarweb.com/top-websites/"
+  "name": "Cloudflare Radar",
+  "url": "https://radar.cloudflare.com/domains"
  },
  "summary": {
   "tested": 50,
   "pq_anchored": 0,
   "untestable": [],
   "unverified_anchors": [],
-  "distinct_roots": 16,
+  "distinct_roots": 14,
   "top_roots": [
    {
     "cn": "DigiCert Global Root G2",
     "org": "DigiCert Inc",
     "sigalg": "sha256WithRSAEncryption",
     "p256": false,
-    "sites": 13
-   },
-   {
-    "cn": "GTS Root R4",
-    "org": "Google Trust Services LLC",
-    "sigalg": "ecdsa-with-SHA384",
-    "p256": true,
-    "sites": 6
+    "sites": 14
    },
    {
     "cn": "ISRG Root X2",
@@ -33,30 +26,44 @@
     "sites": 6
    },
    {
-    "cn": "DigiCert Global Root G3",
-    "org": "DigiCert Inc",
+    "cn": "GTS Root R4",
+    "org": "Google Trust Services LLC",
     "sigalg": "ecdsa-with-SHA384",
-    "p256": false,
-    "sites": 4
+    "p256": true,
+    "sites": 6
    },
    {
     "cn": "ISRG Root X1",
     "org": "Internet Security Research Group",
     "sigalg": "sha256WithRSAEncryption",
     "p256": false,
-    "sites": 3
-   },
-   {
-    "cn": "Amazon Root CA 1",
-    "org": "Amazon",
-    "sigalg": "sha256WithRSAEncryption",
-    "p256": false,
-    "sites": 3
+    "sites": 5
    },
    {
     "cn": "GTS Root R1",
     "org": "Google Trust Services LLC",
     "sigalg": "sha384WithRSAEncryption",
+    "p256": false,
+    "sites": 3
+   },
+   {
+    "cn": "DigiCert Global Root G3",
+    "org": "DigiCert Inc",
+    "sigalg": "ecdsa-with-SHA384",
+    "p256": false,
+    "sites": 3
+   },
+   {
+    "cn": "Sectigo Public Server Authentication Root R46",
+    "org": "Sectigo Limited",
+    "sigalg": "sha384WithRSAEncryption",
+    "p256": false,
+    "sites": 3
+   },
+   {
+    "cn": "DigiCert TLS ECC P384 Root G5",
+    "org": "DigiCert",
+    "sigalg": "ecdsa-with-SHA384",
     "p256": false,
     "sites": 2
    },
@@ -68,30 +75,16 @@
     "sites": 2
    },
    {
-    "cn": "Go Daddy Root Certificate Authority - G2",
-    "org": "GoDaddy.com",
+    "cn": "Amazon Root CA 1",
+    "org": "Amazon",
     "sigalg": "sha256WithRSAEncryption",
     "p256": false,
     "sites": 2
    },
    {
-    "cn": "Sectigo Public Server Authentication Root R46",
-    "org": "Sectigo Limited",
-    "sigalg": "sha384WithRSAEncryption",
-    "p256": false,
-    "sites": 2
-   },
-   {
-    "cn": "DigiCert TLS ECC P384 Root G5",
+    "cn": "DigiCert TLS RSA4096 Root G5",
     "org": "DigiCert",
-    "sigalg": "ecdsa-with-SHA384",
-    "p256": false,
-    "sites": 2
-   },
-   {
-    "cn": "?",
-    "org": "SECOM Trust Systems CO.",
-    "sigalg": "sha256WithRSAEncryption",
+    "sigalg": "sha384WithRSAEncryption",
     "p256": false,
     "sites": 1
    },
@@ -110,16 +103,9 @@
     "sites": 1
    },
    {
-    "cn": "TrustAsia TLS RSA Root CA",
-    "org": "TrustAsia Technologies",
-    "sigalg": "sha384WithRSAEncryption",
-    "p256": false,
-    "sites": 1
-   },
-   {
-    "cn": "DigiCert TLS RSA4096 Root G5",
-    "org": "DigiCert",
-    "sigalg": "sha384WithRSAEncryption",
+    "cn": "IdenTrust Commercial Root CA 1",
+    "org": "IdenTrust",
+    "sigalg": "sha256WithRSAEncryption",
     "p256": false,
     "sites": 1
    }
@@ -148,22 +134,22 @@
    "pq": false,
    "kem": "X25519MLKEM768",
    "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=53d66d5f6e77f792cd56cc82bc1f6290c70ce53ab434e4e0d8c060f8725db90d"
+   "ct_url": "https://crt.sh/?q=56c9ee319dd2c6e9470c02845c6c9a40c5fde9b07c2d53402253eedaff30e7c7"
   },
   {
-   "domain": "chatgpt.com",
-   "org": "OpenAI",
-   "root_cn": "GTS Root R4",
-   "root_org": "Google Trust Services LLC",
-   "root_sigalg": "ecdsa-with-SHA384",
-   "ca_p256": true,
+   "domain": "linkedin.com",
+   "org": "Microsoft",
+   "root_cn": "DigiCert Global Root G2",
+   "root_org": "DigiCert Inc",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "ca_p256": false,
    "pq": false,
    "kem": "X25519MLKEM768",
    "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=283a2025d3dc19df716b51c7f7b921cd4dccd11dfb809590d5de0ba8d10c4880"
+   "ct_url": "https://crt.sh/?q=6e3f96967c7389c51c77a719c170dbfce4ef8366d403105a617b372d2073c741"
   },
   {
-   "domain": "x.com",
+   "domain": "twitter.com",
    "org": "X",
    "root_cn": "ISRG Root X1",
    "root_org": "Internet Security Research Group",
@@ -172,43 +158,19 @@
    "pq": false,
    "kem": "X25519MLKEM768",
    "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=5c9c80f9a55b1632ff332c77d8e3c4fca583c8d56671666b09eb8b3aa22a4f72"
+   "ct_url": "https://crt.sh/?q=abce779489ab12ec4226cb5cd2dee04962dddddd85721dfe7aa65a168772980d"
   },
   {
-   "domain": "tiktok.com",
-   "org": "ByteDance",
-   "root_cn": "DigiCert Global Root G2",
+   "domain": "apple.com",
+   "org": "Apple",
+   "root_cn": "DigiCert Global Root G3",
    "root_org": "DigiCert Inc",
-   "root_sigalg": "sha256WithRSAEncryption",
-   "ca_p256": false,
+   "root_sigalg": "ecdsa-with-SHA384",
+   "ca_p256": true,
    "pq": false,
    "kem": "X25519MLKEM768",
    "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=d0b1aa207d0415f4316acaae656a624b73d2fbe1d7311929fbe1c0028c2692fe"
-  },
-  {
-   "domain": "reddit.com",
-   "org": "Reddit",
-   "root_cn": "DigiCert Global Root G2",
-   "root_org": "DigiCert Inc",
-   "root_sigalg": "sha256WithRSAEncryption",
-   "ca_p256": false,
-   "pq": false,
-   "kem": "X25519MLKEM768",
-   "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=7a35356b270e2cf70d871018cb498e400f5c6fa8bdcb7d1c93753b10bd071a93"
-  },
-  {
-   "domain": "bing.com",
-   "org": "Microsoft",
-   "root_cn": "DigiCert Global Root G2",
-   "root_org": "DigiCert Inc",
-   "root_sigalg": "sha256WithRSAEncryption",
-   "ca_p256": false,
-   "pq": false,
-   "kem": null,
-   "pq_kem": false,
-   "ct_url": "https://crt.sh/?q=e84b10dcffb14eb2507b3d7bc4819289b767b5f9840b3493ac2bf0e6a8022277"
+   "ct_url": "https://crt.sh/?q=cda806f50c945f7ea752365f5601296b150034debb78ef808c3257d5f1f3fc0b"
   },
   {
    "domain": "wikipedia.org",
@@ -223,54 +185,6 @@
    "ct_url": "https://crt.sh/?q=2ea2b629b111ab2d0db42718ba2d7604ee0b5daaf820750cb5c375828cf568e1"
   },
   {
-   "domain": "yahoo.co.jp",
-   "org": "LY Corporation",
-   "root_cn": "?",
-   "root_org": "SECOM Trust Systems CO.",
-   "root_sigalg": "sha256WithRSAEncryption",
-   "ca_p256": false,
-   "pq": false,
-   "kem": null,
-   "pq_kem": false,
-   "ct_url": "https://crt.sh/?q=a2ead6d26bfff17aa78830188735563e4519bb0ba984feec028b934c9d9b653e"
-  },
-  {
-   "domain": "amazon.com",
-   "org": "Amazon",
-   "root_cn": "DigiCert Global Root G2",
-   "root_org": "DigiCert Inc",
-   "root_sigalg": "sha256WithRSAEncryption",
-   "ca_p256": false,
-   "pq": false,
-   "kem": null,
-   "pq_kem": false,
-   "ct_url": "https://crt.sh/?q=38e76460a4322f4fc9c07112b129e181a87a064e4600ae2880e64bcf3607ad32"
-  },
-  {
-   "domain": "yandex.ru",
-   "org": "Yandex",
-   "root_cn": "GlobalSign Root E46",
-   "root_org": "GlobalSign nv-sa",
-   "root_sigalg": "ecdsa-with-SHA384",
-   "ca_p256": false,
-   "pq": false,
-   "kem": null,
-   "pq_kem": false,
-   "ct_url": "https://crt.sh/?q=9b42ed8dd9918695f5583db9b614cd668a03d23988c989c9166d6c68b5e7cfbd"
-  },
-  {
-   "domain": "baidu.com",
-   "org": "Baidu",
-   "root_cn": "GlobalSign",
-   "root_org": "GlobalSign",
-   "root_sigalg": "sha256WithRSAEncryption",
-   "ca_p256": false,
-   "pq": false,
-   "kem": null,
-   "pq_kem": false,
-   "ct_url": "https://crt.sh/?q=ca5688c552685190e98b94c40e94f842ee7fda39b08846fbd4d7e2ed7211b4f2"
-  },
-  {
    "domain": "pinterest.com",
    "org": "Pinterest",
    "root_cn": "DigiCert Global Root G2",
@@ -283,164 +197,8 @@
    "ct_url": "https://crt.sh/?q=4bcd175485574f2833a0d4396bc22bee7ac7764e65b5877fb527c33c7bba8f0f"
   },
   {
-   "domain": "naver.com",
-   "org": "Naver",
-   "root_cn": "ISRG Root X2",
-   "root_org": "Internet Security Research Group",
-   "root_sigalg": "ecdsa-with-SHA384",
-   "ca_p256": false,
-   "pq": false,
-   "kem": "X25519MLKEM768",
-   "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=a2e9a911fb104cd1a1b2064c483436d9991335d8264d2613067dd29d395a34e4"
-  },
-  {
-   "domain": "netflix.com",
-   "org": "Netflix",
-   "root_cn": "DigiCert Global Root G3",
-   "root_org": "DigiCert Inc",
-   "root_sigalg": "ecdsa-with-SHA384",
-   "ca_p256": false,
-   "pq": false,
-   "kem": null,
-   "pq_kem": false,
-   "ct_url": "https://crt.sh/?q=a5f1682e76b7f050eeca639add23a409f1fed34e0b8a079aa0d9dcd56eb6e0f7"
-  },
-  {
-   "domain": "bilibili.com",
-   "org": null,
-   "root_cn": "GlobalSign Root R46",
-   "root_org": "GlobalSign nv-sa",
-   "root_sigalg": "sha384WithRSAEncryption",
-   "ca_p256": false,
-   "pq": false,
-   "kem": null,
-   "pq_kem": false,
-   "ct_url": "https://crt.sh/?q=bd59d1fbd1cc232b7518eff4a604a8b1338687b3a6b7779d147eb462c9abfcd8"
-  },
-  {
-   "domain": "claude.ai",
-   "org": "Anthropic",
-   "root_cn": "ISRG Root X2",
-   "root_org": "Internet Security Research Group",
-   "root_sigalg": "ecdsa-with-SHA384",
-   "ca_p256": false,
-   "pq": false,
-   "kem": "X25519MLKEM768",
-   "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=189f10934c50e254cb76f26fb5223ca05598a36fe92a82b87039af9a9395e88a"
-  },
-  {
-   "domain": "temu.com",
-   "org": null,
-   "root_cn": "Go Daddy Root Certificate Authority - G2",
-   "root_org": "GoDaddy.com",
-   "root_sigalg": "sha256WithRSAEncryption",
-   "ca_p256": false,
-   "pq": false,
-   "kem": "X25519MLKEM768",
-   "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=a74790a920b0e6514068fcd4e63f5f6e01e5c780cf219955e70a6429a6abe5f3"
-  },
-  {
-   "domain": "vk.ru",
-   "org": "VK",
-   "root_cn": "TrustAsia TLS RSA Root CA",
-   "root_org": "TrustAsia Technologies",
-   "root_sigalg": "sha384WithRSAEncryption",
-   "ca_p256": false,
-   "pq": false,
-   "kem": null,
-   "pq_kem": false,
-   "ct_url": "https://crt.sh/?q=e25dc52cbb10010d1e00a0ace46153afebf128ca358d2efa80619cf4ecf9d8db"
-  },
-  {
-   "domain": "canva.com",
-   "org": "Canva",
-   "root_cn": "ISRG Root X1",
-   "root_org": "Internet Security Research Group",
-   "root_sigalg": "sha256WithRSAEncryption",
-   "ca_p256": false,
-   "pq": false,
-   "kem": "X25519MLKEM768",
-   "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=a03c1bcb67a916e9a9a8a966707b89d4580adfe300fca676d4b4c136d5c3a2e8"
-  },
-  {
-   "domain": "globo.com",
-   "org": null,
-   "root_cn": "ISRG Root X1",
-   "root_org": "Internet Security Research Group",
-   "root_sigalg": "sha256WithRSAEncryption",
-   "ca_p256": false,
-   "pq": false,
-   "kem": null,
-   "pq_kem": false,
-   "ct_url": "https://crt.sh/?q=d081a5185552f0184c8882f2f4f5adad37169489edf1bd6ba110339cb479795f"
-  },
-  {
-   "domain": "weather.com",
-   "org": null,
-   "root_cn": "DigiCert Global Root G3",
-   "root_org": "DigiCert Inc",
-   "root_sigalg": "ecdsa-with-SHA384",
-   "ca_p256": false,
-   "pq": false,
-   "kem": "X25519MLKEM768",
-   "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=64ed70b22585cd5255768d9ab719686cbf42fd54b64bc8294f68fb1632626907"
-  },
-  {
-   "domain": "samsung.com",
-   "org": "Samsung",
-   "root_cn": "Sectigo Public Server Authentication Root R46",
-   "root_org": "Sectigo Limited",
-   "root_sigalg": "sha384WithRSAEncryption",
-   "ca_p256": false,
-   "pq": false,
-   "kem": null,
-   "pq_kem": false,
-   "ct_url": "https://crt.sh/?q=50bd354c73f3b5b49d1b7facdcd5d87cbea44258c3ed41bfcfe53b82c161ad04"
-  },
-  {
-   "domain": "espn.com",
-   "org": "Disney",
-   "root_cn": "Amazon Root CA 1",
-   "root_org": "Amazon",
-   "root_sigalg": "sha256WithRSAEncryption",
-   "ca_p256": false,
-   "pq": false,
-   "kem": "X25519MLKEM768",
-   "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=30ab342dab2078c5fe11bbab22dba5c8bacf00ad7e2b1792540ae1f92d0464dc"
-  },
-  {
-   "domain": "fandom.com",
-   "org": null,
-   "root_cn": "GTS Root R4",
-   "root_org": "Google Trust Services LLC",
-   "root_sigalg": "ecdsa-with-SHA384",
-   "ca_p256": true,
-   "pq": false,
-   "kem": "X25519MLKEM768",
-   "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=8ae035f63f62385a8f153d1195b587616797d81249bb99c327b3ba32f21d554c"
-  },
-  {
-   "domain": "brave.com",
-   "org": null,
-   "root_cn": "Amazon Root CA 1",
-   "root_org": "Amazon",
-   "root_sigalg": "sha256WithRSAEncryption",
-   "ca_p256": false,
-   "pq": false,
-   "kem": "X25519MLKEM768",
-   "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=62101e2962a066e900a444346e36248fe420b3278718bc5c2f5787bfb68ff74c"
-  },
-  {
-   "domain": "nytimes.com",
-   "org": "NYT",
+   "domain": "tiktok.com",
+   "org": "ByteDance",
    "root_cn": "DigiCert Global Root G2",
    "root_org": "DigiCert Inc",
    "root_sigalg": "sha256WithRSAEncryption",
@@ -448,55 +206,19 @@
    "pq": false,
    "kem": "X25519MLKEM768",
    "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=120d9a2a37d0416cf56ea52bd5fb2f65b83b05f60e7e52ca0028dcb4248ca1ce"
+   "ct_url": "https://crt.sh/?q=d0b1aa207d0415f4316acaae656a624b73d2fbe1d7311929fbe1c0028c2692fe"
   },
   {
-   "domain": "duckduckgo.com",
-   "org": "DuckDuckGo",
+   "domain": "amazon.com",
+   "org": "Amazon",
    "root_cn": "DigiCert Global Root G2",
    "root_org": "DigiCert Inc",
    "root_sigalg": "sha256WithRSAEncryption",
    "ca_p256": false,
    "pq": false,
-   "kem": "X25519MLKEM768",
-   "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=8866b5763406daf3ea35b69212ae3d048fcbd168d393550593c1b04039260388"
-  },
-  {
-   "domain": "zoom.us",
-   "org": "Zoom",
-   "root_cn": "DigiCert Global Root G2",
-   "root_org": "DigiCert Inc",
-   "root_sigalg": "sha256WithRSAEncryption",
-   "ca_p256": false,
-   "pq": false,
-   "kem": "X25519MLKEM768",
-   "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=4d05dbdf2fd331a99433d1a45353aee9b6f6373b0614a6412c1e5584d9b8289b"
-  },
-  {
-   "domain": "t.me",
-   "org": "Telegram",
-   "root_cn": "Go Daddy Root Certificate Authority - G2",
-   "root_org": "GoDaddy.com",
-   "root_sigalg": "sha256WithRSAEncryption",
-   "ca_p256": false,
-   "pq": false,
-   "kem": "X25519MLKEM768",
-   "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=f34aa8e644a2ab37e423105e6dd6fa6377b4524a10c0165f5335324fe3614fdd"
-  },
-  {
-   "domain": "apple.com",
-   "org": "Apple",
-   "root_cn": "DigiCert Global Root G3",
-   "root_org": "DigiCert Inc",
-   "root_sigalg": "ecdsa-with-SHA384",
-   "ca_p256": true,
-   "pq": false,
-   "kem": "X25519MLKEM768",
-   "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=cda806f50c945f7ea752365f5601296b150034debb78ef808c3257d5f1f3fc0b"
+   "kem": null,
+   "pq_kem": false,
+   "ct_url": "https://crt.sh/?q=38e76460a4322f4fc9c07112b129e181a87a064e4600ae2880e64bcf3607ad32"
   },
   {
    "domain": "mozilla.org",
@@ -535,6 +257,18 @@
    "ct_url": "https://crt.sh/?q=44633594af7b1db036f6b38e03f12a014e0c23de303e1b597fa3e75f4df0b7c3"
   },
   {
+   "domain": "reddit.com",
+   "org": "Reddit",
+   "root_cn": "DigiCert Global Root G2",
+   "root_org": "DigiCert Inc",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "ca_p256": false,
+   "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
+   "ct_url": "https://crt.sh/?q=7a35356b270e2cf70d871018cb498e400f5c6fa8bdcb7d1c93753b10bd071a93"
+  },
+  {
    "domain": "spotify.com",
    "org": "Spotify",
    "root_cn": "DigiCert Global Root G2",
@@ -545,6 +279,18 @@
    "kem": "X25519MLKEM768",
    "pq_kem": true,
    "ct_url": "https://crt.sh/?q=64e065655d0dddfbf94f365824d9c1563f935bdebc27d760302014f6ef333e11"
+  },
+  {
+   "domain": "yahoo.com",
+   "org": null,
+   "root_cn": "DigiCert Global Root G2",
+   "root_org": "DigiCert Inc",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "ca_p256": false,
+   "pq": false,
+   "kem": null,
+   "pq_kem": false,
+   "ct_url": "https://crt.sh/?q=39c60dee16c84f2fb31b5ebc320e15e805cb693c82cafd5d93da78dbf92722f5"
   },
   {
    "domain": "qq.com",
@@ -559,6 +305,18 @@
    "ct_url": "https://crt.sh/?q=66af955f90632a8970be29dd6de9335187670a286c7d7178a3cf82fa0da02b36"
   },
   {
+   "domain": "baidu.com",
+   "org": "Baidu",
+   "root_cn": "GlobalSign",
+   "root_org": "GlobalSign",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "ca_p256": false,
+   "pq": false,
+   "kem": null,
+   "pq_kem": false,
+   "ct_url": "https://crt.sh/?q=ca5688c552685190e98b94c40e94f842ee7fda39b08846fbd4d7e2ed7211b4f2"
+  },
+  {
    "domain": "shopify.com",
    "org": null,
    "root_cn": "GTS Root R4",
@@ -569,6 +327,18 @@
    "kem": "X25519MLKEM768",
    "pq_kem": true,
    "ct_url": "https://crt.sh/?q=a6554db1ea621b1df23fa26f1bcade9e66058ac790d574c532e1b61ace76ff48"
+  },
+  {
+   "domain": "zoom.us",
+   "org": "Zoom",
+   "root_cn": "DigiCert Global Root G2",
+   "root_org": "DigiCert Inc",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "ca_p256": false,
+   "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
+   "ct_url": "https://crt.sh/?q=4d05dbdf2fd331a99433d1a45353aee9b6f6373b0614a6412c1e5584d9b8289b"
   },
   {
    "domain": "oracle.com",
@@ -631,6 +401,18 @@
    "ct_url": "https://crt.sh/?q=9dcd3e96f2e250bd7eb6e4546421812a6a5fc5a4238fa58545d77d3fb8ba29b0"
   },
   {
+   "domain": "openai.com",
+   "org": "OpenAI",
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "ca_p256": true,
+   "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
+   "ct_url": "https://crt.sh/?q=aa4f78a457de767031bacf63e5d4b9adef654a0c3282e179a7d77d5abab07d24"
+  },
+  {
    "domain": "stripe.com",
    "org": null,
    "root_cn": "DigiCert TLS ECC P384 Root G5",
@@ -638,8 +420,8 @@
    "root_sigalg": "ecdsa-with-SHA384",
    "ca_p256": false,
    "pq": false,
-   "kem": null,
-   "pq_kem": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
    "ct_url": "https://crt.sh/?q=15948f33112bd06ef06861e03f0bf255b839a0063497bf6fcd027bc95abdbf4f"
   },
   {
@@ -667,6 +449,30 @@
    "ct_url": "https://crt.sh/?q=813b0ca17baf97f09c6e1a73694b69c27ebe2e201029f1072d8cd2c5f8b774cc"
   },
   {
+   "domain": "canva.com",
+   "org": "Canva",
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "ca_p256": false,
+   "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
+   "ct_url": "https://crt.sh/?q=a03c1bcb67a916e9a9a8a966707b89d4580adfe300fca676d4b4c136d5c3a2e8"
+  },
+  {
+   "domain": "samsung.com",
+   "org": "Samsung",
+   "root_cn": "Sectigo Public Server Authentication Root R46",
+   "root_org": "Sectigo Limited",
+   "root_sigalg": "sha384WithRSAEncryption",
+   "ca_p256": false,
+   "pq": false,
+   "kem": null,
+   "pq_kem": false,
+   "ct_url": "https://crt.sh/?q=50bd354c73f3b5b49d1b7facdcd5d87cbea44258c3ed41bfcfe53b82c161ad04"
+  },
+  {
    "domain": "nist.gov",
    "org": null,
    "root_cn": "ISRG Root X2",
@@ -677,6 +483,30 @@
    "kem": "X25519MLKEM768",
    "pq_kem": true,
    "ct_url": "https://crt.sh/?q=e7b415b36a06090110c11c8be918c95adf2ac5bc1c6a2e977806b75d60bf38fe"
+  },
+  {
+   "domain": "yandex.ru",
+   "org": "Yandex",
+   "root_cn": "GlobalSign Root E46",
+   "root_org": "GlobalSign nv-sa",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "ca_p256": false,
+   "pq": false,
+   "kem": null,
+   "pq_kem": false,
+   "ct_url": "https://crt.sh/?q=9b42ed8dd9918695f5583db9b614cd668a03d23988c989c9166d6c68b5e7cfbd"
+  },
+  {
+   "domain": "zendesk.com",
+   "org": null,
+   "root_cn": "ISRG Root X2",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "ca_p256": false,
+   "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
+   "ct_url": "https://crt.sh/?q=7e29be66cf4ee404dfd03176e3381f5b96be135e42536d96e75a56848e6297ad"
   },
   {
    "domain": "hp.com",
@@ -703,18 +533,6 @@
    "ct_url": "https://crt.sh/?q=fa0ca6fac346a3dcd8aac5c46e1606b063676b1757d20a30e952adb856bd192d"
   },
   {
-   "domain": "zendesk.com",
-   "org": null,
-   "root_cn": "ISRG Root X2",
-   "root_org": "Internet Security Research Group",
-   "root_sigalg": "ecdsa-with-SHA384",
-   "ca_p256": false,
-   "pq": false,
-   "kem": "X25519MLKEM768",
-   "pq_kem": true,
-   "ct_url": "https://crt.sh/?q=7e29be66cf4ee404dfd03176e3381f5b96be135e42536d96e75a56848e6297ad"
-  },
-  {
    "domain": "ebay.com",
    "org": null,
    "root_cn": "Sectigo Public Server Authentication Root R46",
@@ -725,6 +543,174 @@
    "kem": "X25519MLKEM768",
    "pq_kem": true,
    "ct_url": "https://crt.sh/?q=65ad10936abdd051acb1332e38f364d60eeb2eab32e2b68b9368c044b68749fa"
+  },
+  {
+   "domain": "aliyun.com",
+   "org": "Alibaba",
+   "root_cn": "GlobalSign Root R46",
+   "root_org": "GlobalSign nv-sa",
+   "root_sigalg": "sha384WithRSAEncryption",
+   "ca_p256": false,
+   "pq": false,
+   "kem": null,
+   "pq_kem": false,
+   "ct_url": "https://crt.sh/?q=a589e72ecf9218b96feadd4f3b76c9b6b1743e34c5df097c38f30def4039e858"
+  },
+  {
+   "domain": "steampowered.com",
+   "org": null,
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "ca_p256": false,
+   "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
+   "ct_url": "https://crt.sh/?q=bfa579154d0c8ddabc2041ca0d236d1636b71c0d03089d50316edafed82b1f9c"
+  },
+  {
+   "domain": "nvidia.com",
+   "org": null,
+   "root_cn": "Amazon Root CA 1",
+   "root_org": "Amazon",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "ca_p256": false,
+   "pq": false,
+   "kem": null,
+   "pq_kem": false,
+   "ct_url": "https://crt.sh/?q=30e0543b47ee946f1f5984da9905536666571ac5bcf8ad73df27d50de5ecf633"
+  },
+  {
+   "domain": "163.com",
+   "org": null,
+   "root_cn": "DigiCert Global Root G2",
+   "root_org": "DigiCert Inc",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "ca_p256": false,
+   "pq": false,
+   "kem": null,
+   "pq_kem": false,
+   "ct_url": "https://crt.sh/?q=8a06acf28dcf2b179f9ba3341357e69871ac66f09548803231e3234db00a5287"
+  },
+  {
+   "domain": "ubuntu.com",
+   "org": null,
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "ca_p256": false,
+   "pq": false,
+   "kem": null,
+   "pq_kem": false,
+   "ct_url": "https://crt.sh/?q=1f1b575329a693aa6e9865dad2afad956fbc87107cc5f2812c0a0615d88e2dbf"
+  },
+  {
+   "domain": "myshopify.com",
+   "org": null,
+   "root_cn": "ISRG Root X2",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "ca_p256": false,
+   "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
+   "ct_url": "https://crt.sh/?q=7cd66df29e7919447ce16e2e931dc36963016043f92767504a104548d557f0bd"
+  },
+  {
+   "domain": "netflix.com",
+   "org": "Netflix",
+   "root_cn": "DigiCert Global Root G3",
+   "root_org": "DigiCert Inc",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "ca_p256": false,
+   "pq": false,
+   "kem": null,
+   "pq_kem": false,
+   "ct_url": "https://crt.sh/?q=a5f1682e76b7f050eeca639add23a409f1fed34e0b8a079aa0d9dcd56eb6e0f7"
+  },
+  {
+   "domain": "pages.dev",
+   "org": null,
+   "root_cn": "GTS Root R4",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "ca_p256": true,
+   "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
+   "ct_url": "https://crt.sh/?q=ccbe5b0bc0ed2add65d3223888d81fcfd43ea4ed4d6a39222c7de8b7ced4ed64"
+  },
+  {
+   "domain": "anthropic.com",
+   "org": "Anthropic",
+   "root_cn": "ISRG Root X2",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "ecdsa-with-SHA384",
+   "ca_p256": false,
+   "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
+   "ct_url": "https://crt.sh/?q=9ae37633a4f04c542fc0785eeffb375d578b430f611fe009a1098fa98cec8e41"
+  },
+  {
+   "domain": "cisco.com",
+   "org": null,
+   "root_cn": "IdenTrust Commercial Root CA 1",
+   "root_org": "IdenTrust",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "ca_p256": false,
+   "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
+   "ct_url": "https://crt.sh/?q=b6dc422e52061974dc8d5d73432c5bf83411e8c9727965959ff10d7decd5b423"
+  },
+  {
+   "domain": "intel.com",
+   "org": null,
+   "root_cn": "Sectigo Public Server Authentication Root R46",
+   "root_org": "Sectigo Limited",
+   "root_sigalg": "sha384WithRSAEncryption",
+   "ca_p256": false,
+   "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
+   "ct_url": "https://crt.sh/?q=131776a6d77cff87c672c212c045ef7b7a992b263c88a9b3f32061b5644e4ae1"
+  },
+  {
+   "domain": "android.com",
+   "org": null,
+   "root_cn": "GTS Root R1",
+   "root_org": "Google Trust Services LLC",
+   "root_sigalg": "sha384WithRSAEncryption",
+   "ca_p256": false,
+   "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
+   "ct_url": "https://crt.sh/?q=c2d6d88312a0ed3f968ab2d63ce13ee05a3b5bceab9c8c29916ab3870d14ab5d"
+  },
+  {
+   "domain": "firefox.com",
+   "org": null,
+   "root_cn": "ISRG Root X1",
+   "root_org": "Internet Security Research Group",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "ca_p256": false,
+   "pq": false,
+   "kem": "X25519MLKEM768",
+   "pq_kem": true,
+   "ct_url": "https://crt.sh/?q=a8a51e3b562c481f87ed98735d149b595b41ab50b6ee1d7a730dd45f518e4b68"
+  },
+  {
+   "domain": "skype.com",
+   "org": null,
+   "root_cn": "DigiCert Global Root G2",
+   "root_org": "DigiCert Inc",
+   "root_sigalg": "sha256WithRSAEncryption",
+   "ca_p256": false,
+   "pq": false,
+   "kem": null,
+   "pq_kem": false,
+   "ct_url": "https://crt.sh/?q=a0bd0ec290c68bd62d1a620e84be661923c3ca5c79364b0c9d09c4f531ee0009"
   }
  ]
 }
